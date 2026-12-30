@@ -1,0 +1,12 @@
+{% extends 'tools/layout_main.html' %}
+{% load i18n %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+  <h4>{% trans "Vous avez déconnecté correctement de l'outil de configuration." %}</h4>
+  <br>
+  <ul class="pager">
+    <li class="previous"><a href="/" class="btn">{% trans "Se connecter" %}</a></li>
+  </ul>
+{% endblock %}

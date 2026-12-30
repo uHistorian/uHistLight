@@ -1,0 +1,79 @@
+{% extends 'tools/layout_main.html' %}
+{% load i18n %}
+
+{% block title %}Conection à l'outil de configuration.{% endblock %}
+
+{% block content %}
+  <div class="col-md-6">
+
+      <div id="splash_screen"></div>
+
+  </div>
+
+  <div  class="col-md-4">
+
+  <h4>{% trans "Entrer votre nom d'usager et votre mot de passe." %}</h4>
+
+  <p id="errorMsg" style="color: red;"></p>
+  
+
+    <form id="loginForm" method="post">
+      {% csrf_token %}
+      <p>
+          <label for="usr">{% trans "Usager" %}</label>
+          <input type="text" class="form-control" name="username" id="usr">
+      </p>
+      <p>
+          <label for="pwd">{% trans "Mot de passe" %}</label>
+          <input type="password" class="form-control" name="password" id="pwd">
+      </p>
+      <button type="submit" onclick="CallLogin()">{% trans "Se connecter" %}</button>
+
+    </form>
+
+  </div>
+<br>
+<br>
+<br>
+<br>
+
+<script  type="text/javascript">
+
+    //Initialization of treeviews
+    $(document).ready(function() {
+    
+        $('#splash_screen').load("{% url 'splash_screen' %}");
+    
+    });
+      
+    function CallLogin()
+    {
+
+      event.preventDefault();
+      $.ajax({
+          type: 'POST',
+          url: "{% url 'ipsettings_auth' %}",
+          dataType: 'json',
+          data: $('#loginForm').serialize(), 
+          success: function (data, textStatus) {
+              if(data.error > 0)
+              {
+                  document.getElementById('errorMsg').innerHTML  = "{% trans "Votre nom d'usager et le mot de passe ne corresponde pas. Veuillez réessayer." %}"
+              }
+              else
+                  location.replace("{% url 'ipsettings_config' %}");
+              
+              
+          },
+          error: function(xhr, status, e) {
+              OpenModalPopup('{% trans "IP Settings" %}', '{% trans "Un erreur est survenue." %}');
+          }
+      });
+
+    }
+
+</script>
+{% endblock %}
+
+
+

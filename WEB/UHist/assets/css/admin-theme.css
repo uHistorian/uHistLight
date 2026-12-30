@@ -1,0 +1,78 @@
+/* Align the Django admin with the uHistorian application look (Bootstrap navbar #186AB6). */
+:root {
+    --primary: #186AB6;
+    --secondary: #186AB6;
+    --accent: #ffffff;
+    --header-color: #ffffff;
+    --header-branding-color: #ffffff;
+    --header-link-color: #ffffff;
+    --breadcrumbs-bg: #124f86;
+    --breadcrumbs-fg: #cfe3f5;
+    --link-fg: #186AB6;
+    --link-hover-color: #0e4a85;
+    --link-selected-fg: #186AB6;
+    --button-bg: #186AB6;
+    --button-hover-bg: #124f86;
+    --default-button-bg: #186AB6;
+    --default-button-hover-bg: #124f86;
+    --object-tools-bg: #186AB6;
+    --object-tools-hover-bg: #124f86;
+    --font-family-primary: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Same logo and title size as the other Configuration pages (Bootstrap h4: 18px / 500) */
+#site-name { font-size: 18px; font-weight: 500; line-height: 1.1; }
+#site-name a { font-size: 18px; font-weight: 500; }
+#site-name img.uh-logo {
+    width: 23px;
+    height: auto;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Configuration menu in the header (same entries as the other Configuration pages) */
+#header { align-items: center; padding-top: 0; padding-bottom: 0; min-height: 52px; box-sizing: border-box; }
+#uh-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+#uh-menu form { display: inline; margin: 0; }
+#uh-menu a,
+#uh-menu button {
+    color: #fff;
+    background: none;
+    border: 0;
+    border-radius: 3px;
+    /* Same font and spacing as the Bootstrap navbar of the other pages */
+    padding: 15px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: normal;
+    text-decoration: none;
+    text-transform: none;
+    cursor: pointer;
+}
+#uh-menu a:hover,
+#uh-menu button:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+#uh-menu a.active { background: rgba(0, 0, 0, 0.22); }
+
+/* Language selector (same entry as the globe menu of the other pages) */
+#uh-menu details.uh-lang { position: relative; }
+#uh-menu details.uh-lang summary {
+    list-style: none; cursor: pointer; color: #fff; padding: 15px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px;
+    border-radius: 3px; user-select: none;
+}
+#uh-menu details.uh-lang summary::-webkit-details-marker { display: none; }
+#uh-menu details.uh-lang summary:hover,
+#uh-menu details.uh-lang[open] summary { background: rgba(255, 255, 255, 0.18); }
+#uh-menu details.uh-lang summary svg { vertical-align: -2px; }
+#uh-menu .uh-caret { display: inline-block; margin-left: 2px; border-top: 4px solid #fff; border-left: 4px solid transparent; border-right: 4px solid transparent; vertical-align: middle; }
+#uh-menu details.uh-lang ul {
+    position: absolute; right: 0; top: 100%; z-index: 1000; min-width: 160px; margin: 0; padding: 5px 0; list-style: none;
+    background: #fff; border: 1px solid rgba(0, 0, 0, .15); border-radius: 4px; box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+#uh-menu details.uh-lang li.active button { background: #f0f0f0; font-weight: bold; }
+#uh-menu details.uh-lang li button {
+    display: block; width: 100%; text-align: left; padding: 6px 20px; color: #333; background: none;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; border-radius: 0;
+}
+#uh-menu details.uh-lang li button:hover { background: #e8e8e8; color: #333; }

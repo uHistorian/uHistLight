@@ -1,0 +1,23 @@
+{% load static %}
+{% load i18n %}
+{% block content %}
+
+<div class="page-container">
+    <br>
+    <h3>{% trans "uHistorian - Applications" %}</h3>
+    <br>
+    <div class="btn-group-vertical" style="width:40%;">
+
+        <a class="btn btn-primary"  href="{% url 'dataview' %}"> <h4> <img class="sticky" src="{% static "img/Line-chart-icon.png" %}" alt="Avatar" style="width:10%"> {% trans "Dataview" %} </h4> </a>
+		
+        <a class="btn btn-primary"  href="{% url 'eventviewer' %}"> <h4> <img class="sticky" src="{% static "img/event.png" %}" alt="Avatar" style="width:10%"> {% trans "Events Viewer" %} </h4> </a>
+		
+        {% if configRight %}
+            <a class="btn btn-primary" href="/tools/config/" > <h4> <img class="sticky" src="{% static "img/configIco.png" %}" alt="Avatar" style="width:10%"> {% trans "Configuration" %}</h4></a>
+        {% endif %}
+				
+    </div>
+
+</div>
+
+{% endblock %}

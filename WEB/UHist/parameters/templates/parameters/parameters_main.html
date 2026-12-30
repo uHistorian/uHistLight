@@ -1,0 +1,112 @@
+{% extends 'tools/layout.html' %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+
+
+<div style="transform: scale(1.0);">
+    <div class="col-md-3">
+        <h3 style="color:#369;">{{ title }}</h3>
+
+        <!-- <div class="input-group"> -->
+            <!-- <input type="text" id="input-search" class="form-control"  -->
+                <!-- placeholder='{% trans "Recherche..." %}' value="" -->
+                <!-- onkeyup="onSearchEvent()" -->
+            <!-- > -->
+            <!-- <div class="input-group-btn"> -->
+                <!-- <button id="btn-search" class="btn btn-default" type="submit" onclick="onSearchEvent()"> -->
+                    <!-- <i class="glyphicon glyphicon-search" ></i> -->
+                <!-- </button> -->
+                <!-- <button id="btn-clear-search" class="btn btn-default" type="submit" onclick="onClearSearchEvent()"> -->
+                    <!-- <i class="glyphicon glyphicon-remove"></i> -->
+                <!-- </button> -->
+            <!-- </div> -->
+        <!-- </div>     -->
+        
+        <!-- <br> -->
+
+        <div id="treeview-searchable"  style="height: 700px; overflow-y: scroll;"></div>
+        <br>
+        
+    </div>
+
+</div>
+
+<div style="transform: scaleY(1.0);">
+    <div  class="col-md-9">
+        <div id="details"> </div>
+    </div>
+</div>
+
+
+<script  type="text/javascript">
+
+
+    //Initialization of treeviews
+    $(document).ready(function() {
+
+        $.getJSON( {
+                url: '/parameters/types/',
+                async:false,
+                success: initTreeview
+                }
+            ); 
+
+        // var rectList = document.getElementById("treeview-searchable").getBoundingClientRect();
+        // document.getElementById('treeview-searchable').style.height = (window.innerHeight - 100 - rectList.top) + "px";
+
+        function initTreeview(data)
+        {
+            $('#treeview-searchable').treeview({
+                data: data,
+                multiSelect: false,
+                level: 1,
+                onNodeSelected: onSelectNodeEvent,
+                });
+
+                //$('#treeview-searchable').treeview('collapseAll', { silent: true });
+        };
+
+
+    });
+      
+    function onSelectNodeEvent (event, node) 
+    {
+        DisplayParameterDetail(node.elementid);
+
+    }
+
+    function DisplayParameterDetail(id) 
+    {
+        $('#details').load('/parameters/type/' + id + '/');
+    };
+
+
+    function SaveConfig(sUrl, sFormName)
+    {
+        event.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url: sUrl,
+            dataType: 'json',
+            data: $(sFormName).serialize(), 
+            success: function (data, textStatus) {
+
+                //alert(JSON.stringify(data));
+                if(data.error > 0)
+                {
+                    OpenModalPopup('{% trans "Parametres" %}', '{% trans "Un erreur est survenue: " %}' + data.errormessage);
+                }
+                else
+                    OpenModalPopup('{% trans "Parametres" %}', '{% trans "Les paramètres sont sauvegardé avec succès." %}');
+                
+            },
+            error: function(xhr, status, e) {
+                OpenModalPopup('{% trans "Parametres" %}', '{% trans "Un erreur est survenue: " %}' + e);
+            }
+        });
+    }
+
+
+</script>
+{% endblock %}

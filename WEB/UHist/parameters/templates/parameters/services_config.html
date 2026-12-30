@@ -1,0 +1,180 @@
+{% load i18n %}
+{% block content %}
+
+{% include "parameters/panel_style.html" %}
+<style>
+    #svPanel h4 { margin-top: 0; }
+    #svPanel #svMessage { padding: 6px 10px; margin-bottom: 8px; }
+    #svPanel .sv-table { margin-bottom: 8px; }
+    #svPanel .sv-table th { font-size: 90%; white-space: nowrap; }
+    #svPanel .sv-table td { vertical-align: middle; padding: 5px 8px; }
+    #svPanel .sv-unit { font-weight: bold; }
+    #svPanel .sv-desc { display: block; font-size: 85%; color: #777; }
+    #svPanel .sv-time { white-space: nowrap; font-size: 90%; }
+    #svPanel .sv-actions { white-space: nowrap; text-align: right; }
+    #svPanel .sv-actions .btn { margin-left: 2px; }
+    #svPanel .label { font-size: 85%; }
+</style>
+
+<div id="svPanel" class="pm-panel">
+    {% csrf_token %}
+    <h4>{% trans "Services uHistorian" %}</h4>
+    <div id="svMessage" class="alert pm-message" style="display:none"></div>
+
+    <table class="table table-condensed table-hover sv-table">
+        <thead>
+            <tr>
+                <th>{% trans "Service" %}</th>
+                <th>{% trans "Statut" %}</th>
+                <th>{% trans "Au démarrage" %}</th>
+                <th>{% trans "Dernier démarrage" %}</th>
+                <th>{% trans "Dernier arrêt" %}</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="svRows"></tbody>
+    </table>
+
+    <button type="button" class="btn btn-default btn-sm" id="svRefresh" title="{% trans "Actualiser" %}">
+        <i class="glyphicon glyphicon-refresh"></i>
+    </button>
+    <span class="help-block" style="display:inline; margin-left:8px; font-size:85%">
+        {% trans "Actualisé toutes les 15 secondes. Les heures de démarrage et d'arrêt sont remises à zéro au redémarrage du serveur." %}
+    </span>
+</div>
+
+{% trans "Démarrer (et activer au démarrage du serveur)" as t_start %}
+{% trans "Redémarrer" as t_restart %}
+{% trans "Arrêter (il repartira au démarrage du serveur)" as t_stop %}
+{% trans "Désactiver (arrêter et ne plus lancer au démarrage du serveur)" as t_disable %}
+{% trans "Arrêter le service" as t_confirm_stop %}
+{% trans "Désactiver le service" as t_confirm_disable %}
+{% trans "Service mis à jour." as t_done %}
+{% trans "Aucun service dans la liste." as t_none %}
+{% trans "introuvable" as t_notfound %}
+{% trans "actif" as s_active %}{% trans "arrêté" as s_inactive %}{% trans "en échec" as s_failed %}
+{% trans "démarrage" as s_activating %}{% trans "arrêt en cours" as s_deactivating %}
+{% trans "activé" as e_enabled %}{% trans "désactivé" as e_disabled %}
+{% trans "Une erreur est survenue. Votre session est peut-être expirée : rechargez la page." as t_error %}
+
+<script type="text/javascript">
+(function ()
+{
+    var base = "{% url 'services_list' %}";    // .../services/
+    var csrf = $('#svPanel input[name=csrfmiddlewaretoken]').val();
+    var busy = false;
+    var states = {
+        active: ['label-success', "{{ s_active|escapejs }}"],
+        inactive: ['label-default', "{{ s_inactive|escapejs }}"],
+        failed: ['label-danger', "{{ s_failed|escapejs }}"],
+        activating: ['label-warning', "{{ s_activating|escapejs }}"],
+        deactivating: ['label-warning', "{{ s_deactivating|escapejs }}"],
+        'not-found': ['label-danger', "{{ t_notfound|escapejs }}"]
+    };
+    var enabled = {enabled: "{{ e_enabled|escapejs }}", disabled: "{{ e_disabled|escapejs }}"};
+    var buttons = [
+        ['start', 'glyphicon-play', "{{ t_start|escapejs }}"],
+        ['restart', 'glyphicon-repeat', "{{ t_restart|escapejs }}"],
+        ['stop', 'glyphicon-stop', "{{ t_stop|escapejs }}"],
+        ['disable', 'glyphicon-ban-circle', "{{ t_disable|escapejs }}"]
+    ];
+
+    function showMessage(type, text)
+    {
+        $('#svMessage').attr('class', 'alert pm-message alert-' + type).text(text).show();
+    }
+
+    function request(method, url)
+    {
+        return $.ajax({
+            type: method,
+            url: url,
+            dataType: 'json',
+            cache: false,
+            headers: method === 'POST' ? {'X-CSRFToken': csrf} : {}
+        }).fail(function (xhr)
+        {
+            var answer = xhr.responseJSON || {};
+            showMessage('danger', answer.errormessage || "{{ t_error|escapejs }}");
+        });
+    }
+
+    function row(sv)
+    {
+        var state = states[sv.state] || ['label-default', sv.state];
+        var status = $('<span class="label">').addClass(state[0]).text(state[1]);
+        if (sv.state === 'failed' && sv.result) { status.attr('title', sv.result); }
+
+        var actions = $('<td class="sv-actions">');
+        $.each(buttons, function (i, b)
+        {
+            var btn = $('<button type="button" class="btn btn-default btn-xs sv-action">')
+                .attr({'data-name': sv.name, 'data-action': b[0], title: b[2]})
+                .append($('<i class="glyphicon">').addClass(b[1]));
+            // hide what makes no sense in the current state
+            if ((b[0] === 'start' && sv.state === 'active' && sv.enabled === 'enabled') ||
+                (b[0] === 'stop' && sv.state !== 'active') ||
+                (b[0] === 'disable' && sv.enabled === 'disabled' && sv.state !== 'active') ||
+                sv.state === 'not-found')
+            {
+                btn.prop('disabled', true);
+            }
+            actions.append(btn);
+        });
+
+        return $('<tr>')
+            .append($('<td>').append($('<span class="sv-unit">').text(sv.unit))
+                             .append($('<span class="sv-desc">').text(sv.description)))
+            .append($('<td>').append(status).append(sv.sub ? $('<small class="text-muted">').text(' ' + sv.sub) : ''))
+            .append($('<td>').text(enabled[sv.enabled] || sv.enabled))
+            .append($('<td class="sv-time">').text(sv.started))
+            .append($('<td class="sv-time">').text(sv.stopped))
+            .append(actions);
+    }
+
+    function load()
+    {
+        return request('GET', base).done(function (answer)
+        {
+            var body = $('#svRows').empty();
+            $.each(answer.services, function (i, sv) { body.append(row(sv)); });
+            if (!answer.services.length)
+            {
+                body.append($('<tr>').append($('<td colspan="6">').text("{{ t_none|escapejs }}")));
+            }
+        });
+    }
+
+    $('#svRows').on('click', '.sv-action', function ()
+    {
+        var name = $(this).data('name');
+        var action = $(this).data('action');
+        if (action === 'stop' && !window.confirm("{{ t_confirm_stop|escapejs }} " + name + " ?")) { return; }
+        if (action === 'disable' && !window.confirm("{{ t_confirm_disable|escapejs }} " + name + " ?")) { return; }
+
+        busy = true;
+        $('#svRows .sv-action').prop('disabled', true);
+        request('POST', base + name + '/' + action + '/').done(function ()
+        {
+            showMessage('success', "{{ t_done|escapejs }} (" + name + ")");
+        }).always(function ()
+        {
+            busy = false;
+            load();
+        });
+    });
+
+    $('#svRefresh').on('click', function () { $('#svMessage').hide(); load(); });
+
+    // refresh while this section is displayed; stop once another section replaced it
+    var timer = window.setInterval(function ()
+    {
+        if (!document.getElementById('svPanel')) { window.clearInterval(timer); return; }
+        if (!busy) { load(); }
+    }, 15000);
+
+    load();
+}());
+</script>
+
+{% endblock %}

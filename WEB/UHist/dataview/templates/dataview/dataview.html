@@ -1,0 +1,1092 @@
+{% extends 'tools/layout_dataview.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block layoutdataview %}
+
+<!-- Apache ECharts (Apache-2.0): replaces Highcharts, 27DEC2026 -->
+<script src="{% static "echarts-6.1.0/echarts.min.js" %}"></script>
+<script src="{% static "echarts-6.1.0/i18n/langFR.js" %}"></script>
+
+<style>
+    /* Same look as the Parameters page: bordered panels, black/white icon buttons, inline messages */
+    #dvRoot { display: flex; gap: 10px; min-height: 420px; }
+    #dvSide { width: 280px; flex: 0 0 280px; display: flex; flex-direction: column; min-height: 0; }
+    .dv-panel { border: 1px solid darkgray; padding: 0 10px 10px 10px; background: #fff; }
+    .dv-panel h4 { margin: 10px 0; }
+    #dvSide .dv-list { overflow: auto; border: 1px solid darkgray; background: #fff; }
+    #dvSide .list-group-item { padding: 6px 10px; border-radius: 0; font-size: 13px; }
+    #dvSide .dv-tags-panel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; margin-top: 10px; }
+    #dvSide #treeview-tags { flex: 1 1 0; min-height: 0; }
+    #treeview-tags .list-group-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #dvTip { position: fixed; z-index: 1100; display: none; pointer-events: none; max-width: 480px; background: rgba(255,255,255,.97);
+             border: 1px solid #777; border-radius: 3px; padding: 5px 9px; box-shadow: 0 2px 6px rgba(0,0,0,.25); font-size: 12px; }
+    #dvTip .d { font-weight: bold; }
+    #dvTip .n { color: #555; }
+    #dvSide #treeviewdisplay { height: 170px; }
+
+    #dvMain { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; background: #fff; }
+    #dvMain.dv-max { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1035; padding: 10px; }
+    #dvMain.dv-max #DisplayForm, #dvMain.dv-max #TagValues { display: none; }
+    .dv-bar { border: 1px solid darkgray; padding: 6px 10px; margin-bottom: 6px; display: flex; flex-wrap: wrap;
+              align-items: center; gap: 6px 10px; background: #fff; }
+    .dv-bar label { margin: 0; font-weight: normal; }
+    .dv-bar .dv-name { width: 240px; }
+    .dv-bar .dv-owner { width: 110px; }
+    .dv-bar .dv-dt { width: 205px; display: inline-block; }
+    .dv-sep { width: 1px; align-self: stretch; background: #ccc; margin: 0 2px; }
+    .dv-bar .checkbox-inline { margin: 0; padding-left: 0; display: inline-flex; align-items: center; gap: 4px; }
+    .dv-bar .checkbox-inline input { margin: 0; position: static; }
+    .dv-range label.btn input, .dv-tgl input { position: absolute; opacity: 0; pointer-events: none; }
+    .dv-range label.btn.active, .dv-tgl.active { background: #333; color: #fff; border-color: #333; }
+    .dv-grow { flex: 1 1 auto; }
+
+    #dvMessage { margin: 0 0 6px 0; padding: 7px 12px; cursor: pointer; }
+
+    .dv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-bottom: 6px; }
+    .dv-cards:empty { display: none; }
+    .dv-tagcard { border: 1px solid darkgray; border-left: 6px solid #000; padding: 4px 8px; background: #fff; min-width: 0; }
+    .dv-tag-desc { font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dv-tag-val { font-size: 20px; line-height: 1.25; }
+    .dv-tag-val small { font-size: 12px; color: #555; }
+    .dv-tag-ts { font-size: 11px; color: #666; }
+
+    .dv-tabs { display: flex; align-items: flex-end; border-bottom: 1px solid darkgray; }
+    .dv-tab { border: 1px solid transparent; border-bottom: 0; background: none; padding: 6px 16px; margin-bottom: -1px; cursor: pointer; }
+    .dv-tab.active { border-color: darkgray; background: #fff; font-weight: bold; border-bottom: 1px solid #fff; }
+    .dv-tabs .btn { margin-bottom: 3px; }
+    .dv-body { flex: 1 1 0; min-height: 0; position: relative; border: 1px solid darkgray; border-top: 0; background: #fff; }
+    #chart-container, #dvStats { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+    #dvStats { overflow: auto; padding: 10px; display: none; }
+    #dvEmpty { position: absolute; top: 40%; left: 0; right: 0; text-align: center; color: #777; display: none; z-index: 2; pointer-events: none; }
+
+    .dv-stats-head { margin-bottom: 8px; color: #555; }
+    table.dv-stats { width: 100%; font-size: 13px; }
+    table.dv-stats th { background: #333; color: #fff; text-align: center; white-space: nowrap; vertical-align: middle !important; }
+    table.dv-stats td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .dv-swatch { display: inline-block; width: 12px; height: 12px; border: 1px solid #000; margin-right: 6px; vertical-align: -1px; }
+    .dv-tag-sub { color: #666; font-size: 11px; }
+
+    .dv-tip { font-size: 12px; }
+    .dv-tip .t { font-weight: bold; margin-bottom: 3px; }
+    .dv-tip td { padding: 1px 6px 1px 0; }
+    .dv-tip td.v { text-align: right; font-weight: bold; white-space: nowrap; }
+    .dv-tip .dim { color: #888; font-weight: normal; font-size: 10px; }
+</style>
+
+<div id="dvTip"></div>
+
+<div id="dvRoot">
+
+    <div id="dvSide">
+        <div class="dv-panel">
+            <h4>{% trans "Liste des affichages" %}</h4>
+            <div id="treeviewdisplay" class="dv-list"></div>
+            <div style="margin-top: 8px">
+                <button type="button" class="btn btn-default" onclick="GetNewDisplay()" title="{% trans 'Ajouter un affichage' %}">
+                    <i class="glyphicon glyphicon-plus"></i>
+                </button>
+            </div>
+        </div>
+        <div class="dv-panel dv-tags-panel">
+            <h4>{% trans "Liste des tags" %}</h4>
+            <div id="treeview-tags" class="dv-list"></div>
+        </div>
+    </div>
+
+    <div id="dvMain">
+
+        <form id="DisplayForm" method="POST" autocomplete="off" onsubmit="return false;">
+            {% csrf_token %}
+            <input type="hidden" id="DisplayId" name="DisplayId">
+            <input type="hidden" name="TagList" id="TagList" value="">
+            <input type="hidden" name="lstTags" id="lstTags" value="">
+
+            <div class="dv-bar" id="DisplayInfo">
+                <label for="txtDisplayName"><b>{% trans "Nom de l'affichage" %}</b></label>
+                <input type="text" class="form-control input-sm dv-name" name="txtDisplayName" id="txtDisplayName">
+                <label class="checkbox-inline"><input type="checkbox" name="chkPublic" id="chkPublic"> {% trans "Public" %}</label>
+                <label class="checkbox-inline"><input type="checkbox" name="chkReadOnly" id="chkReadOnly"> {% trans "Lecture Seul." %}</label>
+                <label class="checkbox-inline"><input type="checkbox" name="chkMultiAxis" id="chkMultiAxis" onclick="onRefreshClick()"> {% trans "Multi. axes Y" %}</label>
+
+                <button type="button" class="btn btn-default btn-sm" id="btnSave" onclick="SaveNewDisplay()" title="{% trans 'Enregistrer' %}">
+                    <i class="glyphicon glyphicon-floppy-disk"></i>
+                </button>
+                <button type="button" class="btn btn-default btn-sm" id="btnDelete" data-toggle="modal" data-target="#layoutmodal"
+                        onclick="CallDeletePopup()" title="{% trans 'Supprimer' %}">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </button>
+
+                <span class="dv-grow"></span>
+
+                <label for="txtOwnerName"><b>{% trans "Créateur" %}</b></label>
+                <input type="text" class="form-control input-sm dv-owner" name="txtOwnerName" id="txtOwnerName" value="" readonly>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-default btn-sm dropdown-toggle" id="btnDownload" data-toggle="dropdown"
+                            title="{% trans 'Exporter les données' %}">
+                        <i class="glyphicon glyphicon-export"></i> <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                        <li><a href="#" onclick="exportData('xlsx'); return false;">{% trans "Excel (.xlsx)" %}</a></li>
+                        <li><a href="#" onclick="exportData('csv'); return false;">{% trans "CSV (.csv)" %}</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dv-bar" id="criteria-container">
+                <button type="button" class="btn btn-default btn-sm" onclick="onArrowClick(1)" title="{% trans 'Période précédente' %}">
+                    <i class="glyphicon glyphicon-chevron-left"></i></button>
+                <input type="datetime-local" step="1" class="form-control input-sm dv-dt" name="DataDateFrom" id="DataDateFrom">
+                <b>{% trans "À" %}</b>
+                <input type="datetime-local" step="1" class="form-control input-sm dv-dt" name="DataDateTo" id="DataDateTo">
+                <button type="button" class="btn btn-default btn-sm" onclick="onArrowClick(2)" title="{% trans 'Période suivante' %}">
+                    <i class="glyphicon glyphicon-chevron-right"></i></button>
+                <button type="button" class="btn btn-default btn-sm" onclick="onRefreshClick()" title="{% trans 'Actualiser' %}">
+                    <i class="glyphicon glyphicon-refresh"></i></button>
+
+                <span class="dv-sep"></span>
+
+                <div class="btn-group btn-group-sm dv-range" id="dvRange" title="Time Span">
+                    <label class="btn btn-default"><input type="radio" name="timeRange" value="1h" checked>{% trans "1h" %}</label>
+                    <label class="btn btn-default"><input type="radio" name="timeRange" value="8h">{% trans "8h" %}</label>
+                    <label class="btn btn-default"><input type="radio" name="timeRange" value="1d">{% trans "1d" %}</label>
+                    <label class="btn btn-default"><input type="radio" name="timeRange" value="1w">{% trans "1w" %}</label>
+                    <label class="btn btn-default"><input type="radio" name="timeRange" value="1m">{% trans "1m" %}</label>
+                </div>
+                <button type="button" class="btn btn-default btn-sm" onclick="onDayClick()" title="{% trans 'Maintenant (garde la durée choisie)' %}">
+                    <i class="glyphicon glyphicon-calendar"></i></button>
+                <label class="btn btn-default btn-sm dv-tgl" id="dvAutoBtn" title="{% trans 'Actualisation automatique (5 s)' %}">
+                    <input type="checkbox" id="chkAuto" onclick="onSetTimer()"> {% trans "Auto" %}</label>
+                <label class="btn btn-default btn-sm dv-tgl active" id="dvGapsBtn" title="{% trans 'Ne pas relier la courbe quand il manque des données' %}">
+                    <input type="checkbox" name="chkGaps" id="chkGaps" checked> {% trans "Interpolation" %}</label>
+            </div>
+        </form>
+
+        <div id="dvMessage" class="alert" style="display:none"></div>
+
+        <div class="dv-cards" id="TagValues"></div>
+
+        <div class="dv-tabs">
+            <button type="button" class="dv-tab active" id="tabChart" onclick="showTab('chart')">{% trans "Graphique" %}</button>
+            <button type="button" class="dv-tab" id="tabStats" onclick="showTab('stats')">{% trans "Statistiques" %}</button>
+            <span class="dv-grow"></span>
+            <button type="button" class="btn btn-default btn-sm" id="btnZoomReset" onclick="resetZoom()" style="display:none;margin-right:4px"
+                    title="{% trans 'Réinitialiser le zoom au niveau 1:1' %}">{% trans "Réinitialiser le zoom" %}</button>
+            <button type="button" class="btn btn-default btn-sm" id="btnMax" onclick="toggleMaximize()" title="{% trans 'Maximiser' %}">
+                <i class="glyphicon glyphicon-resize-full"></i></button>
+        </div>
+        <div class="dv-body">
+            <div id="dvEmpty">{% trans "Aucun tag sélectionné." %}</div>
+            <div id="chart-container"></div>
+            <div id="dvStats"></div>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+
+  // Texts used by the script (escaped for JavaScript)
+  {% trans "Veuillez sélectionner un affichage." as m_select %}
+  {% trans "Vous avez atteint le maximum de tags (8)." as m_max %}
+  {% trans "Vous devez entrer un nom." as m_name %}
+  {% trans "L'affichage a été sauvegardé." as m_saved %}
+  {% trans "Un erreur est survenue." as m_error %}
+  {% trans "Un affichage doit être sélectionné." as m_nodisplay %}
+  {% trans "Aucun tag sélectionné." as m_notags %}
+  {% trans "Préparation du fichier..." as m_preparing %}
+  {% trans "Le fichier a été téléchargé : " as m_downloaded %}
+  {% trans "Maximiser" as m_maximize %}
+  {% trans "Restaurer" as m_restore %}
+  {% trans "Période" as m_period %}
+  {% trans "Tag" as c_tag %}
+  {% trans "Unité" as c_unit %}
+  {% trans "Points" as c_n %}
+  {% trans "Min" as c_min %}
+  {% trans "Max" as c_max %}
+  {% trans "Étendue" as c_range %}
+  {% trans "Moyenne" as c_mean %}
+  {% trans "Médiane" as c_median %}
+  {% trans "Écart-type" as c_std %}
+  {% trans "Premier" as c_first %}
+  {% trans "Dernier" as c_last %}
+  {% trans "Variation" as c_delta %}
+  {% trans "Interv. médian" as c_interval %}
+  {% trans "Trous" as c_gaps %}
+  var I18N = {
+    select: "{{ m_select|escapejs }}", maxTags: "{{ m_max|escapejs }}", name: "{{ m_name|escapejs }}",
+    saved: "{{ m_saved|escapejs }}", error: "{{ m_error|escapejs }}", noDisplay: "{{ m_nodisplay|escapejs }}",
+    noTags: "{{ m_notags|escapejs }}", preparing: "{{ m_preparing|escapejs }}", downloaded: "{{ m_downloaded|escapejs }}",
+    maximize: "{{ m_maximize|escapejs }}", restore: "{{ m_restore|escapejs }}", period: "{{ m_period|escapejs }}",
+    cols: ["{{ c_tag|escapejs }}", "{{ c_unit|escapejs }}", "{{ c_n|escapejs }}", "{{ c_min|escapejs }}", "{{ c_max|escapejs }}",
+           "{{ c_range|escapejs }}", "{{ c_mean|escapejs }}", "{{ c_median|escapejs }}", "{{ c_std|escapejs }}",
+           "{{ c_first|escapejs }}", "{{ c_last|escapejs }}", "{{ c_delta|escapejs }}", "{{ c_interval|escapejs }}",
+           "{{ c_gaps|escapejs }}"]
+  };
+
+  var refreshTimer = null;
+  var arrTags = [];
+  var chart = null;
+  var chartData = null;        // last answer of /dataview/data/
+  var chartSeries = [];        // one entry per tag shown on the chart
+  var legendSelected = {};     // tags hidden by a click on the legend are false here
+  var refreshSeq = 0;
+  var messageTimer = null;
+
+  {% get_current_language as DV_LANG %}
+  var DV_FR = "{{ DV_LANG }}" === 'fr';
+  var DECIMAL = DV_FR ? ',' : '.', THOUSANDS = DV_FR ? ' ' : ',';
+
+  /* ------------------------------------------------------------ helpers */
+
+  function esc(s)
+  {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+    });
+  }
+
+  // 1234.5 -> "1 234,50" (French) or "1,234.50"
+  function numberFormat(v, digits)
+  {
+    var p = Math.abs(v).toFixed(digits).split('.');
+    var text = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, THOUSANDS) + (p[1] ? DECIMAL + p[1] : '');
+    return (v < 0 && /[1-9]/.test(text) ? '-' : '') + text;
+  }
+
+  // Axis labels: only as many decimals as the value needs
+  function axisNumber(v)
+  {
+    var text = String(parseFloat(v.toFixed(6)));
+    var dot = text.indexOf('.');
+    return numberFormat(v, dot < 0 ? 0 : Math.min(text.length - dot - 1, 6));
+  }
+
+  // Chart times are the wall clock of the database, sent as if it were UTC (to_ms in views.py)
+  function dateText(ms) { return new Date(ms).toISOString().slice(0, 19).replace('T', ' '); }
+
+  function fmt(v, digits)
+  {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    return numberFormat(v, digits);
+  }
+
+  // Value of a tag: the label of its digital set when it has one (1 -> "Rouge"), else the formatted number
+  function fmtTag(v, digits, states)
+  {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    if (states && Math.floor(v) === v && states[String(v)] !== undefined) return states[String(v)];
+    return fmt(v, digits);
+  }
+
+  function fmtTime(ms)
+  {
+    return ms == null ? '' : dateText(ms);
+  }
+
+  function fmtDuration(sec)
+  {
+    if (sec == null) return '—';
+    if (sec < 60) return numberFormat(sec, sec % 1 ? 1 : 0) + ' s';
+    if (sec < 3600) return Math.floor(sec / 60) + ' min ' + Math.round(sec % 60) + ' s';
+    return Math.floor(sec / 3600) + ' h ' + Math.round((sec % 3600) / 60) + ' min';
+  }
+
+  // Inline message (like the Parameters page). kind: success | danger | warning | info
+  function showMessage(text, kind, sticky)
+  {
+    var box = $('#dvMessage');
+    clearTimeout(messageTimer);
+    box.attr('class', 'alert alert-' + (kind || 'info')).text(text).show();
+    if (kind === 'success' || (kind === 'info' && !sticky))
+      messageTimer = setTimeout(function () { box.fadeOut(); }, 4000);
+  }
+
+  function hideMessage() { clearTimeout(messageTimer); $('#dvMessage').hide(); }
+
+  $('#dvMessage').on('click', hideMessage);
+
+  function ajaxError(xhr)
+  {
+    if (xhr && xhr.responseJSON && xhr.responseJSON.error) return xhr.responseJSON.error;
+    return I18N.error;
+  }
+
+  /* ------------------------------------------------------------ layout */
+
+  function fitHeight()
+  {
+    var root = document.getElementById('dvRoot');
+    var top = root.getBoundingClientRect().top + window.pageYOffset;
+    root.style.height = Math.max(window.innerHeight - top - 14, 420) + 'px';
+    resizeChart();
+  }
+
+  function resizeChart()
+  {
+    var el = document.getElementById('chart-container');
+    if (chart && el.clientWidth > 0 && el.clientHeight > 0)
+      chart.resize();
+  }
+
+  window.addEventListener('resize', fitHeight);
+  if (window.ResizeObserver)
+    new ResizeObserver(resizeChart).observe(document.getElementById('chart-container'));
+
+  $('#treeviewdisplay').bind('mousewheel', function(e) {
+    $(this).scrollTop($(this).scrollTop() - e.originalEvent.wheelDeltaY);
+    return false;
+  });
+
+  function showTab(name)
+  {
+    var chartTab = name === 'chart';
+    $('#tabChart').toggleClass('active', chartTab);
+    $('#tabStats').toggleClass('active', !chartTab);
+    $('#chart-container').css('visibility', chartTab ? 'visible' : 'hidden');
+    $('#dvStats').toggle(!chartTab);
+    if (chartTab) resizeChart();
+  }
+
+  // Maximize: the whole right-hand side (toolbars, tags, chart/statistics) covers the window.
+  // The block is moved under <body> so that no parent element can limit it.
+  var dvHome = null;
+  function toggleMaximize(force)
+  {
+    var main = document.getElementById('dvMain');
+    var on = (typeof force === 'boolean') ? force : !main.classList.contains('dv-max');
+    if (on === main.classList.contains('dv-max')) return;
+    if (on)
+    {
+      dvHome = document.createComment('dvMain');
+      main.parentNode.insertBefore(dvHome, main);
+      document.body.appendChild(main);
+    }
+    else if (dvHome)
+    {
+      dvHome.parentNode.insertBefore(main, dvHome);
+      dvHome.parentNode.removeChild(dvHome);
+      dvHome = null;
+    }
+    main.classList.toggle('dv-max', on);
+    $('#btnMax').attr('title', on ? I18N.restore : I18N.maximize)
+                .find('i').attr('class', 'glyphicon ' + (on ? 'glyphicon-resize-small' : 'glyphicon-resize-full'));
+    setTimeout(resizeChart, 50);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.getElementById('dvMain').classList.contains('dv-max')
+        && !$('.modal.in').length) toggleMaximize(false);
+  });
+
+  // Floating label with the description and the name of a tag (tag tree and value cards)
+  function tipShow(desc, name, e)
+  {
+    var tip = $('#dvTip');
+    tip.html((desc ? '<div class="d">' + esc(desc) + '</div>' : '') + '<div class="n">' + esc(name) + '</div>').show();
+    tipMove(e);
+  }
+
+  function tipMove(e)
+  {
+    var tip = document.getElementById('dvTip');
+    var x = e.clientX + 14, y = e.clientY + 16;
+    if (x + tip.offsetWidth > window.innerWidth - 8) x = e.clientX - tip.offsetWidth - 10;
+    if (y + tip.offsetHeight > window.innerHeight - 8) y = e.clientY - tip.offsetHeight - 10;
+    tip.style.left = Math.max(x, 4) + 'px';
+    tip.style.top = Math.max(y, 4) + 'px';
+  }
+
+  $(document).on('mouseover', '#treeview-tags li.node-treeview-tags', function (e) {
+    var node = $('#treeview-tags').treeview('getNode', $(this).data('nodeid'));
+    if (node && node.type == 'Tag') tipShow(node.description || '', node.text, e);
+  }).on('mouseover', '.dv-tagcard', function (e) {
+    tipShow(this.getAttribute('data-tipdesc'), this.getAttribute('data-tipname'), e);
+  }).on('mousemove', '#treeview-tags li, .dv-tagcard', tipMove
+  ).on('mouseout', '#treeview-tags li, .dv-tagcard', function () { $('#dvTip').hide(); });
+
+  /* ------------------------------------------------------------ page start */
+
+  $(document).ready(function()
+  {
+    document.getElementById("btnSave").disabled = true;
+    document.getElementById("btnDelete").disabled = true;
+    document.getElementById("chkPublic").disabled = true;
+    document.getElementById("chkReadOnly").disabled = true;
+    document.getElementById("chkMultiAxis").disabled = true;
+    document.getElementById("txtDisplayName").disabled = true;
+    document.getElementById("btnDownload").disabled = true;
+
+    document.getElementById("DataDateFrom").value = "{{ DataDateFrom|date:'Y-m-d' }}T{{ DataDateFrom|date:'H:i:s' }}";
+    document.getElementById("DataDateTo").value = "{{ DataDateTo|date:'Y-m-d' }}T{{ DataDateTo|date:'H:i:s' }}";
+
+    // time span buttons and toggles
+    $('#dvRange input').on('change', function () {
+      $('#dvRange label').removeClass('active');
+      $(this).parent().addClass('active');
+      onChangeRange(this.value);
+    });
+    $('#dvRange input:checked').parent().addClass('active');
+    $('#chkAuto').on('change', function () { $('#dvAutoBtn').toggleClass('active', this.checked); });
+    $('#chkGaps').on('change', function () { $('#dvGapsBtn').toggleClass('active', this.checked); onRefreshClick(); });
+
+    fitHeight();
+
+    $.getJSON( {
+                url: "{% url 'tree_data' %}",
+                async:false,
+                success: initTreeview
+                }
+            );
+  });
+
+  function initTreeview(data)
+  {
+      $('#treeviewdisplay').treeview({
+          data: data,
+          multiSelect: false,
+          level: 1,
+          onNodeSelected: onSelectNodeEvent,
+          showBorder: true,
+          selectable: true,
+          });
+  };
+
+  function onSelectNodeEvent (event, node)
+  {
+      DisplayListTags( node.elementid );
+  };
+
+  function DisplayListTags(displayid)
+  {
+      document.getElementById("DisplayId").value = displayid;
+      $.getJSON( {
+          url: "/dataview/tree_tagdata/" + displayid,
+          async:false,
+          success: initTagTreeview
+          }
+      );
+
+      onRefreshClick();
+  };
+
+  function initTagTreeview(data)
+  {
+    document.getElementById("DisplayId").value = data.info.DisplayID;
+    document.getElementById("txtDisplayName").value = data.info.Name;
+    document.getElementById("chkPublic").checked = data.info.IsPublic;
+    document.getElementById("chkReadOnly").checked = data.info.IsReadOnly;
+    document.getElementById("chkMultiAxis").checked = data.info.IsMultiAxis;
+    document.getElementById("txtOwnerName").value = data.info.OwnerName;
+    document.getElementById("btnSave").disabled = data.info.AllowEdit;
+    document.getElementById("btnDelete").disabled = data.info.AllowEdit;
+    document.getElementById("chkPublic").disabled = data.info.AllowEdit;
+    document.getElementById("chkReadOnly").disabled = data.info.AllowEdit;
+    document.getElementById("chkMultiAxis").disabled = data.info.AllowEdit;
+    document.getElementById("txtDisplayName").disabled = data.info.AllowEdit;
+    document.getElementById("btnDownload").disabled = false;
+
+    $('#treeview-tags').treeview({
+          data: data.taglist,
+          multiSelect: true,
+          selectable: true,
+          level: 2,
+          onNodeSelected: onSelectTagNodeEvent,
+          onNodeChecked: onCheckedTagEvent,
+          onNodeUnselected: onUnselectedTagEvent,
+          onNodeUnchecked: onUncheckedTagEvent,
+          showBorder: true,
+          showCheckbox: true,
+          state: {
+              checked: false,
+              disabled: false,
+              expanded: false,
+              selected: false
+            },
+          });
+
+    document.getElementById("lstTags").value = "";
+    document.getElementById("TagList").value = "";
+    arrTags = [];
+  }
+
+  /* ------------------------------------------------------------ tag tree */
+
+  function tryAddTag(node)
+  {
+    $('#treeview-tags').treeview('selectNode', [ node.nodeId, { silent: true } ]);
+    $('#treeview-tags').treeview('checkNode', [ node.nodeId, { silent: true } ]);
+    if(node.type == 'Tag')
+    {
+      var isadded = AddSelectedTag( node.tagid );
+      if(!isadded)
+      {
+        showMessage(I18N.maxTags, 'warning');
+        $('#treeview-tags').treeview('unselectNode', [ node.nodeId, { silent: true } ]);
+        $('#treeview-tags').treeview('uncheckNode', [ node.nodeId, { silent: true } ]);
+      }
+      else
+        onRefreshClick(1);
+    }
+  }
+
+  function onSelectTagNodeEvent (event, node) { tryAddTag(node); };
+  function onCheckedTagEvent (event, node) { tryAddTag(node); }
+
+  function tryRemoveTag(node)
+  {
+    $('#treeview-tags').treeview('unselectNode', [ node.nodeId, { silent: true } ]);
+    $('#treeview-tags').treeview('uncheckNode', [ node.nodeId, { silent: true } ]);
+    if(node.type == 'Tag')
+    {
+      RemoveSelectedTag( node.tagid );
+      onRefreshClick(1);
+    }
+  }
+
+  function onUncheckedTagEvent (event, node) { tryRemoveTag(node); }
+  function onUnselectedTagEvent (event, node) { tryRemoveTag(node); }
+
+  function FindSelectedTag( tagid )
+  {
+    for (var i = 0; i < arrTags.length; i++)
+    {
+      if(arrTags[i] == tagid)
+        return i;
+    }
+    return -1;
+  }
+
+  function AddSelectedTag( tagid )
+  {
+    if( arrTags.length >= 8)
+      return false;
+
+    if( FindSelectedTag( tagid ) < 0)
+      arrTags.push(tagid);
+    document.getElementById("lstTags").value = arrTags;
+    document.getElementById("TagList").value = arrTags;
+    return true;
+  }
+
+  function RemoveSelectedTag( tagid )
+  {
+    var index = FindSelectedTag( tagid );
+    if( index > -1)
+    {
+      arrTags.splice(index, 1);
+      document.getElementById("lstTags").value = arrTags;
+      document.getElementById("TagList").value = arrTags;
+    }
+  }
+
+  /* ------------------------------------------------------------ time controls */
+
+  function onSetTimer()
+  {
+      var chk = document.getElementById("chkAuto");
+      clearTimeout(refreshTimer);
+      if(chk.checked)
+          refreshTimer = setTimeout(onTickEvent, 5000);
+  }
+
+  function onTickEvent() {
+    onDayClick();
+    refreshTimer = setTimeout(onTickEvent, 5000);
+  }
+
+  function dateFormat( dt )
+  {
+      var pad = function (n) { return (n > 9 ? '' : '0') + n; };
+      return [dt.getFullYear(), pad(dt.getMonth() + 1), pad(dt.getDate())].join('-') + 'T' +
+             [pad(dt.getHours()), pad(dt.getMinutes()), pad(dt.getSeconds())].join(':');
+  }
+
+  function onChangeRange( value )
+  {
+    var dtTo = new Date(document.getElementById("DataDateTo").value);
+    document.getElementById("DataDateFrom").value = dateFormat(GetDateFromRange( dtTo, value ));
+    onRefreshClick();
+  }
+
+  function GetDateFromRange( dtTo, strRange, intMode = 1 )
+  {
+    var month = dtTo.getMonth();
+    var day = dtTo.getDate();
+    var h = dtTo.getHours();
+    var dtFrom = new Date(dtTo);
+    var sign = intMode == 1 ? -1 : 1;
+
+    switch(strRange) {
+      case '1h': h += sign * 1; break;
+      case '8h': h += sign * 8; break;
+      case '1d': day += sign * 1; break;
+      case '1w': day += sign * 7; break;
+      case '1m': month += sign * 1; break;
+      default: h -= 1;
+    }
+
+    dtFrom.setMonth(month);
+    dtFrom.setDate(day);
+    dtFrom.setHours(h);
+    return dtFrom;
+  }
+
+  function currentRange() { return document.querySelector('input[name="timeRange"]:checked').value; }
+
+  function onArrowClick( intDirection )
+  {
+    if (intDirection == 1)
+    {
+      var dtTo = new Date(document.getElementById("DataDateFrom").value);
+      document.getElementById("DataDateFrom").value = dateFormat(GetDateFromRange( dtTo, currentRange() ));
+      document.getElementById("DataDateTo").value = dateFormat(dtTo);
+    }
+    else
+    {
+      var dtFrom = new Date(document.getElementById("DataDateTo").value);
+      document.getElementById("DataDateFrom").value = dateFormat(dtFrom);
+      document.getElementById("DataDateTo").value = dateFormat(GetDateFromRange( dtFrom, currentRange(), 2 ));
+    }
+    onRefreshClick();
+  }
+
+  function onDayClick()
+  {
+    var dtTo = new Date();
+    document.getElementById("DataDateFrom").value = dateFormat(GetDateFromRange( dtTo, currentRange() ));
+    document.getElementById("DataDateTo").value = dateFormat(dtTo);
+    onRefreshClick();
+  }
+
+  /* ------------------------------------------------------------ data */
+
+  function onRefreshClick( listevent)
+  {
+    var displayid = document.getElementById("DisplayId").value;
+
+    if(displayid == undefined || displayid == "")
+    {
+      showMessage(I18N.select, 'warning');
+      return;
+    }
+
+    var id = listevent == null ? displayid : 0;
+    var seq = ++refreshSeq;
+    $.ajax({
+      url: "/dataview/data/" + id,
+      dataType: 'json',
+      data: $('#DisplayForm').serialize(),
+      success: function (data) {
+        if (seq !== refreshSeq) return;   // an older answer arriving late
+        hideMessage();
+        renderAll(data);
+      },
+      error: function (xhr) {
+        if (seq !== refreshSeq) return;
+        showMessage(ajaxError(xhr), 'danger', true);
+      }
+    });
+  }
+
+  function renderAll(data)
+  {
+    arrTags = data.tags.slice();
+    document.getElementById("lstTags").value = arrTags;
+    document.getElementById("TagList").value = arrTags;
+
+    renderCards(data.taginfo);
+    buildChart(data);
+    renderStats(data);
+    $('#dvEmpty').toggle(arrTags.length === 0);
+    resizeChart();
+  }
+
+  function renderCards(info)
+  {
+    $('#TagValues').html(info.map(function (t) {
+      return '<div class="dv-tagcard" style="border-left-color:' + esc(t.color) + '" data-tipdesc="' + esc(t.description) + '" data-tipname="' + esc(t.name) + '">' +
+               '<div class="dv-tag-desc">' + esc(t.description || t.name) + '</div>' +
+               '<div class="dv-tag-val">' + esc(fmtTag(t.value, t.digits, t.states)) + ' <small>' + esc(t.unit) + '</small></div>' +
+               '<div class="dv-tag-ts">' + esc(t.timestamp) + '</div>' +
+             '</div>';
+    }).join(''));
+  }
+
+  // Closest real point of a series to time x. Returns null inside a data gap.
+  function pointAt(s, x)
+  {
+    var d = s.data, n = d.length;                     // [[time, value or null], ...]
+    if (!n) return null;
+    var lo = 0, hi = n - 1;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (d[mid][0] < x) lo = mid + 1; else hi = mid; }
+    var i = lo;
+    var at = function (k) { return d[k][1] === null ? null : {x: d[k][0], y: d[k][1]}; };
+    if (d[i][0] < x) return null;                     // after the last point
+    if (d[i][0] === x || i === 0) return at(i);
+    if (s.step) return at(i - 1);                     // staircase series: the value holds until the next point
+    if (d[i - 1][1] === null || d[i][1] === null) return null;   // between two points separated by a gap
+    return (x - d[i - 1][0] <= d[i][0] - x) ? at(i - 1) : at(i);
+  }
+
+  // The "label" shown under the mouse: time + value of every visible tag at that time
+  function tooltipHtml(params)
+  {
+    if (!params.length) return '';
+    var x = params[0].axisValue;
+    var rows = '';
+    chartSeries.forEach(function (s) {
+      if (legendSelected[s.name] === false) return;
+      var p = pointAt(s, x), cu = s.custom || {};
+      var value = p ? esc(fmtTag(p.y, cu.digits, cu.states)) + ' ' + esc(cu.unit || '') : '—';
+      var offset = (p && p.x !== x) ? ' <span class="dim">' + dateText(p.x).slice(11) + '</span>' : '';
+      rows += '<tr><td><span style="color:' + s.color + '">&#9679;</span> ' + esc(s.name) + '</td>' +
+              '<td class="v">' + value + offset + '</td></tr>';
+    });
+    return '<div class="dv-tip"><div class="t">' + fmtTime(x) + '</div><table>' + rows + '</table></div>';
+  }
+
+  // Labels to show on the Y axis number i: one axis per tag in multi-axis mode, else the single
+  // axis, but only when every tag on it uses the same digital set.  null = ordinary numbers.
+  function axisStates(data, i)
+  {
+    var list = data.multiAxis ? [data.taginfo[i]] : data.taginfo;
+    if (!list.length || !list[0] || !list[0].states) return null;
+    var first = JSON.stringify(list[0].states);
+    return list.every(function (t) { return t && t.states && JSON.stringify(t.states) === first; }) ? list[0].states : null;
+  }
+
+  // Room needed by the labels of the Y axis number i, in pixels
+  function axisLabelWidth(i, states)
+  {
+    var longest = 3;
+    if (states)
+      Object.keys(states).forEach(function (k) { longest = Math.max(longest, String(states[k]).length); });
+    else
+      chartSeries.forEach(function (s) {
+        if (s.yAxis !== i) return;
+        var lo = 0, hi = 0;                           // the longest label is one of the two extremes
+        s.data.forEach(function (p) {
+          if (p[1] !== null) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }
+        });
+        var digits = (s.custom || {}).digits || 0;
+        longest = Math.max(longest, numberFormat(lo, digits).length, numberFormat(hi, digits).length);
+      });
+    return Math.min(longest * 7 + 6, 140);
+  }
+
+  function buildChart(data)
+  {
+    if (chart) { chart.dispose(); chart = null; }
+    $('#btnZoomReset').hide();
+    legendSelected = {};
+    chartData = data;
+    chartSeries = data.chart.series.filter(function (s) { return !(s.custom || {}).companion; });
+
+    var left = 0, right = 0;                          // width taken by the Y axes on each side
+    // common grid lines for all axes, except with a digital set (its axis would leave a single interval)
+    var align = !data.chart.yAxis.some(function (a, i) { return axisStates(data, i); });
+    var yAxis = data.chart.yAxis.map(function (a, i) {
+      var states = axisStates(data, i);
+      var color = ((a.labels || {}).style || {}).color || '#666';
+      var unit = (a.title || {}).text || '';
+      var labelWidth = axisLabelWidth(i, states);
+      var width = labelWidth + (unit ? 26 : 10);
+      var offset = a.opposite ? right : left;
+      if (a.opposite) right += width; else left += width;
+
+      var axis = {
+        type: 'value', scale: true, position: a.opposite ? 'right' : 'left', offset: offset,
+        name: unit, nameLocation: 'middle', nameRotate: 90, nameGap: labelWidth + 6, nameTextStyle: { color: color },
+        axisLine: { show: !!data.multiAxis, lineStyle: { color: color } },
+        axisTick: { show: !!data.multiAxis },
+        axisLabel: { color: color, formatter: axisNumber },
+        splitLine: { show: i === 0, lineStyle: { color: '#e6e6e6' } },
+        alignTicks: align
+      };
+      if (states)
+      {
+        // digital set on this axis: whole numbers only, shown as their label
+        axis.minInterval = 1;
+        axis.axisLabel.formatter = function (v) { return states[String(v)] !== undefined ? states[String(v)] : v; };
+      }
+      return axis;
+    });
+
+    var series = data.chart.series.map(function (s) {
+      // companion: lone points (no neighbour, so no line), shown and hidden with their tag
+      if ((s.custom || {}).companion)
+        return { type: 'scatter', name: s.name, yAxisIndex: s.yAxis, data: s.data, symbolSize: 6,
+                 itemStyle: { color: s.color }, silent: true };
+      return { type: 'line', name: s.name, yAxisIndex: s.yAxis, data: s.data,
+               step: s.step ? 'end' : false, connectNulls: false,
+               symbol: 'circle', symbolSize: 5, showSymbol: false,
+               lineStyle: { width: 1.5, color: s.color }, itemStyle: { color: s.color },
+               emphasis: { lineStyle: { width: 1.5 } } };
+    });
+
+    chart = echarts.init(document.getElementById('chart-container'), null, { locale: DV_FR ? 'FR' : 'EN' });
+    chart.setOption({
+      animation: false,
+      useUTC: true,
+      backgroundColor: '#ffffff',
+      grid: { top: 14, bottom: 58, left: left + 8, right: right + 16, outerBoundsMode: 'none' },
+      legend: { type: 'scroll', bottom: 6, textStyle: { fontWeight: 'normal' },
+                data: chartSeries.map(function (s) { return s.name; }) },
+      xAxis: { type: 'time', min: data.range.from, max: data.range.to,
+               axisLine: { onZero: false, lineStyle: { color: '#999' } },
+               axisLabel: { hideOverlap: true },
+               splitLine: { show: true, lineStyle: { color: '#e6e6e6' } } },
+      yAxis: yAxis,
+      // Zoom in time: drag the mouse across the chart. The toolbox is kept off screen.
+      dataZoom: [{ id: 'dvZoom', type: 'inside', xAxisIndex: 0, filterMode: 'none',
+                   zoomOnMouseWheel: false, moveOnMouseMove: false, moveOnMouseWheel: false }],
+      toolbox: { top: -100, feature: { dataZoom: { yAxisIndex: 'none', filterMode: 'none' } } },
+      tooltip: { trigger: 'axis', formatter: tooltipHtml, confine: true, transitionDuration: 0, hideDelay: 50,
+                 backgroundColor: 'rgba(255,255,255,0.96)', borderColor: '#777', borderRadius: 3,
+                 axisPointer: { type: 'line', lineStyle: { color: '#666', type: 'dashed' } } },
+      series: series
+    });
+
+    chart.dispatchAction({ type: 'takeGlobalCursor', key: 'dataZoomSelect', dataZoomSelectActive: true });
+    chart.on('datazoom', updateView);
+    chart.on('legendselectchanged', function (e) { legendSelected = e.selected; updateView(); });
+    updateView();
+  }
+
+  function resetZoom()
+  {
+    if (chart) chart.dispatchAction({ type: 'dataZoom', start: 0, end: 100 });
+  }
+
+  // Round limits for a Y axis showing values from lo to hi
+  function niceRange(lo, hi, whole)
+  {
+    if (lo === hi) { lo -= 1; hi += 1; }
+    var raw = (hi - lo) / 5, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; })
+                                 .filter(function (v) { return v >= raw; })[0] || 10 * mag;
+    if (whole) step = Math.max(1, Math.ceil(step));
+    return { min: +(Math.floor(lo / step) * step).toFixed(10), max: +(Math.ceil(hi / step) * step).toFixed(10) };
+  }
+
+  // After a zoom or a click on the legend: reset button, Y scale of the visible period, point markers
+  function updateView()
+  {
+    if (!chart) return;
+    var zoom = chart.getOption().dataZoom.filter(function (z) { return z.id === 'dvZoom'; })[0];
+    var zoomed = zoom.start > 0.0001 || zoom.end < 99.9999;
+    var span = chartData.range.to - chartData.range.from;
+    var from = chartData.range.from + span * zoom.start / 100;
+    var to = chartData.range.from + span * zoom.end / 100;
+    $('#btnZoomReset').toggle(zoomed);
+
+    var limits = chartData.chart.yAxis.map(function () { return { lo: Infinity, hi: -Infinity }; });
+    var counts = {};
+    chartSeries.forEach(function (s) {
+      var lim = limits[s.yAxis], d = s.data;
+      var add = function (v) { lim.lo = Math.min(lim.lo, v); lim.hi = Math.max(lim.hi, v); };
+      var count = 0;
+      for (var i = 0; i < d.length; i++)
+      {
+        var x = d[i][0], y = d[i][1], next = d[i + 1];
+        if (y === null) continue;
+        if (x >= from && x <= to) { count++; if (legendSelected[s.name] !== false) add(y); }
+        if (legendSelected[s.name] === false || !next || next[1] === null) continue;
+        // the line to the next point enters or leaves the visible period
+        [from, to].forEach(function (edge) {
+          if (x < edge && next[0] > edge) add(s.step ? y : y + (next[1] - y) * (edge - x) / (next[0] - x));
+        });
+      }
+      counts[s.name] = count;
+    });
+
+    var maxMarkers = chart.getWidth() / 10;
+    chart.setOption({
+      // zoomed: the Y axes follow what is visible; else ECharts chooses
+      yAxis: limits.map(function (lim, i) {
+        if (!zoomed || lim.lo > lim.hi) return { min: null, max: null };
+        return niceRange(lim.lo, lim.hi, !!axisStates(chartData, i));
+      }),
+      series: chartData.chart.series.map(function (s) {
+        return (s.custom || {}).companion ? {} : { showSymbol: counts[s.name] <= maxMarkers };
+      })
+    });
+  }
+
+  function renderStats(data)
+  {
+    var h = '<div class="dv-stats-head">' + esc(I18N.period) + ' : ' + esc(data.range.fromText) + ' → ' +
+            esc(data.range.toText) + '</div>';
+    if (!data.taginfo.length)
+    {
+      $('#dvStats').html(h + '<p class="text-muted">' + esc(I18N.noTags) + '</p>');
+      return;
+    }
+    h += '<table class="table table-condensed table-bordered dv-stats"><thead><tr>' +
+         I18N.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    data.taginfo.forEach(function (t, i) {
+      var s = data.stats[i], d = t.digits, d2 = Math.min(d + 1, 6);
+      var num = function (v, dg, tip) {
+        return '<td class="num"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + fmt(v, dg) + '</td>';
+      };
+      // Digital set: min, max, first and last are shown as labels; average, median, etc. mean nothing there
+      var lab = function (v, tip) {
+        return '<td class="num"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + esc(fmtTag(v, 0, t.states)) + '</td>';
+      };
+      var blank = '<td class="num">—</td>';
+      h += '<tr><td><span class="dv-swatch" style="background:' + esc(t.color) + '"></span>' + esc(t.name) +
+           (t.description ? '<div class="dv-tag-sub">' + esc(t.description) + '</div>' : '') + '</td>' +
+           '<td>' + esc(t.unit) + '</td>' +
+           '<td class="num">' + numberFormat(s.n, 0) + '</td>' +
+           (t.states
+             ? lab(s.min, fmtTime(s.minT)) + lab(s.max, fmtTime(s.maxT)) + blank + blank + blank + blank +
+               lab(s.first, fmtTime(s.firstT)) + lab(s.last, fmtTime(s.lastT)) + blank
+             : num(s.min, d, fmtTime(s.minT)) + num(s.max, d, fmtTime(s.maxT)) + num(s.range, d) +
+               num(s.mean, d) + num(s.median, d) + num(s.std, d2) +
+               num(s.first, d, fmtTime(s.firstT)) + num(s.last, d, fmtTime(s.lastT)) + num(s.delta, d)) +
+           '<td class="num">' + fmtDuration(s.interval) + '</td>' +
+           '<td class="num">' + s.gaps + '</td></tr>';
+    });
+    $('#dvStats').html(h + '</tbody></table>');
+  }
+
+  /* ------------------------------------------------------------ displays */
+
+  function GetNewDisplay()
+  {
+    $.ajax({
+        type: 'POST',
+        url: "/dataview/create/",
+        dataType: 'json',
+        success: initTagTreeview,
+        error: function (xhr) { showMessage(ajaxError(xhr), 'danger', true); },
+        async: false
+      });
+
+    var displayid = document.getElementById("DisplayId").value
+    $.getJSON( {
+                  url: "/dataview/tree_dataselect/" + displayid,
+                  success: initTreeview,
+                  async: false
+                  }
+              );
+
+    onRefreshClick();
+    ScrollToNode("treeviewdisplay", document.getElementById("txtDisplayName"));
+  }
+
+  function SaveNewDisplay()
+  {
+    var name = document.getElementById("txtDisplayName").value;
+    if(name == "")
+    {
+      showMessage(I18N.name, 'warning');
+      return;
+    }
+
+    $.ajax({
+        type: 'POST',
+        url: "{% url 'save_display' %}",
+        dataType: 'json',
+        data: $('#DisplayForm').serialize(),
+        success: function (data) {
+                  showMessage(I18N.saved, 'success');
+
+                  var displayid = document.getElementById("DisplayId").value
+                  $.getJSON( {
+                                url: "/dataview/tree_dataselect/" + displayid,
+                                success: initTreeview,
+                                async: false
+                                }
+                            );
+
+                  ScrollToNode("treeviewdisplay", document.getElementById("txtDisplayName"));
+                },
+        error: function (xhr) { showMessage(ajaxError(xhr), 'danger', true); }
+      });
+  }
+
+  function CallDeletePopup()
+  {
+    var displayid = document.getElementById("DisplayId").value
+    CallPopup("/dataview/call_deletedisplay/" + displayid);
+  }
+
+  function ScrollToNode(treeName, nodeText)
+  {
+    var pattern = nodeText.value;
+    var options = { ignoreCase: true, exactMatch: true, revealResults: true };
+
+    var treeLink = "#" + treeName;
+    var arNodes = $(treeLink).treeview('search', [pattern, options]);
+    if (!arNodes.length) { $(treeLink).treeview('clearSearch'); return; }
+    $(treeLink).treeview('selectNode', [ arNodes[0].nodeId, { silent: true } ]);
+    $(treeLink).treeview('clearSearch');
+
+    // Scroll to the selected element
+    var filter = pattern.toUpperCase();
+    var li = document.getElementById(treeName).getElementsByTagName("li");
+    for (var i = 0; i < li.length; i++) {
+      if (li[i].innerHTML.toUpperCase().indexOf(filter) > -1)
+        li[i].scrollIntoView(false);
+    }
+  }
+
+  /* ------------------------------------------------------------ export */
+
+  function exportData(kind)
+  {
+    var displayid = document.getElementById("DisplayId").value
+    if(displayid == '')
+    {
+      showMessage(I18N.noDisplay, 'warning');
+      return;
+    }
+    if (!arrTags.length)
+    {
+      showMessage(I18N.noTags, 'warning');
+      return;
+    }
+
+    var url = (kind === 'xlsx' ? "{% url 'export_xlsx' %}" : "{% url 'get_csv' %}") + '?' + $('#DisplayForm').serialize();
+    var button = document.getElementById("btnDownload");
+    button.disabled = true;
+    showMessage(I18N.preparing, 'info', true);
+
+    fetch(url, { credentials: 'same-origin' })
+      .then(function (r) {
+        if (r.ok)
+        {
+          var cd = r.headers.get('Content-Disposition') || '';
+          var m = /filename\*=UTF-8''([^;]+)/i.exec(cd) || /filename="?([^";]+)"?/i.exec(cd);
+          var fname = m ? decodeURIComponent(m[1]) : 'uhistorian.' + kind;
+          return r.blob().then(function (b) { return { blob: b, name: kind === 'csv' ? 'uhistorian.csv' : fname }; });
+        }
+        return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || I18N.error); });
+      })
+      .then(function (res) {
+        saveBlob(res.name, res.blob);
+        showMessage(I18N.downloaded + res.name, 'success');
+      })
+      .catch(function (e) { showMessage(e.message || I18N.error, 'danger', true); })
+      .then(function () { button.disabled = false; });
+  }
+
+  function saveBlob(name, blob)
+  {
+    var url = window.URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
+  }
+
+</script>
+{% endblock %}

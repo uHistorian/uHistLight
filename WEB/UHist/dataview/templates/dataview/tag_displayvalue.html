@@ -1,0 +1,17 @@
+
+{% block content %}
+
+
+<div>
+    <svg width="20" height="20">
+        <rect width="20" height="20" style="fill:{{ TagColor }};stroke-width:3;stroke:rgb(0,0,0)" />
+    </svg>
+    {{ TagDescription }}
+</div>
+<div>
+    {{ TagValue }} {{ TagUnit }}
+</div>
+{{ TagTimeStamp|date:'Y-m-d H:i:s' }}
+
+
+{% endblock %}

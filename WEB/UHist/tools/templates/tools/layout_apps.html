@@ -1,0 +1,31 @@
+{% extends 'tools/layout_base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<nav class="navbar navbar-inverse" style="background-color: #186AB6;">
+    <div class="container-fluid">
+            
+        <div class="navbar-header">
+            <h2 style="color:white;"> uHistorian </h2>
+            
+        </div>
+        
+        <ul class="nav navbar-nav navbar-right">
+            {% include 'tools/language_selector.html' %}
+            <li><form method="post" action="{% url 'logout' %}" style="display:inline;margin:0;">{% csrf_token %}<button type="submit" class="btn btn-link" style="color:white;;padding:15px;line-height:20px;border:0;text-decoration:none;"><span class="glyphicon glyphicon-log-out"></span> {% trans "Logout" %}</button></form></li>
+        </ul>
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="{% url 'changepasswordform' %}" style="color:white;"><span class="glyphicon glyphicon-lock"></span> {% trans "Mot de passe" %}</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-container">
+        {% block layoutcontent %}
+        {% endblock %}    
+
+</div>
+
+
+{% endblock %}   

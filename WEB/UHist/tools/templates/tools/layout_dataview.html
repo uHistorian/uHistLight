@@ -1,0 +1,28 @@
+{% extends 'tools/layout_base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<nav class="navbar navbar-inverse" style="background-color: #186AB6;">
+    <div class="container-fluid">
+            
+        <div class="navbar-header">            
+            <h4 style="color:white;"><img class="sticky" src="{% static "img/Line-chart-icon.png" %}" alt="Avatar" style="width:20%"> {% trans "Dataview" %} </h4>
+        </div>
+		
+        <ul class="nav navbar-nav navbar-right">
+            {% include 'tools/language_selector.html' %}
+			<li><a href="{% url 'uhist' %}"  style="color:white;">{% trans "Home" %}</a></li>
+            <li><form method="post" action="{% url 'logout' %}" style="display:inline;margin:0;">{% csrf_token %}<button type="submit" class="btn btn-link" style="color:white;;padding:15px;line-height:20px;border:0;text-decoration:none;"><span class="glyphicon glyphicon-log-out"></span> {% trans "Logout" %}</button></form></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-container">
+        {% block layoutdataview %}
+        {% endblock %}    
+
+</div>
+
+
+{% endblock %}   

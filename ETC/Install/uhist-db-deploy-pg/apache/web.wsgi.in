@@ -1,0 +1,39 @@
+# uHistorian web site, loaded by Apache (mod_wsgi)  (27DEC2026)
+# Written by apache.sh from apache/web.wsgi.in. The passwords are copied to /run when
+# Apache starts (apache2.service.d/uhistorian.conf), readable by @USER@ only.
+import os
+import socket
+import subprocess
+import sys
+
+ROOT = '@ROOT@'
+RUN = '/run/uhist-web/'
+
+def secret(name):
+    with open(RUN + name, encoding='utf-8') as f:
+        return f.read().strip()
+
+hosts = ['localhost', '127.0.0.1', socket.gethostname(), socket.gethostname() + '.local']
+hosts += subprocess.run(['hostname', '-I'], capture_output=True, text=True).stdout.split()
+with open('@LIB@/hosts', encoding='utf-8') as f:
+    hosts += f.read().split()
+
+os.environ.update({
+    'UHIST_DB_ENGINE': 'postgresql',
+    'UHIST_DB_NAME': '@DB@',
+    'UHIST_DB_PASSWORD': secret('db_service'),      # equation test (CalcTest.py)
+    'UHIST_UHDB_WEB': secret('db_web'),
+    'UHIST_DJANGO_SECRET_KEY': secret('django_secret_key'),
+    'UHIST_ALLOWED_HOSTS': ','.join(hosts),
+    'UHIST_HTTPS': '1',
+    'UHIST_LIB_DIR': ROOT + '/BIN/Lib',
+    'UHIST_CALCTEST': ROOT + '/BIN/Main/CalcTest.py',
+    'UHIST_PYTHON': ROOT + '/BIN/venv/bin/python',
+    'UHIST_LOG_DIR': '/var/log/uhist-pg',
+    'PYTHONPATH': ROOT + '/BIN/Lib',                # for the programs started by the site
+    'PYTHONDONTWRITEBYTECODE': '1',
+})
+sys.dont_write_bytecode = True
+sys.path[:0] = [ROOT + '/WEB/UHist', ROOT + '/BIN/Lib']
+
+from UHist.wsgi import application

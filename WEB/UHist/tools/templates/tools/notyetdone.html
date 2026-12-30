@@ -1,0 +1,34 @@
+{% extends 'tools/layout_notyetdone.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+
+<!-- <div class="col-md-6"> -->
+<!-- <br> -->
+    <!-- <h3>{{title}}</h3> -->
+<!-- </div> -->
+<!-- <br> -->
+<!-- <br> -->
+<!-- <br> -->
+<!-- <br> -->
+
+<div class="page-container">
+    <br>
+    <h3>{% trans "uHistorian - Applications" %}</h3>
+    <br>
+    <div class="btn-group-vertical" style="width:40%;">
+
+        <a class="btn btn-primary"  href="{% url 'dataview' %}"> <h4> <img class="sticky" src="{% static "img/Line-chart-icon.png" %}" alt="Avatar" style="width:10%"> {% trans "Dataview" %} </h4> </a>
+        
+        {% if configRight %}
+            <a class="btn btn-primary" href="/tools/config/" > <h4> <img class="sticky" src="{% static "img/configIco.png" %}" alt="Avatar" style="width:10%"> {% trans "Configuration" %}</h4></a>
+        {% endif %}
+		
+        <a class="btn btn-primary"  href="{% url 'notyetdone' %}"> <h4> <img class="sticky" src="{% static "img/notification.png" %}" alt="Avatar" style="width:10%"> {% trans "Notifications" %} </h4> </a>
+		
+    </div>
+
+</div>
+
+{% endblock %}

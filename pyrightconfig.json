@@ -1,0 +1,7 @@
+{
+    "extraPaths": [
+        "BIN/Lib"
+    ],
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none"
+}

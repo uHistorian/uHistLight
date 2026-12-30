@@ -1,0 +1,222 @@
+{% extends 'tools/layout.html' %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+
+<style>
+    /* Same look as the Dataview page: bordered panels, icon-only black/white buttons, floating labels */
+    #tgRoot { display: flex; gap: 10px; min-height: 420px; }
+    #tgRoot.tg-list-left { flex-direction: row-reverse; }
+    #tgMain { flex: 1 1 0; min-width: 0; overflow: auto; border: 1px solid darkgray; background: #fff; padding: 10px; }
+    #tgMain #details > .panel-body { border: 0 !important; padding: 0; }
+    /* The form uses fixed widths (600/450/650 px): let them shrink to the panel */
+    #details .form-inline .form-group { max-width: 100%; }
+    #details textarea.form-control, #details input.form-control, #details select.form-control { max-width: 100%; }
+    /* Equation editor: columns at their natural width, wrapping instead of a horizontal scrollbar */
+    #Editor .row { flex-wrap: wrap; }
+    #Editor .column { flex: 0 0 auto !important; }
+    #Editor .column:empty, #Editor .column:last-child:not(:has(*)) { display: none; }
+    #tgEmpty { color: #777; text-align: center; padding-top: 80px; }
+
+    #datagrid { flex: 0 0 500px; width: 500px; min-height: 0; display: flex; flex-direction: column;
+                border: 1px solid darkgray; padding: 0 10px 10px 10px; background: #fff; }
+    #datagrid h4 { margin: 10px 0; }
+    #datagrid .tg-filter { margin-bottom: 6px; }
+    #datagrid .dataTables_filter { float: none; text-align: left; margin: 0; }
+    #datagrid .dataTables_filter label { font-weight: bold; margin: 0; width: 100%; display: flex; align-items: center; gap: 6px; }
+    #datagrid .dataTables_filter input { flex: 1 1 auto; margin: 0; }
+    #datagrid .dataTables_scrollBody { border-bottom: 1px solid darkgray; }
+    #tagtable { table-layout: fixed; }
+    #tagtable td, #tagtable th { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #tagtable td { cursor: default; }
+    #tgFoot { margin-top: 8px; min-height: 34px; }
+
+    #tgTip { position: fixed; z-index: 1100; display: none; pointer-events: none; max-width: 480px; background: rgba(255,255,255,.97);
+             border: 1px solid #777; border-radius: 3px; padding: 5px 9px; box-shadow: 0 2px 6px rgba(0,0,0,.25); font-size: 12px; }
+    #tgTip .d { font-weight: bold; }
+    #tgTip .n { color: #555; }
+</style>
+
+<div id="tgTip"></div>
+
+<div id="tgRoot" class="tg-list-left">
+
+    <div id="tgMain">
+        <div id="details">
+            <div id="tgEmpty">{% trans "Sélectionnez un tag dans la liste ou cliquez sur + pour en créer un." %}</div>
+        </div>
+    </div>
+
+    <div id="datagrid">
+        <h4>{% trans "Liste des tags" %}</h4>
+        <table id="tagtable" class="display" width="100%">
+            <thead>
+                <tr>
+                    <th>{% trans "Nom" %}</th>
+                    <th>{% trans "Description" %}</th>
+                    <th>{% trans "ID" %}</th>
+                </tr>
+            </thead>
+        </table>
+        <div id="tgFoot">
+            {% if addTag == 1 %}
+                <button type="button" class="btn btn-default" onclick="DisplayNewTag()" title="{% trans 'Ajouter un tag' %}">
+                    <i class="glyphicon glyphicon-plus"></i>
+                </button>
+            {% else %}
+                <h4 style="margin:6px 0">{% trans "Tag limite atteinte:" %} {{maxTags}}</h4>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<script  type="text/javascript">
+
+    // Tag to select when the page opens (after a save / a creation)
+    var pendingTagName = "{{ tagName|escapejs }}";
+
+    function fitLayout()
+    {
+        var root = document.getElementById('tgRoot');
+        if (!root) return;
+        var top = root.getBoundingClientRect().top + window.pageYOffset;
+        root.style.height = Math.max(window.innerHeight - top - 14, 420) + 'px';
+
+        var grid = $('#datagrid');
+        var body = grid.find('.dataTables_scrollBody');
+        if (!body.length || !grid.is(':visible')) return;
+        var h = grid.innerHeight() - (body.offset().top - grid.offset().top) - $('#tgFoot').outerHeight(true) - 12;
+        body.css({'height': Math.max(h, 100) + 'px', 'max-height': 'none'});
+        $('#tagtable').DataTable().columns.adjust();
+    }
+
+    $(document).ready(function()
+    {
+        var oTable = $('#tagtable').dataTable({
+
+            select: {
+                    style: 'single'
+                    } ,
+            processing: true,
+            serverSide: true,
+            deferRender: true,
+            stateSave: false,
+            autoWidth: false,
+            ajax: {
+                    "url": "{% url 'tag_list_json' %}",
+                    "dataType": "json",
+                    "async": false
+                    },
+            scrollY: "300px",
+            scrollCollapse: false,
+            paging:   false,
+            ordering: true,
+            order: [[0, 'asc']],
+            info:     false,
+            searching: true,
+            dom: '<"tg-filter"f>rt',
+            columns: [
+                { width: '190px' },
+                { orderable: false },
+                { width: '62px', className: 'text-right' }
+            ],
+            language: {
+                        processing:     '{% trans "Traitement en cours..." %}',
+                        search:         '{% trans "Rechercher&nbsp;:" %}',
+                        lengthMenu:     '{% trans "Afficher _MENU_ &eacute;l&eacute;ments" %}',
+                        info:           '{% trans "Affichage de l&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments" %}',
+                        infoEmpty:      '{% trans "Affichage de l&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments" %}',
+                        infoFiltered:   '{% trans "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)" %}',
+                        infoPostFix:    "",
+                        loadingRecords: '{% trans "Chargement en cours..." %}',
+                        zeroRecords:    '{% trans "Aucun &eacute;l&eacute;ment &agrave; afficher" %}',
+                        emptyTable:     '{% trans "Aucune donn&eacute;e disponible dans le tableau" %}',
+                        paginate: {
+                            first:      '{% trans "Premier" %}',
+                            previous:   '{% trans "Pr&eacute;c&eacute;dent" %}',
+                            next:       '{% trans "Suivant" %}',
+                            last:       '{% trans "Dernier" %}'
+                                },
+                        aria: {
+                            "sSortAscending":  '{% trans ": activer pour trier la colonne par ordre croissant" %}',
+                            "sSortDescending": '{% trans ": activer pour trier la colonne par ordre d&eacute;croissant" %}'
+                        }
+                    },
+            initComplete: function(settings, json) { fitLayout(); }
+        });
+
+        var table = $('#tagtable').DataTable();
+
+        table.on( 'select', function ( e, dt, type, indexes )
+                            {
+                                var rowData = table.rows( indexes ).data();
+                                DisplayTagDetail(rowData[0][2]);
+                            }
+                );
+
+        // Select the saved / created tag once its row is in the list.
+        // The list is loaded synchronously (ajax async:false), so the first draw is already
+        // done here: select now, and again after any later draw if the row was not there yet.
+        function selectPending()
+        {
+            if (pendingTagName == "") return;
+            table.rows().every( function ( rowIdx )
+                {
+                    if (pendingTagName != "" && pendingTagName == this.data()[0])
+                    {
+                        pendingTagName = "";
+                        this.select();
+                        var node = this.node();
+                        if (node) node.scrollIntoView({block: 'nearest'});
+                    }
+                }
+            );
+        }
+        table.on( 'draw', selectPending );
+        selectPending();
+
+        // Floating label with the whole name, description and ID of the hovered row
+        $('#tagtable tbody').on('mouseover', 'tr', function (e)
+            {
+                var d = table.row(this).data();
+                if (!d) return;
+                var tip = $('#tgTip');
+                tip.empty()
+                   .append($('<div class="d">').text(d[1] || ''))
+                   .append($('<div class="n">').text(d[0] + '   (ID ' + d[2] + ')'))
+                   .css({display: 'block'});
+                moveTip(e);
+            })
+            .on('mousemove', 'tr', moveTip)
+            .on('mouseout', 'tr', function () { $('#tgTip').hide(); });
+
+        $(window).on('resize', fitLayout);
+        fitLayout();
+    });
+
+    function moveTip(e)
+    {
+        var tip = document.getElementById('tgTip');
+        var x = e.clientX + 14, y = e.clientY + 16;
+        if (x + tip.offsetWidth > window.innerWidth - 6) x = e.clientX - tip.offsetWidth - 14;
+        if (y + tip.offsetHeight > window.innerHeight - 6) y = e.clientY - tip.offsetHeight - 10;
+        tip.style.left = Math.max(x, 4) + 'px';
+        tip.style.top = Math.max(y, 4) + 'px';
+    }
+
+    function DisplayTagDetail(id)
+    {
+        $('#details').load('/tags/tag/' + id + '/updatecontent/');
+    };
+
+    function DisplayNewTag()
+    {
+        var table = $('#tagtable').DataTable();
+        table.row( { selected: true } ).deselect();
+        $('#details').load("{% url 'tag_new' %}");
+
+    };
+
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% load i18n %}
+{% block content %}
+
+{% include "notifications/panel_style.html" %}
+{% include "notifications/form_errors.html" %}
+
+<form id="ConditionForm" class="pm-panel" action="{% url 'condition_editcontent' pk=notificationcondition.RecordID %}" method="POST" autocomplete="off">
+        {% csrf_token %}
+        {{ form.RecordID }}
+        {{ form.NotificationID }}
+        {{ form.ConditionID.as_hidden }}
+
+        <div class="nf-head">
+            <h4>{% trans "Condition" %} {{ notificationcondition.ConditionID }}</h4>
+            <div>
+                <button type="submit" class="btn btn-default btn-sm" title="{% trans "Enregistrer" %}">
+                    <i class="glyphicon glyphicon-floppy-disk"></i>
+                </button>
+                <a class="btn btn-default btn-sm" href="#" data-toggle="modal" data-target="#layoutmodal" onclick="CallDeleteConditionPopup()" title="{% trans "Effacer" %}">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="nf-row">
+            <div>{{ form.ConditionName.label_tag }}</div>
+            <div class="nf-f">{{ form.ConditionName }}</div>
+            <div>{{ form.TagID.label_tag }}</div>
+            <div class="nf-f">{{ form.TagID }}</div>
+            <div class="nf-s">{{ form.ConditionOperator }}</div>
+            <div class="nf-f">{{ form.ConditionValue }}</div>
+        </div>
+        <div class="nf-row">
+            <div>{{ form.ChainOperator.label_tag }}</div>
+            <div class="nf-s">{{ form.ChainOperator }}</div>
+            <div>{{ form.Notes.label_tag }}</div>
+            <div class="nf-f">{{ form.Notes }}</div>
+        </div>
+</form>
+
+<script  type="text/javascript">
+
+    function CallDeleteConditionPopup()
+    {
+        CallPopup("{% url 'condition_delete' pk=notificationcondition.RecordID %}");
+    }
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+# /etc/uhistorian/services/uhopenweather.service.in
+#
+# Model of the unit of one OpenWeather site (interface instance). uhist-iface-service copies it to
+# /etc/systemd/system/uhopenweather<InstanceID>.service, replacing the INSTANCE placeholder by the
+# InstanceID (DataSourceInstance.InstanceID), e.g. uhopenweather3.service runs
+# "OpenWeather.py -v 3". Edit this model, not the generated files: they are
+# rewritten at every start or restart from the Parameters page.
+# Install:  sudo install -D -o root -g root -m 644 uhopenweather.service.in /etc/uhistorian/services/uhopenweather.service.in
+# It must stay root-owned: its commands run as root.
+
+[Unit]
+Description=uHistorian OpenWeather interface (site instance @INSTANCE@)
+Wants=network-online.target
+After=network-online.target
+# If SQL Server runs on this machine, also wait for it:
+# After=mssql-server.service
+
+[Service]
+Type=simple
+# Python of the uHistorian venv (inside the venv: "which python3")
+ExecStart=/UHist/BIN/venv/bin/python3 -u /UHist/BIN/Interface/OpenWeather/OpenWeather.py -v @INSTANCE@
+WorkingDirectory=/UHist/BIN/Interface/OpenWeather
+# Runs as root like the other uHistorian programs today. With a dedicated user,
+# give it the uhsecrets group to read /etc/uhistorian/openweather/api_key.
+#User=uhist
+#Group=uhsecrets
+Restart=on-failure
+RestartSec=10
+# 2 = configuration error of the instance: wait for a fix on the Parameters page;
+# 78 = configuration error found by Config.py (SQL password, secret file...)
+RestartPreventExitStatus=2 78
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

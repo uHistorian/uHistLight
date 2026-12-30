@@ -1,0 +1,13 @@
+# /etc/uhistorian/services/uhist-services.list
+#
+# uHistorian services shown on the Parameters page, section "Services uHistorian",
+# one systemd unit name per line, without ".service". The page can restart, stop,
+# start and disable only the services listed here (uhist-iface-service checks it).
+# Letters, digits, - and _ only. Lines starting with # are ignored.
+# Install:  sudo install -D -o root -g root -m 644 uhist-services.list /etc/uhistorian/services/uhist-services.list
+# It must stay root-owned: it decides which services the web site may control.
+uhcalc
+uhnotif
+uhtotalizer
+uhwatchdog
+uhpcinfo

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#
+# uh-update - Update uHistorian from a release archive. Installed as /usr/local/sbin/uh-update.
+# Extracts the archive and runs the update script of the NEW version.
+#
+# Modified by     Date         Comments
+# M. Daigle       29DEC2026    First version.
+#
+# Usage:  sudo uh-update uhistorian-VERSION.tar.gz [options of update.sh: --check, --yes...]
+#         When a file SHA256SUMS is beside the archive, the archive is verified with it.
+
+set -euo pipefail
+
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+if [[ $# -lt 1 || "$1" == -h || "$1" == --help ]]; then
+    echo "Usage: sudo uh-update uhistorian-VERSION.tar.gz [--check] [--yes] [--force] [--verbose]"
+    exit 2
+fi
+ARCHIVE="$1"; shift
+[[ ${EUID} -eq 0 ]] || die "Run with sudo:  sudo uh-update ${ARCHIVE}"
+[[ -f "${ARCHIVE}" ]] || die "File not found: ${ARCHIVE}"
+ARCHIVE="$(realpath "${ARCHIVE}")"
+
+sums="$(dirname "${ARCHIVE}")/SHA256SUMS"
+if [[ -f "${sums}" ]]; then
+    expected="$(awk -v n="$(basename "${ARCHIVE}")" '$2 == n || $2 == "*" n {print $1; exit}' "${sums}")"
+    if [[ -n "${expected}" ]]; then
+        [[ "$(sha256sum "${ARCHIVE}" | awk '{print $1}')" == "${expected}" ]] \
+            || die "The archive does not match SHA256SUMS: download it again."
+        echo "Archive verified with SHA256SUMS."
+    fi
+fi
+
+WORK="$(mktemp -d /var/tmp/uhistorian-update.XXXXXX)"
+trap 'rm -rf -- "${WORK:?}"' EXIT
+tar -xzf "${ARCHIVE}" -C "${WORK}" --no-same-owner || die "This is not a readable .tar.gz archive."
+shopt -s nullglob
+scripts=("${WORK}"/*/ETC/Install/update.sh)
+(( ${#scripts[@]} == 1 )) || die "This archive is not a uHistorian kit (ETC/Install/update.sh not found)."
+
+bash "${scripts[0]}" "$@"

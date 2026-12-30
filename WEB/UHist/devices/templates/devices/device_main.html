@@ -1,0 +1,270 @@
+{% extends 'tools/layout.html' %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+
+
+<div style="transform: scale(1.0);">
+    <div class="col-md-4">
+        <h3 style="color:#369;">{{ title }}</h3>
+
+        <div class="input-group">
+            <input type="text" id="input-search" class="form-control" 
+                placeholder='{% trans "Recherche..." %}' value=""
+                onkeyup="onSearchEvent()"
+            >
+            <div class="input-group-btn">
+                <button id="btn-search" class="btn btn-default" type="submit" onclick="onSearchEvent()">
+                    <i class="glyphicon glyphicon-search" ></i>
+                </button>
+                <button id="btn-clear-search" class="btn btn-default" type="submit" onclick="onClearSearchEvent()">
+                    <i class="glyphicon glyphicon-remove"></i>
+                </button>
+            </div>
+        </div>    
+        
+        <br>
+
+        <div id="treeview-searchable"  style="height: 700px; overflow-y: scroll;"></div>
+        <br>
+        
+        {% if addDevice == 1 %}
+            <button class="btn btn-default" onclick="DisplayNewDevice()" >
+                <i class="glyphicon glyphicon-plus"></i>
+            </button>
+        {% else %}
+            <h4>{% trans "Limite de dispositifs atteinte :" %} {{maxDevices}}</h4>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div style="transform: scaleY(1.0);">
+    <div  class="col-md-8">
+        <div id="details">{% if panel_target == "details" %}{% include panel %}{% endif %}</div>
+        <div id="sensor">{% if panel_target == "sensor" %}{% include panel %}{% endif %}</div>
+    </div>
+</div>
+
+
+<script  type="text/javascript">
+
+//Initialization of treeviews
+$(document).ready(function() {
+
+    $.getJSON( {
+            url: '/devices/device_data/',
+            async:false,
+            success: initTreeview
+            }
+        ); 
+
+    var rectList = document.getElementById("treeview-searchable").getBoundingClientRect();
+    document.getElementById('treeview-searchable').style.height = (window.innerHeight - 100 - rectList.top) + "px";
+
+});
+
+function reportWindowSize() 
+{
+    var rectList = document.getElementById("treeview-searchable").getBoundingClientRect();
+    document.getElementById('treeview-searchable').style.height = (window.innerHeight - 100 - rectList.top) + "px";
+
+}
+
+window.onresize = reportWindowSize;
+
+
+$.when( $.ready ).then(function() {
+  // Document is ready.
+
+ 
+    // if a deviceid is passed as arguments, select this module
+    
+    // if ('{{sType}}' == 'Device') 
+    // {  
+    //     var pattern = '{{nDeviceID}} - ';
+    //     var options = {
+    //                     ignoreCase: true,
+    //                     exactMatch: false,
+    //                     revealResults: true
+    //                 };
+    //     searchNodes ( pattern, options);  
+    // }
+
+    // if ('{{sType}}' == 'Sensor') 
+    // {  
+    //     var pattern = '{{sText}}';
+    //     var options = {
+    //                     ignoreCase: false,
+    //                     exactMatch: true,
+    //                     revealResults: true
+    //                 };
+    //     searchNodes ( pattern, options); 
+    // } 
+
+    var trv = $('#treeview-searchable').data('treeview');
+    trv.collapseAll();
+    var allCollapsedNodes = trv.getCollapsed();
+    var node = GetNode( allCollapsedNodes, '{{sType}}', '{{nDeviceID}}', '{{nSensorID}}' );
+    if(node != 'notfound')
+        selectNode ( node);
+
+});
+
+function GetNode( nodes, type, deviceid, sensorid )
+{
+
+    var dev = FindNode( nodes, 'Device', parseInt(deviceid));
+    if( type == 'Device' )
+    {
+        return dev;
+    }
+
+    if( dev === 'notfound' || !dev.nodes )
+    {
+        return 'notfound';
+    }
+
+    var sensor = FindNode( dev.nodes, 'Sensor', parseInt(sensorid));
+    if( type == 'Sensor' )
+    {
+        return sensor;
+    }    
+
+    return 'notfound';
+
+}
+
+function FindNode( nodes, type, id)
+{
+    var i;
+    for (i = 0; i < nodes.length; i++) { 
+      
+        var element = nodes[i];
+        if( element.elementid == id && type == element.type)
+        {
+            return element;
+        }
+    };
+
+    return 'notfound';
+}
+
+function onLoadDataError() 
+{
+    alert('there was an error while fetching events!');
+}
+
+function initTreeview(data)
+{
+    $('#treeview-searchable').treeview({
+        data: data,
+        multiSelect: false,
+        level: 1,
+        onNodeSelected: onSelectNodeEvent,
+        });
+
+        $('#treeview-searchable').treeview('collapseAll', { silent: true });
+};
+
+function onSelectNodeEvent (event, node) 
+{
+    if(node.type === 'Device')
+    {
+        DisplayDeviceDetail(node.deviceid);
+    }
+    else if(node.type === 'Sensor')
+    {
+        var parent = $('#treeview-searchable').treeview('getParent', node);
+        DisplayDeviceDetail(parent.deviceid);
+        DisplaySensorDetail(parent.deviceid, node.sensorid);
+    }
+}
+
+function onSearchEvent (e) 
+{
+    var pattern = $('#input-search').val();
+    var options = {
+                    ignoreCase: true,
+                    exactMatch: false,
+                    revealResults: true
+                };
+
+    searchNodes ( pattern, options)            
+
+}
+
+function searchNodes ( pattern, options) 
+{
+    var results = $('#treeview-searchable').treeview('search', [ pattern, options ]);
+    selectNode ( results[0] )
+}
+
+function onClearSearchEvent(e) 
+{
+    $('#treeview-searchable').treeview('clearSearch');
+    $('#input-search').val('');
+    $('#search-output').html('');
+}
+
+function findSelectableNodes ( strSearch ) 
+{
+    return $('#treeview-searchable').treeview('search', [ strSearch, { ignoreCase: true, exactMatch: false, revealResults:true } ]);
+};
+
+function selectNode (node)
+{
+    if(!node) return;
+
+    // select the specific node in the treeview
+    $('#treeview-searchable').treeview('selectNode', [ node, { silent: false }]);
+   
+    // make the node visible by expanding the treeview
+    $('#treeview-searchable').treeview('revealNode', [ node, { silent: true } ]);
+
+    // scroll inside the treeview to make the node visible
+    ScrollToNode('treeview-searchable', node.text);    
+    
+}
+
+function DisplayNewDevice() 
+{
+    $('#details').load("{% url 'device_new' %}");
+    $('#sensor').html('');
+};
+
+function DisplayDeviceDetail(id) 
+{
+    $('#details').load('/devices/item/' + id + '/updatecontent/');
+    $('#sensor').html('');
+};
+
+function DisplaySensorDetail(deviceid, sensorid)
+{
+    $('#sensor').load('/devices/sensor/' + deviceid + '/' + sensorid + '/updatecontent/');
+};        
+
+function DisplayNewSensor( deviceid )
+{
+    event.preventDefault();
+    $.ajax({
+        type: 'POST',
+        url: "/devices/sensor/" + deviceid + "/new/",
+        dataType: 'json',
+        success: function (data, textStatus) {
+
+            // var table = $('#contacts').DataTable();
+            // table.ajax.reload();
+            location.replace('/devices/sensor/' + deviceid + '/' + data.sensorid);
+            //DisplaySensorDetail(deviceid, data.sensorid)
+
+        },
+        error: function(xhr, status, e) {
+            alert(status, e);
+        }
+    });
+}
+      
+</script>
+{% endblock %}

@@ -1,0 +1,324 @@
+{% extends 'tools/layout.html' %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+
+<style>
+    /* Same look as the Dataview and Tags pages: bordered panels, icon-only black/white buttons, floating labels */
+    #mlRoot { display: flex; flex-direction: column; min-height: 420px; }
+    .ml-bar { border: 1px solid darkgray; padding: 6px 10px; margin-bottom: 8px; display: flex; flex-wrap: wrap;
+              align-items: center; gap: 6px 10px; background: #fff; }
+    .ml-bar label { margin: 0; font-weight: bold; }
+    .ml-bar .ml-select { width: 165px; }
+    .ml-bar .ml-dt { width: 195px; display: inline-block; }
+    .ml-bar .ml-text { flex: 1 1 140px; min-width: 120px; }
+    .ml-sep { width: 1px; align-self: stretch; background: #ccc; margin: 0 2px; }
+    .ml-tgl input { position: absolute; opacity: 0; pointer-events: none; }
+    .ml-tgl.active { background: #333; color: #fff; border-color: #333; }
+
+    #mlMessage { margin: 0 0 8px 0; padding: 7px 12px; cursor: pointer; }
+
+    #mlGrid { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; border: 1px solid darkgray; padding: 10px; background: #fff; }
+    #mlGrid .dataTables_filter { float: none; text-align: left; margin: 0 0 6px 0; }
+    #mlGrid .dataTables_filter label { font-weight: bold; margin: 0; display: flex; align-items: center; gap: 6px; max-width: 420px; }
+    #mlGrid .dataTables_filter input { flex: 1 1 auto; margin: 0; }
+    #mlGrid .dataTables_scrollBody { border-bottom: 1px solid darkgray; }
+    #mlGrid .ml-bottom { display: flex; align-items: center; gap: 16px; margin-top: 8px; min-height: 30px; }
+    #mlGrid .dataTables_length, #mlGrid .dataTables_info, #mlGrid .dataTables_paginate { float: none; margin: 0; padding: 0; }
+    #mlGrid .dataTables_paginate { margin-left: auto; }
+    #mlGrid .dataTables_length select { margin: 0 4px; }
+    #messagetable { table-layout: fixed; }
+    #messagetable td, #messagetable th { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #messagetable tbody tr { cursor: default; }
+
+    #mlTip { position: fixed; z-index: 1100; display: none; pointer-events: none; max-width: 640px; background: rgba(255,255,255,.97);
+             border: 1px solid #777; border-radius: 3px; padding: 5px 9px; box-shadow: 0 2px 6px rgba(0,0,0,.25); font-size: 12px; }
+    #mlTip .d { font-weight: bold; white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: hidden; }
+    #mlTip .n { color: #555; margin-top: 2px; }
+</style>
+
+<div id="mlTip"></div>
+
+<div id="mlRoot">
+
+    <div class="ml-bar" id="mlCriteria">
+        <label for="messagetype_select">{% trans "Type Message" %}</label>
+        <select class="form-control input-sm ml-select" id="messagetype_select">
+            {% for item in messagecodelist %}
+                <option value="{{item.MessageCode}}">{{item.Description}}</option>
+            {% endfor %}
+        </select>
+
+        <label for="app_select">{% trans "Programme" %}</label>
+        <select class="form-control input-sm ml-select" id="app_select">
+            {% for x,y in applist %}
+                <option value="{{x}}">{{y}}</option>
+            {% endfor %}
+        </select>
+
+        <span class="ml-sep"></span>
+
+        <label for="LogDateFrom">{% trans "De" %}</label>
+        <input type="datetime-local" step="1" class="form-control input-sm ml-dt" id="LogDateFrom">
+        <label for="LogDateTo">{% trans "À" %}</label>
+        <input type="datetime-local" step="1" class="form-control input-sm ml-dt" id="LogDateTo">
+
+        <span class="ml-sep"></span>
+
+        <label for="messagelog_desc">{% trans "Message" %}</label>
+        <input type="text" class="form-control input-sm ml-text" maxlength="50" id="messagelog_desc"
+               onkeydown="if(event.key==='Enter'){onSearchEvent();}">
+
+        <span class="ml-sep"></span>
+
+        <button id="btn-search" class="btn btn-default btn-sm" type="button" onclick="onSearchEvent()" title="{% trans 'Rechercher' %}">
+            <i class="glyphicon glyphicon-search"></i>
+        </button>
+        <button id="btn-clear-search" class="btn btn-default btn-sm" type="button" onclick="onClearSearchEvent()" title="{% trans 'Effacer les critères' %}">
+            <i class="glyphicon glyphicon-remove"></i>
+        </button>
+        <label class="btn btn-default btn-sm ml-tgl" id="mlAutoBtn" title="{% trans 'Actualisation automatique (5 s)' %}">
+            <input type="checkbox" id="chktimer" onclick="onSetTimer()"> {% trans "Auto Rafraîch." %}
+        </label>
+        <button id="btn-view_info" class="btn btn-default btn-sm" type="button" data-toggle="modal" data-target="#layoutmodal"
+                onclick="CallMessageLogInfo()" title="{% trans 'Détails du message' %}">
+            <i class="glyphicon glyphicon-eye-open"></i>
+        </button>
+    </div>
+
+    <div id="mlMessage" class="alert alert-warning" style="display:none"></div>
+
+    <div id="mlGrid">
+        <table id="messagetable" class="display" width="100%">
+            <thead>
+                <tr>
+                    <th>{% trans "ID" %}</th>
+                    <th>{% trans "Programme" %}</th>
+                    <th>{% trans "TimeStamp" %}</th>
+                    <th>{% trans "Message" %}</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+
+    var refreshTimer;
+
+    function fitLayout()
+    {
+        var root = document.getElementById('mlRoot');
+        if (!root) return;
+        var top = root.getBoundingClientRect().top + window.pageYOffset;
+        root.style.height = Math.max(window.innerHeight - top - 14, 420) + 'px';
+
+        var grid = $('#mlGrid');
+        var body = grid.find('.dataTables_scrollBody');
+        if (!body.length) return;
+        var h = grid.innerHeight() - (body.offset().top - grid.offset().top) - grid.find('.ml-bottom').outerHeight(true) - 22;
+        body.css({'height': Math.max(h, 100) + 'px', 'max-height': 'none'});
+        $('#messagetable').DataTable().columns.adjust();
+    }
+
+    function showMessage(text)
+    {
+        $('#mlMessage').text(text).show();
+        clearTimeout(showMessage.t);
+        showMessage.t = setTimeout(function () { $('#mlMessage').hide(); }, 5000);
+    }
+    $(document).on('click', '#mlMessage', function () { $(this).hide(); });
+
+    function GetSearchUrl()
+    {
+        var criteria = "";
+        var messType = document.getElementById("messagetype_select").value;
+        var appName = document.getElementById("app_select").value;
+        var messLog = document.getElementById("messagelog_desc").value;
+
+        criteria = "?&get[code]=" + encodeURIComponent(messType) + (appName=="*" ? "": "&get[application]=" + encodeURIComponent(appName));
+
+        var dtFrom = document.getElementById("LogDateFrom").value;
+        var dtTo = document.getElementById("LogDateTo").value;
+
+        criteria += "&get[logdatefrom]=" + encodeURIComponent(dtFrom);
+        criteria += "&get[logdateto]=" + encodeURIComponent(dtTo);
+        criteria += (messLog=="" ? "": "&get[description]=" + encodeURIComponent(messLog));
+
+        return "{% url 'messagelog_data' %}" + criteria;
+    }
+
+    function onSearchEvent()
+    {
+        $('#messagetable').DataTable().ajax.url( GetSearchUrl() ).load();
+    }
+
+    function onClearSearchEvent()
+    {
+        location.reload();
+    }
+
+    function onTickEvent() {
+        var today = new Date();
+        var dtnow = dateFormat( today );
+        document.getElementById("LogDateTo").value = dtnow;
+        onSearchEvent();
+        refreshTimer = setTimeout(onTickEvent, 5000);
+    }
+
+    function dateFormat( dt )
+    {
+        var yy = dt.getFullYear();
+        var mm = dt.getMonth() + 1;
+        var dd = dt.getDate();
+        var hh = dt.getHours();
+        var mi = dt.getMinutes();
+        var ss = dt.getSeconds();
+
+        var d = [yy,
+                    (mm>9 ? '' : '0') + mm,
+                    (dd>9 ? '' : '0') + dd
+                ].join('-');
+
+        var t = [(hh>9 ? '' : '0') + hh,
+                (mi>9 ? '' : '0') + mi,
+                (ss>9 ? '' : '0') + ss
+                ].join(':');
+
+         return d + 'T' + t;
+    }
+
+    function onSetTimer()
+    {
+        var chk = document.getElementById("chktimer");
+        $('#mlAutoBtn').toggleClass('active', chk.checked);
+        clearTimeout(refreshTimer);
+        if(chk.checked)
+            refreshTimer = setTimeout(onTickEvent, 5000);
+    }
+
+    // 2026-12-17T10:12:33.123  ->  2026-12-17 10:12:33
+    function fmtStamp(s)
+    {
+        return (s || '').replace('T', ' ').replace(/\.\d+$/, '');
+    }
+
+    $(document).ready(function (){
+
+        document.getElementById("LogDateFrom").value = "{{ LogDateFrom|date:'Y-m-d' }}T{{ LogDateFrom|date:'H:i:s' }}";
+        document.getElementById("LogDateTo").value = "{{ LogDateTo|date:'Y-m-d' }}T{{ LogDateTo|date:'H:i:s' }}";
+
+        var table = $('#messagetable').DataTable({
+                    select: {
+                                style: 'single',
+                                info: false
+                            },
+                    processing: true,
+                    serverSide: false,
+                    deferRender: true,
+                    stateSave: false,
+                    autoWidth: false,
+                    ajax: {
+                            url: "{% url 'messagelog_data' %}",
+                            dataType: "JSON",
+                            dataSrc: 'data',
+                            dataProp:""},
+                    columns: [
+                                { data: "MessageID", width: '80px', className: 'text-right' },
+                                { data: 'AppName', width: '170px' },
+                                { data: 'TimeStamp', width: '165px',
+                                  render: function (d, type) { return type === 'display' ? fmtStamp(d) : d; } },
+                                { data: 'MessageLog' }
+                            ],
+                    order: [[0, 'desc']],
+                    paging:   true,
+                    scrollY: "300px",
+                    scrollCollapse: false,
+                    pageLength: 100,
+                    lengthMenu: [25, 50, 100, 200, 500, 1000],
+                    ordering: true,
+                    info:     true,
+                    searching: true,
+                    dom: 'frt<"ml-bottom"lip>',
+                    language: {
+                                processing:     '{% trans "Traitement en cours..." %}',
+                                search:         '{% trans "Rechercher&nbsp;:" %}',
+                                lengthMenu:     '{% trans "Afficher _MENU_ &eacute;l&eacute;ments" %}',
+                                info:           '{% trans "Affichage de l&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments" %}',
+                                infoEmpty:      '{% trans "Affichage de l&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments" %}',
+                                infoFiltered:   '{% trans "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)" %}',
+                                infoPostFix:    "",
+                                loadingRecords: '{% trans "Chargement en cours..." %}',
+                                zeroRecords:    '{% trans "Aucun &eacute;l&eacute;ment &agrave; afficher" %}',
+                                emptyTable:     '{% trans "Aucune donn&eacute;e disponible dans le tableau" %}',
+                                paginate: {
+                                    first:      '{% trans "Premier" %}',
+                                    previous:   '{% trans "Pr&eacute;c&eacute;dent" %}',
+                                    next:       '{% trans "Suivant" %}',
+                                    last:       '{% trans "Dernier" %}'
+                                        },
+                                aria: {
+                                    "sSortAscending":  '{% trans ": activer pour trier la colonne par ordre croissant" %}',
+                                    "sSortDescending": '{% trans ": activer pour trier la colonne par ordre d&eacute;croissant" %}'
+                                }
+                        },
+                    initComplete: function () { fitLayout(); }
+                });
+
+        // Floating label with the whole message of the hovered row
+        $('#messagetable tbody').on('mouseover', 'tr', function (e)
+            {
+                var d = table.row(this).data();
+                if (!d) return;
+                $('#mlTip').empty()
+                    .append($('<div class="d">').text(d.MessageLog || ''))
+                    .append($('<div class="n">').text(d.AppName + '   ·   ID ' + d.MessageID + '   ·   ' + fmtStamp(d.TimeStamp)))
+                    .css({display: 'block'});
+                moveTip(e);
+            })
+            .on('mousemove', 'tr', moveTip)
+            .on('mouseout', 'tr', function () { $('#mlTip').hide(); })
+            .on('dblclick', 'tr', function ()
+            {
+                if (!table.row(this).data()) return;
+                table.row(this).select();
+                $('#mlTip').hide();
+                CallMessageLogInfo();
+                $('#layoutmodal').modal('show');
+            });
+
+        $(window).on('resize', fitLayout);
+        table.on('draw', fitLayout);
+        fitLayout();
+
+        onSearchEvent()
+     });
+
+    function moveTip(e)
+    {
+        var tip = document.getElementById('mlTip');
+        var x = e.clientX + 14, y = e.clientY + 16;
+        if (x + tip.offsetWidth > window.innerWidth - 6) x = e.clientX - tip.offsetWidth - 14;
+        if (y + tip.offsetHeight > window.innerHeight - 6) y = e.clientY - tip.offsetHeight - 10;
+        tip.style.left = Math.max(x, 4) + 'px';
+        tip.style.top = Math.max(y, 4) + 'px';
+    }
+
+    function CallMessageLogInfo()
+    {
+        var table = $('#messagetable').DataTable();
+        var data=table.rows( { selected: true }).data();
+        if(data.length > 0)
+            CallPopup("/messagelogs/item/" + data[0].MessageID);
+        else
+        {
+            // no popup: the button's data-toggle would open an empty modal, so close it and show an inline message
+            setTimeout(function () { $('#layoutmodal').modal('hide'); }, 0);
+            showMessage('{% trans "Veuillez sélectionner un message." %}');
+        }
+    }
+
+    </script>
+
+{% endblock %}

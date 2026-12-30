@@ -1,0 +1,242 @@
+{% load i18n %}
+{% block content %}
+
+{% include "parameters/panel_style.html" %}
+<style>
+    #ctPanel .ct-list { height: 420px; overflow-y: auto; border: 1px solid darkgray; }
+    #ctPanel .ct-list .list-group-item { border-radius: 0; border-width: 0 0 1px 0; cursor: pointer; }
+    #ctPanel .ct-list .active small { color: white; }
+</style>
+
+<div id="ctPanel">
+    {% csrf_token %}
+
+    <div class="row">
+        <div class="col-md-4">
+            <h4>{% trans "Liste des contacts" %}</h4>
+            <input type="search" class="form-control" id="ctSearch" placeholder="{% trans "Rechercher" %}">
+            <div class="list-group ct-list" id="ctList"></div>
+            <button type="button" class="btn btn-default" id="ctNew" title="{% trans "Nouveau" %}">
+                <i class="glyphicon glyphicon-plus"></i>
+            </button>
+        </div>
+
+        <div class="col-md-8">
+            <div id="ctMessage" class="alert pm-message" style="display:none"></div>
+
+            <form id="ctEditor" class="pm-panel" style="display:none" autocomplete="off">
+                <h4 id="ctTitle"></h4>
+
+                <div class="form-group">
+                    <label for="ctName">{% trans "Nom" %} :</label>
+                    <input type="text" class="form-control" id="ctName" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="ctEmail">{% trans "Courriel" %} :</label>
+                    <input type="text" class="form-control" id="ctEmail" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="ctSms">{% trans "Texto" %} :</label>
+                    <input type="text" class="form-control" id="ctSms" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="ctProvider">{% trans "Fournisseur Texto" %} :</label>
+                    <select class="form-control" id="ctProvider"></select>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox" id="ctErrorMail"> {% trans "Envoyer les messages d'erreur" %}</label>
+                </div>
+                <hr>
+
+                <button type="submit" class="btn btn-default" title="{% trans "Enregistrer" %}">
+                    <i class="glyphicon glyphicon-floppy-disk"></i>
+                </button>
+                <button type="button" class="btn btn-default" id="ctDelete" title="{% trans "Effacer" %}">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% trans "Nouveau contact" as t_new %}
+{% trans "Contact" as t_contact %}
+{% trans "Aucun contact." as t_none %}
+{% trans "Les modifications non enregistrées seront perdues. Continuer?" as t_discard %}
+{% trans "Êtes-vous sûr de vouloir effacer le contact" as t_confirm %}
+{% trans "Le contact est sauvegardé." as t_saved %}
+{% trans "Le contact est effacé." as t_deleted %}
+{% trans "Choisir un fournisseur" as t_choose %}
+{% trans "(inconnu)" as t_unknown %}
+{% trans "Choisissez le fournisseur Texto." as t_need_provider %}
+{% trans "Une erreur est survenue. Votre session est peut-être expirée : rechargez la page." as t_error %}
+
+<script type="text/javascript">
+(function ()
+{
+    var base = "{% url 'contact_list' %}";     // .../contacts/
+    var csrf = $('#ctPanel input[name=csrfmiddlewaretoken]').val();
+    var contacts = [];
+    var providers = [];     // {name, value}, table ContactSMSProvider
+    var current = null;     // contact in the editor (id null = new one)
+    var dirty = false;
+
+    function showMessage(type, text)
+    {
+        $('#ctMessage').attr('class', 'alert pm-message alert-' + type).text(text).show();
+    }
+
+    function request(method, url, data)
+    {
+        return $.ajax({
+            type: method,
+            url: url,
+            dataType: 'json',
+            cache: false,
+            contentType: 'application/json',
+            data: data ? JSON.stringify(data) : undefined,
+            headers: method === 'POST' ? {'X-CSRFToken': csrf} : {}
+        }).fail(function (xhr)
+        {
+            var answer = xhr.responseJSON || {};
+            showMessage('danger', answer.errormessage || "{{ t_error|escapejs }}");
+        });
+    }
+
+    function canLeave()
+    {
+        return !dirty || window.confirm("{{ t_discard|escapejs }}");
+    }
+
+    function drawList()
+    {
+        var text = $('#ctSearch').val().toLowerCase();
+        var list = $('#ctList').empty();
+        $.each(contacts, function (i, contact)
+        {
+            if ((contact.name + ' ' + contact.email).toLowerCase().indexOf(text) < 0) { return; }
+            var item = $('<a class="list-group-item">').attr('data-id', contact.id).text(contact.name);
+            item.append($('<small class="help-block" style="margin:0">').text(contact.email));
+            if (current && current.id === contact.id) { item.addClass('active'); }
+            list.append(item);
+        });
+        if (!list.children().length)
+        {
+            list.append($('<div class="list-group-item">').text("{{ t_none|escapejs }}"));
+        }
+    }
+
+    function fillProviders(selected)
+    {
+        var select = $('#ctProvider').empty();
+        var known = false;
+        select.append($('<option>').val('').text("{{ t_choose|escapejs }}"));
+        $.each(providers, function (i, provider)
+        {
+            select.append($('<option>').val(provider.value).text(provider.name));
+            if (provider.value === selected) { known = true; }
+        });
+        if (selected && !known)
+        {
+            // value of an old contact that is not in the table: kept, not lost
+            select.append($('<option>').val(selected).text(selected + " {{ t_unknown|escapejs }}"));
+        }
+        select.val(selected || '');
+    }
+
+    function loadList()
+    {
+        return request('GET', base).done(function (answer)
+        {
+            providers = answer.providers;
+            contacts = answer.contacts;
+            drawList();
+        });
+    }
+
+    function showEditor(contact)
+    {
+        current = contact;
+        dirty = false;
+        $('#ctTitle').text(contact.id === null ? "{{ t_new|escapejs }}" : "{{ t_contact|escapejs }} " + contact.id);
+        $('#ctName').val(contact.name);
+        $('#ctEmail').val(contact.email);
+        $('#ctSms').val(contact.sms);
+        fillProviders(contact.provider);
+        $('#ctErrorMail').prop('checked', contact.errormail);
+        $('#ctDelete').toggle(contact.id !== null);
+        $('#ctEditor').show();
+        drawList();
+    }
+
+    $('#ctList').on('click', 'a', function ()
+    {
+        if (!canLeave()) { return; }
+        var id = $(this).data('id');
+        $('#ctMessage').hide();
+        showEditor($.grep(contacts, function (c) { return c.id === id; })[0]);
+    });
+
+    $('#ctNew').on('click', function ()
+    {
+        if (!canLeave()) { return; }
+        $('#ctMessage').hide();
+        showEditor({id: null, name: '', email: '', sms: '', provider: '', errormail: false});
+        $('#ctName').focus();
+    });
+
+    $('#ctSearch').on('input', drawList);
+
+    $('#ctEditor').on('input change', 'input, select', function () { dirty = true; });
+
+    $('#ctEditor').on('submit', function (e)
+    {
+        e.preventDefault();
+        var data = {
+            id: current.id,
+            name: $('#ctName').val(),
+            email: $('#ctEmail').val(),
+            sms: $('#ctSms').val(),
+            provider: $('#ctProvider').val(),
+            errormail: $('#ctErrorMail').prop('checked')
+        };
+
+        if ($.trim(data.sms) !== '' && data.provider === '')
+        {
+            showMessage('danger', "{{ t_need_provider|escapejs }}");
+            $('#ctProvider').focus();
+            return;
+        }
+
+        request('POST', base + 'save/', data).done(function (answer)
+        {
+            current = $.extend(data, {id: answer.id});
+            dirty = false;
+            loadList().done(function ()
+            {
+                var saved = $.grep(contacts, function (c) { return c.id === answer.id; })[0];
+                if (saved) { showEditor(saved); }
+                showMessage('success', "{{ t_saved|escapejs }}");
+            });
+        });
+    });
+
+    $('#ctDelete').on('click', function ()
+    {
+        if (!window.confirm("{{ t_confirm|escapejs }} \"" + current.name + "\" ?")) { return; }
+
+        request('POST', base + current.id + '/delete/').done(function ()
+        {
+            current = null;
+            dirty = false;
+            $('#ctEditor').hide();
+            loadList();
+            showMessage('success', "{{ t_deleted|escapejs }}");
+        });
+    });
+
+    loadList();
+}());
+</script>
+
+{% endblock %}

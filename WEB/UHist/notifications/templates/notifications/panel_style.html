@@ -1,0 +1,21 @@
+{% include "parameters/panel_style.html" %}
+<style>
+    /* Notifications page: panels keep the layout of the previous screen (labels on the left of
+       the fields, two columns in the notification panel) with the Parameters page look */
+    .pm-panel { max-width: none; margin-bottom: 8px; padding: 0 12px 6px 12px; }
+    .pm-panel h4 { margin: 8px 0; font-size: 16px; }
+    .nf-head { display: flex; align-items: center; justify-content: space-between; }
+    .nf-head .btn { margin-left: 6px; }
+    .nf-row { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+    .nf-row > div { margin-right: 8px; }
+    .nf-row > div:last-child { margin-right: 0; }
+    .nf-row label { margin: 0; font-weight: bold; white-space: nowrap; }
+    .nf-row .form-control { width: 100%; height: 30px; padding: 4px 8px; font-size: 13px; }
+    .nf-row textarea.form-control { height: auto; }
+    .nf-row input[type=checkbox] { margin: 0; width: auto; height: auto; }
+    .nf-l { flex: 0 0 100px; }
+    .nf-r { flex: 0 0 135px; }
+    .nf-f { flex: 1 1 0; min-width: 120px; }
+    .nf-s { flex: 0 0 115px; }
+    .nf-n { flex: 0 0 75px; }
+</style>

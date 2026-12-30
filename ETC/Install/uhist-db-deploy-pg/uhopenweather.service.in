@@ -1,0 +1,26 @@
+# PostgreSQL prototype (Pi): model of the unit of one OpenWeather site (instance)  (27DEC2026)
+# interfaces.sh fills @ROOT@ and @USER@ and installs it in /etc/uhistorian/services;
+# uhist-iface-service fills @INSTANCE@ (DataSourceInstance.InstanceID).
+
+[Unit]
+Description=uHistorian PostgreSQL prototype: OpenWeather interface (site instance @INSTANCE@)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=@USER@
+LogsDirectory=uhist-pg
+RuntimeDirectory=uhist-openweather@INSTANCE@
+LoadCredential=db_service:/etc/uhistorian/pgsql/uhdb_service
+# every file of the directory: credential openweather_api_key
+LoadCredential=openweather:/etc/uhistorian/openweather
+ExecStart=/usr/bin/bash @ROOT@/ETC/Install/uhist-db-deploy-pg/service_run.sh openweather @INSTANCE@
+Restart=on-failure
+RestartSec=10
+# 2 and 78 = configuration error: wait for a fix on the Parameters page
+RestartPreventExitStatus=2 78
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

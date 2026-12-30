@@ -1,0 +1,18 @@
+{% load i18n %}{% get_available_languages as LANGS %}{% get_current_language as CURLANG %}
+<li class="dropdown">
+    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" style="color:white;" title="{% trans 'Langue' %}">
+        <span class="glyphicon glyphicon-globe"></span> {{ CURLANG|upper }} <span class="caret"></span>
+    </a>
+    <ul class="dropdown-menu">
+        {% for code, name in LANGS %}{% get_language_info for code as info %}
+        <li{% if code == CURLANG %} class="active"{% endif %}>
+            <form method="post" action="{% url 'set_language' %}" style="margin:0;">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <input type="hidden" name="language" value="{{ code }}">
+                <button type="submit" class="btn btn-link" style="display:block;width:100%;text-align:left;padding:3px 20px;color:#333;text-decoration:none;">{{ info.name_local|capfirst }}</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+</li>

@@ -1,0 +1,373 @@
+{% load i18n %}
+{% block content %}
+
+{% include "parameters/panel_style.html" %}
+<style>
+    #mqPanel .mq-list { height: 300px; overflow-y: auto; border: 1px solid darkgray; }
+    #mqPanel .mq-list .list-group-item { border-radius: 0; border-width: 0 0 1px 0; cursor: pointer; padding: 6px 10px; }
+    #mqPanel .mq-list .active small,
+    #mqPanel .mq-list .active .mq-state { color: white; }
+    #mqPanel .mq-state { font-size: 90%; }
+    #mqPanel textarea { font-family: monospace; resize: vertical; }
+    /* compact editor: fits on one screen */
+    #mqEditor { padding-top: 8px; padding-bottom: 8px; }
+    #mqEditor h4 { margin: 0 0 2px 0; }
+    #mqEditor h5 { margin: 6px 0 4px 0; padding-bottom: 2px; border-bottom: 1px solid #e5e5e5; font-weight: bold; }
+    #mqEditor .form-group { margin-bottom: 6px; }
+    #mqEditor label { margin-bottom: 1px; font-size: 90%; }
+    #mqEditor .checkbox { margin: 4px 0; }
+    #mqEditor .checkbox label { font-weight: normal; }
+    #mqEditor .help-block { margin: 2px 0 0 0; font-size: 85%; }
+    #mqEditor #mqService { margin: 0 0 6px 0; }
+    #mqPanel #mqMessage { padding: 6px 10px; margin-bottom: 8px; }
+    #mqEditor .mq-buttons { margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e5e5; }
+</style>
+
+<div id="mqPanel">
+    {% csrf_token %}
+
+    <div class="row">
+        <div class="col-md-4">
+            <h4>{% trans "Interfaces MQTT" %}</h4>
+            <div class="list-group mq-list" id="mqList"></div>
+            <button type="button" class="btn btn-default" id="mqNew" title="{% trans "Nouvelle instance" %}">
+                <i class="glyphicon glyphicon-plus"></i>
+            </button>
+            <button type="button" class="btn btn-default" id="mqRefresh" title="{% trans "Actualiser l'état" %}">
+                <i class="glyphicon glyphicon-refresh"></i>
+            </button>
+        </div>
+
+        <div class="col-md-8">
+            <div id="mqMessage" class="alert pm-message" style="display:none"></div>
+
+            <form id="mqEditor" class="pm-panel" style="display:none" autocomplete="off">
+                <h4 id="mqTitle"></h4>
+                <p class="help-block" id="mqService"></p>
+
+                <div class="row">
+                    <div class="col-sm-8 form-group">
+                        <label for="mqName">{% trans "Nom" %} :</label>
+                        <input type="text" class="form-control input-sm" id="mqName" maxlength="100">
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="checkbox" style="margin-top:22px">
+                            <label><input type="checkbox" id="mqActive"> {% trans "Active (service démarré)" %}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <h5>{% trans "Broker" %}</h5>
+                <div class="row">
+                    <div class="col-sm-4 form-group">
+                        <label for="mqHost">{% trans "Adresse" %} :</label>
+                        <input type="text" class="form-control input-sm" id="mqHost" maxlength="253">
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label for="mqPort">{% trans "Port" %} :</label>
+                        <input type="number" class="form-control input-sm" id="mqPort" min="1" max="65535">
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label for="mqKeepalive">{% trans "Keep-alive (s)" %} :</label>
+                        <input type="number" class="form-control input-sm" id="mqKeepalive" min="10" max="3600">
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label for="mqCa">{% trans "Certificat CA (TLS)" %} :</label>
+                        <input type="text" class="form-control input-sm" id="mqCa" maxlength="255"
+                               placeholder="{% trans "Vide : pas de TLS" %}">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 form-group">
+                        <label for="mqUser">{% trans "Utilisateur" %} :</label>
+                        <input type="text" class="form-control input-sm" id="mqUser" maxlength="64">
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label for="mqPassword">{% trans "Mot de passe" %} :</label>
+                        <input type="password" class="form-control input-sm" id="mqPassword" maxlength="256"
+                               autocomplete="new-password" placeholder="{% trans "Laisser vide pour conserver" %}">
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label for="mqClient">{% trans "Client ID" %} :</label>
+                        <input type="text" class="form-control input-sm" id="mqClient" maxlength="64"
+                               placeholder="{% trans "Vide : uhist-mqtt-n° d'instance" %}">
+                    </div>
+                </div>
+                <p class="help-block">{% trans "Le mot de passe est rangé dans le fichier secret du compte, /etc/uhistorian/mqtt/&lt;utilisateur&gt;, commun aux instances qui utilisent ce compte." %}</p>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <h5>{% trans "Topics" %}</h5>
+                        <div class="form-group">
+                            <label for="mqTopics">{% trans "Filtres d'abonnement (un par ligne)" %} :</label>
+                            <textarea class="form-control input-sm" id="mqTopics" rows="3"></textarea>
+                            <p class="help-block">{% trans "Ex. : uhist/#, uhist/+/temperature, # (tous)" %}</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <h5>{% trans "Nouveaux tags" %}</h5>
+                        <div class="checkbox">
+                            <label><input type="checkbox" id="mqAuto"> {% trans "Créer un tag pour un nouveau topic" %}</label>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-3 form-group">
+                                <label for="mqZero">{% trans "Zéro" %}</label>
+                                <input type="number" class="form-control input-sm" id="mqZero" step="any">
+                            </div>
+                            <div class="col-xs-3 form-group">
+                                <label for="mqSpan">{% trans "Étendue" %}</label>
+                                <input type="number" class="form-control input-sm" id="mqSpan" step="any">
+                            </div>
+                            <div class="col-xs-3 form-group">
+                                <label for="mqTypical">{% trans "Typique" %}</label>
+                                <input type="number" class="form-control input-sm" id="mqTypical" step="any">
+                            </div>
+                            <div class="col-xs-3 form-group">
+                                <label for="mqDigits">{% trans "Décim." %}</label>
+                                <input type="number" class="form-control input-sm" id="mqDigits" min="0" max="5">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mq-buttons">
+                    <button type="submit" class="btn btn-default btn-sm" title="{% trans "Enregistrer et appliquer" %}">
+                        <i class="glyphicon glyphicon-floppy-disk"></i>
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm mq-existing" id="mqRestart" title="{% trans "Redémarrer le service" %}">
+                        <i class="glyphicon glyphicon-repeat"></i>
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm mq-existing" id="mqStop" title="{% trans "Arrêter le service" %}">
+                        <i class="glyphicon glyphicon-stop"></i>
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm mq-existing" id="mqDelete" title="{% trans "Effacer l'instance et son service" %}">
+                        <i class="glyphicon glyphicon-trash"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% trans "Nouvelle instance MQTT" as t_new %}
+{% trans "Instance" as t_instance %}
+{% trans "Aucune instance." as t_none %}
+{% trans "Service" as t_service %}
+{% trans "état" as t_state %}
+{% trans "Les modifications non enregistrées seront perdues. Continuer?" as t_discard %}
+{% trans "Effacer l'instance, arrêter et retirer son service" as t_confirm %}
+{% trans "L'instance est sauvegardée et appliquée." as t_saved %}
+{% trans "L'instance est sauvegardée, avec des avertissements :" as t_warn %}
+{% trans "L'instance est effacée." as t_deleted %}
+{% trans "Service mis à jour." as t_done %}
+{% trans "Une erreur est survenue. Votre session est peut-être expirée : rechargez la page." as t_error %}
+
+<script type="text/javascript">
+(function ()
+{
+    var base = "{% url 'interface_list' 'mqtt' %}";    // .../interfaces/mqtt/
+    var csrf = $('#mqPanel input[name=csrfmiddlewaretoken]').val();
+    var instances = [];
+    var current = null;     // instance in the editor (id null = new one)
+    var dirty = false;
+    var stateClass = {active: 'text-success', failed: 'text-danger', activating: 'text-warning'};
+
+    function showMessage(type, text)
+    {
+        $('#mqMessage').attr('class', 'alert pm-message alert-' + type).text(text).show();
+    }
+
+    function request(method, url, data)
+    {
+        return $.ajax({
+            type: method,
+            url: url,
+            dataType: 'json',
+            cache: false,
+            contentType: 'application/json',
+            data: data ? JSON.stringify(data) : undefined,
+            headers: method === 'POST' ? {'X-CSRFToken': csrf} : {}
+        }).fail(function (xhr)
+        {
+            var answer = xhr.responseJSON || {};
+            showMessage('danger', answer.errormessage || "{{ t_error|escapejs }}");
+        });
+    }
+
+    function canLeave()
+    {
+        return !dirty || window.confirm("{{ t_discard|escapejs }}");
+    }
+
+    function stateLabel(state)
+    {
+        return $('<span class="mq-state">').addClass(stateClass[state] || 'text-muted').text(state || '?');
+    }
+
+    function drawList()
+    {
+        var list = $('#mqList').empty();
+        $.each(instances, function (i, inst)
+        {
+            var item = $('<a class="list-group-item">').attr('data-id', inst.id).text(inst.name + ' ');
+            item.append($('<small>').text('#' + inst.id + ' - ').append(stateLabel(inst.state)));
+            if (current && current.id === inst.id) { item.addClass('active'); }
+            list.append(item);
+        });
+        if (!list.children().length)
+        {
+            list.append($('<div class="list-group-item">').text("{{ t_none|escapejs }}"));
+        }
+    }
+
+    function loadList()
+    {
+        return request('GET', base).done(function (answer)
+        {
+            instances = answer.instances;
+            drawList();
+        });
+    }
+
+    function showService(inst)
+    {
+        var line = $('#mqService').empty();
+        if (inst.id === null) { return; }
+        line.text("{{ t_service|escapejs }} " + inst.service + ", {{ t_state|escapejs }} : ").append(stateLabel(inst.state));
+    }
+
+    function showEditor(inst)
+    {
+        current = inst;
+        dirty = false;
+        $('#mqTitle').text(inst.id === null ? "{{ t_new|escapejs }}" : "{{ t_instance|escapejs }} " + inst.id);
+        $('#mqName').val(inst.name);
+        $('#mqActive').prop('checked', inst.active);
+        $('#mqHost').val(inst.host);
+        $('#mqPort').val(inst.port);
+        $('#mqKeepalive').val(inst.keepalive);
+        $('#mqUser').val(inst.username);
+        $('#mqPassword').val('');
+        $('#mqClient').val(inst.client_id);
+        $('#mqCa').val(inst.tls_ca);
+        $('#mqTopics').val((inst.topics || []).join('\n'));
+        $('#mqAuto').prop('checked', inst.auto_create_tags);
+        $('#mqZero').val(inst.zero);
+        $('#mqSpan').val(inst.span);
+        $('#mqTypical').val(inst.typical);
+        $('#mqDigits').val(inst.digits);
+        $('.mq-existing').toggle(inst.id !== null);
+        showService(inst);
+        $('#mqEditor').show();
+        drawList();
+    }
+
+    function openInstance(id)
+    {
+        return request('GET', base + id + '/').done(showEditor);
+    }
+
+    function intOrText(selector)
+    {
+        // numbers as numbers; anything else is sent as typed and refused by the server
+        var text = $(selector).val().trim();
+        return /^-?\d+$/.test(text) ? parseInt(text, 10) : text;
+    }
+
+    $('#mqList').on('click', 'a', function ()
+    {
+        if (!canLeave()) { return; }
+        $('#mqMessage').hide();
+        openInstance($(this).data('id'));
+    });
+
+    $('#mqNew').on('click', function ()
+    {
+        if (!canLeave()) { return; }
+        $('#mqMessage').hide();
+        showEditor({id: null, name: '', active: true, service: '', state: '',
+                    host: '127.0.0.1', port: 1883, keepalive: 60, username: '', client_id: '',
+                    tls_ca: '', topics: ['uhist/#'], auto_create_tags: true,
+                    zero: -30, span: 40, typical: 22, digits: 1});
+        $('#mqName').focus();
+    });
+
+    $('#mqRefresh').on('click', function ()
+    {
+        loadList();
+        if (current && current.id !== null && !dirty) { openInstance(current.id); }
+    });
+
+    $('#mqEditor').on('input change', 'input, textarea', function () { dirty = true; });
+
+    $('#mqEditor').on('submit', function (e)
+    {
+        e.preventDefault();
+        var data = {
+            id: current.id,
+            name: $('#mqName').val(),
+            active: $('#mqActive').prop('checked'),
+            host: $('#mqHost').val(),
+            port: intOrText('#mqPort'),
+            keepalive: intOrText('#mqKeepalive'),
+            username: $('#mqUser').val(),
+            password: $('#mqPassword').val(),
+            client_id: $('#mqClient').val(),
+            tls_ca: $('#mqCa').val(),
+            topics: $('#mqTopics').val().split('\n'),
+            auto_create_tags: $('#mqAuto').prop('checked'),
+            zero: $('#mqZero').val(),
+            span: $('#mqSpan').val(),
+            typical: $('#mqTypical').val(),
+            digits: intOrText('#mqDigits')
+        };
+
+        request('POST', base + 'save/', data).done(function (answer)
+        {
+            dirty = false;
+            loadList();
+            openInstance(answer.id).done(function ()
+            {
+                if (answer.warnings && answer.warnings.length)
+                {
+                    showMessage('warning', "{{ t_warn|escapejs }} " + answer.warnings.join(' | '));
+                }
+                else
+                {
+                    showMessage('success', "{{ t_saved|escapejs }}");
+                }
+            });
+        });
+    });
+
+    function serviceAction(action)
+    {
+        request('POST', base + current.id + '/' + action + '/').done(function ()
+        {
+            loadList();
+            openInstance(current.id).done(function () { showMessage('success', "{{ t_done|escapejs }}"); });
+        });
+    }
+
+    $('#mqRestart').on('click', function () { serviceAction('restart'); });
+    $('#mqStop').on('click', function () { serviceAction('stop'); });
+
+    $('#mqDelete').on('click', function ()
+    {
+        if (!window.confirm("{{ t_confirm|escapejs }} \"" + current.name + "\" ?")) { return; }
+
+        request('POST', base + current.id + '/delete/').done(function ()
+        {
+            current = null;
+            dirty = false;
+            $('#mqEditor').hide();
+            loadList();
+            showMessage('success', "{{ t_deleted|escapejs }}");
+        });
+    });
+
+    loadList();
+}());
+</script>
+
+{% endblock %}

@@ -1,0 +1,1610 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#: tags/forms.py:102 tags/forms.py:103 tags/forms.py:184 tags/forms.py:185
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-10-30 00:09-0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: dataview/templates/dataview/dataview.html:12
+msgid "Liste des affichages"
+msgstr "Liste des affichages"
+
+#: dataview/templates/dataview/dataview.html:20
+#: tags/templates/tags/equation_editor.html:28
+msgid "Liste des tags"
+msgstr "Liste des tags"
+
+#: dataview/templates/dataview/dataview.html:40
+msgid "Nom de l'affichage"
+msgstr "Nom de l'affichage"
+
+#: dataview/templates/dataview/dataview.html:44
+msgid "Public"
+msgstr "Publique"
+
+#: dataview/templates/dataview/dataview.html:47
+msgid "Lecture Seul."
+msgstr "Lecture Seul"
+
+#: dataview/templates/dataview/dataview.html:51
+msgid "Multi. axes Y"
+msgstr "Multi. axes Y"
+
+#: dataview/templates/dataview/dataview.html:64
+msgid "Créateur"
+msgstr "Créateur"
+
+#: dataview/templates/dataview/dataview.html:113
+msgid "Auto"
+msgstr "Auto"
+
+#: dataview/templates/dataview/dataview.html:119
+msgid "1m"
+msgstr "1m"
+
+#: dataview/templates/dataview/dataview.html:120
+msgid "1w"
+msgstr "1s"
+
+#: dataview/templates/dataview/dataview.html:121
+msgid "1d"
+msgstr "1j"
+
+#: dataview/templates/dataview/dataview.html:122
+msgid "8h"
+msgstr "8h"
+
+#: dataview/templates/dataview/dataview.html:123
+msgid "1h"
+msgstr "1h"
+
+#: dataview/templates/dataview/dataview.html:343
+#: dataview/templates/dataview/dataview.html:361
+#: tools/templates/tools/layout_dataview.html:10
+#: tools/templates/tools/layout_notyetdone.html:11
+#: tools/templates/tools/menu_apps.html:11
+#: tools/templates/tools/notyetdone.html:22
+msgid "Dataview"
+msgstr "Dataview"
+
+#: dataview/templates/dataview/dataview.html:343
+#: dataview/templates/dataview/dataview.html:361
+msgid "Vous avez atteint le maximum de tags (8)."
+msgstr "Vous avez atteint le maximum de tags (8)."
+
+#: dataview/templates/dataview/dataview.html:758
+#: dataview/templates/dataview/dataview.html:768
+#: dataview/templates/dataview/dataview.html:787
+#: dataview/templates/dataview/dataview.html:862
+msgid "Affichage"
+msgstr "Affichage"
+
+#: dataview/templates/dataview/dataview.html:758
+msgid "Vous devez entrer un nom."
+msgstr ""
+
+#: dataview/templates/dataview/dataview.html:768
+msgid "L'affichage a été sauvegardé."
+msgstr "L'affichage a été sauvegardé."
+
+#: dataview/templates/dataview/dataview.html:787
+#: dataview/templates/dataview/dataview.html:862
+#: notifications/templates/notifications/contact_table.html:70
+#: notifications/templates/notifications/contact_table.html:101
+#: scadmin/templates/registration/change_password.html:67
+#: scadmin/templates/registration/ipsettings_login.html:69
+#: taggroups/templates/taggroups/group_details.html:169
+#: tags/templates/tags/tag_detail.html:446
+#: tags/templates/tags/tag_detail.html:483
+#: tags/templates/tags/tag_detail.html:565
+msgid "Un erreur est survenue."
+msgstr "Un erreur est survenue."
+
+#: dataview/templates/dataview/dataview.html:841
+msgid "Télécharger"
+msgstr "Télécharger"
+
+#: dataview/templates/dataview/dataview.html:841
+msgid "Un affichage doit être sélectionné."
+msgstr "Un affichage doit être sélectionné."
+
+#: dataview/templates/dataview/dataview.html:847
+msgid "Téléchargement"
+msgstr "Téléchargement"
+
+#: dataview/templates/dataview/dataview.html:848
+msgid ""
+"Veuillez patienter. Le téléchargement peut prendre quelques minutes.<br>"
+msgstr ""
+
+#: dataview/templates/dataview/dataview.html:849
+msgid "La bar de téléchargement vas apparaître.<br>"
+msgstr ""
+
+#: dataview/templates/dataview/dataview.html:850
+msgid ""
+"Le fichier uhistorian.csv seras créé dans votre répertoire de téléchargement."
+"<br>"
+msgstr ""
+
+#: dataview/templates/dataview/dataview.html:851
+msgid "Vous pouvez continuer à utiliser Dataview en attendant."
+msgstr ""
+
+#: dataview/templates/dataview/dataview_delete.html:15
+#: modules/templates/modules/sensor_check_delete.html:14
+msgid "Effacer"
+msgstr "Effacer"
+
+#: dataview/templates/dataview/dataview_delete.html:21
+msgid "Êtes-vous sur de vouloir effacer "
+msgstr "Êtes-vous sur de vouloir effacer "
+
+#: dataview/templates/dataview/dataview_delete.html:26
+#: modules/templates/modules/module_check_delete.html:26
+#: modules/templates/modules/sensor_check_delete.html:26
+#: notifications/templates/notifications/condition_delete.html:27
+#: notifications/templates/notifications/obj_check_delete.html:27
+#: parameters/templates/parameters/digitalset_check_delete.html:26
+#: parameters/templates/parameters/digitalstate_check_delete.html:26
+#: parameters/templates/parameters/obj_check_delete.html:27
+#: taggroups/templates/taggroups/group_check_delete.html:26
+#: taggroups/templates/taggroups/group_check_delete.old.html:12
+#: tags/templates/tags/tag_check_delete.html:26
+msgid "Confirmer"
+msgstr "Confirmer"
+
+#: dataview/templates/dataview/dataview_delete.html:27
+#: eventviewer/templates/eventviewer/eventviewer_info.html:62
+#: messagelogs/templates/messagelogs/messagelog_info.html:55
+#: modules/templates/modules/module_check_delete.html:27
+#: modules/templates/modules/sensor_check_delete.html:27
+#: notifications/templates/notifications/condition_delete.html:28
+#: notifications/templates/notifications/obj_check_delete.html:28
+#: parameters/templates/parameters/digitalset_check_delete.html:27
+#: parameters/templates/parameters/digitalstate_check_delete.html:27
+#: parameters/templates/parameters/obj_check_delete.html:28
+#: taggroups/templates/taggroups/group_check_delete.html:27
+#: tags/templates/tags/tag_check_delete.html:27
+#: tools/templates/tools/layout.html:293
+#: tools/templates/tools/layout_dock.html:286
+#: tools/templates/tools/layout_eviewer.html:285
+msgid "Fermer"
+msgstr "Fermer"
+
+#: dataview/views.py:326
+msgid "L'affichage n'a pas été effacé. Il n'y a pas d'identifiant."
+msgstr "L'affichage n'a pas été effacé. Il n'y a pas d'identifiant."
+
+#: dataview/views.py:335
+msgid "L'affichage a été effacé."
+msgstr "L'affichage a été effacé."
+
+#: eventviewer/forms.py:13 eventviewer/forms.py:72 eventviewer/forms.py:117
+#: eventviewer/templates/eventviewer/index.html:91 modules/forms.py:30
+#: modules/forms.py:69
+msgid "Actif"
+msgstr ""
+
+#: eventviewer/forms.py:13
+msgid "Innactif"
+msgstr ""
+
+#: eventviewer/forms.py:58 eventviewer/forms.py:113
+msgid "Event ID"
+msgstr ""
+
+#: eventviewer/forms.py:59
+msgid "Code Event"
+msgstr ""
+
+#: eventviewer/forms.py:60
+msgid "Type Event"
+msgstr ""
+
+#: eventviewer/forms.py:61 eventviewer/forms.py:114 messagelogs/forms.py:63
+msgid "Time Stamp"
+msgstr ""
+
+#: eventviewer/forms.py:62 eventviewer/forms.py:115
+#: eventviewer/templates/eventviewer/index.html:85
+msgid "Début"
+msgstr ""
+
+#: eventviewer/forms.py:63 eventviewer/forms.py:116
+#: eventviewer/templates/eventviewer/index.html:86
+msgid "Fin"
+msgstr ""
+
+#: eventviewer/forms.py:64
+msgid "Durée"
+msgstr ""
+
+#: eventviewer/forms.py:65
+msgid "Status"
+msgstr ""
+
+#: eventviewer/forms.py:66 eventviewer/templates/eventviewer/index.html:89
+msgid "NotifID"
+msgstr ""
+
+#: eventviewer/forms.py:67 notifications/forms.py:80
+msgid "AutreID"
+msgstr ""
+
+#: eventviewer/forms.py:68
+msgid "Conditions"
+msgstr ""
+
+#: eventviewer/forms.py:69 eventviewer/forms.py:118
+msgid "Commentaires"
+msgstr ""
+
+#: eventviewer/forms.py:70
+msgid "Updated By"
+msgstr ""
+
+#: eventviewer/forms.py:71
+msgid "Updated DT"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/eventviewer_info.html:61
+msgid "Confirmé"
+msgstr "Confirmé"
+
+#: eventviewer/templates/eventviewer/index.html:12
+msgid "Type Even."
+msgstr "Type Even."
+
+#: eventviewer/templates/eventviewer/index.html:31
+#: messagelogs/templates/messagelogs/index.html:40
+msgid "De"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:38
+#: messagelogs/templates/messagelogs/index.html:55
+msgid "À"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:45
+#: messagelogs/templates/messagelogs/index.html:80
+msgid "Auto Rafraîch."
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:84
+msgid "TimeStamp"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:87
+msgid "Duration"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:90
+msgid "OtherID"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:218
+#: messagelogs/templates/messagelogs/index.html:219
+#: parameters/templates/parameters/contact_config.html:71
+#: parameters/templates/parameters/opcua_config.html:63
+#: parameters/templates/parameters/parameters_info.html:210
+#: taggroups/templates/taggroups/group_details.html:91
+#: tags/templates/tags/index.html:68
+msgid "Traitement en cours..."
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:219
+#: messagelogs/templates/messagelogs/index.html:220
+#: parameters/templates/parameters/contact_config.html:72
+#: parameters/templates/parameters/opcua_config.html:64
+#: parameters/templates/parameters/parameters_info.html:211
+#: taggroups/templates/taggroups/group_details.html:92
+#: tags/templates/tags/index.html:69
+msgid "Rechercher&nbsp;:"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:220
+#: messagelogs/templates/messagelogs/index.html:221
+#: parameters/templates/parameters/contact_config.html:73
+#: parameters/templates/parameters/opcua_config.html:65
+#: parameters/templates/parameters/parameters_info.html:212
+#: taggroups/templates/taggroups/group_details.html:93
+#: tags/templates/tags/index.html:70
+msgid "Afficher _MENU_ &eacute;l&eacute;ments"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:221
+#: messagelogs/templates/messagelogs/index.html:222
+#: parameters/templates/parameters/contact_config.html:74
+#: parameters/templates/parameters/opcua_config.html:66
+#: parameters/templates/parameters/parameters_info.html:213
+#: taggroups/templates/taggroups/group_details.html:94
+#: tags/templates/tags/index.html:71
+msgid ""
+"Affichage de l&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;"
+"l&eacute;ments"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:222
+#: messagelogs/templates/messagelogs/index.html:223
+#: parameters/templates/parameters/contact_config.html:75
+#: parameters/templates/parameters/opcua_config.html:67
+#: parameters/templates/parameters/parameters_info.html:214
+#: taggroups/templates/taggroups/group_details.html:95
+#: tags/templates/tags/index.html:72
+msgid "Affichage de l&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:223
+#: messagelogs/templates/messagelogs/index.html:224
+#: parameters/templates/parameters/contact_config.html:76
+#: parameters/templates/parameters/opcua_config.html:68
+#: parameters/templates/parameters/parameters_info.html:215
+#: taggroups/templates/taggroups/group_details.html:96
+#: tags/templates/tags/index.html:73
+msgid "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:225
+#: messagelogs/templates/messagelogs/index.html:226
+#: parameters/templates/parameters/contact_config.html:78
+#: parameters/templates/parameters/opcua_config.html:70
+#: parameters/templates/parameters/parameters_info.html:217
+#: taggroups/templates/taggroups/group_details.html:98
+#: tags/templates/tags/index.html:75
+msgid "Chargement en cours..."
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:226
+#: messagelogs/templates/messagelogs/index.html:227
+#: parameters/templates/parameters/contact_config.html:79
+#: parameters/templates/parameters/opcua_config.html:71
+#: parameters/templates/parameters/parameters_info.html:218
+#: taggroups/templates/taggroups/group_details.html:99
+#: tags/templates/tags/index.html:76
+msgid "Aucun &eacute;l&eacute;ment &agrave; afficher"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:227
+#: messagelogs/templates/messagelogs/index.html:228
+#: parameters/templates/parameters/contact_config.html:80
+#: parameters/templates/parameters/opcua_config.html:72
+#: parameters/templates/parameters/parameters_info.html:219
+#: taggroups/templates/taggroups/group_details.html:100
+#: tags/templates/tags/index.html:77
+msgid "Aucune donn&eacute;e disponible dans le tableau"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:229
+#: messagelogs/templates/messagelogs/index.html:230
+#: parameters/templates/parameters/contact_config.html:82
+#: parameters/templates/parameters/opcua_config.html:74
+#: parameters/templates/parameters/parameters_info.html:221
+#: taggroups/templates/taggroups/group_details.html:102
+#: tags/templates/tags/index.html:79
+msgid "Premier"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:230
+#: messagelogs/templates/messagelogs/index.html:231
+#: parameters/templates/parameters/contact_config.html:83
+#: parameters/templates/parameters/opcua_config.html:75
+#: parameters/templates/parameters/parameters_info.html:222
+#: taggroups/templates/taggroups/group_details.html:103
+#: tags/templates/tags/index.html:80
+msgid "Pr&eacute;c&eacute;dent"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:231
+#: messagelogs/templates/messagelogs/index.html:232
+#: parameters/templates/parameters/contact_config.html:84
+#: parameters/templates/parameters/opcua_config.html:76
+#: parameters/templates/parameters/parameters_info.html:223
+#: taggroups/templates/taggroups/group_details.html:104
+#: tags/templates/tags/index.html:81
+msgid "Suivant"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:232
+#: messagelogs/templates/messagelogs/index.html:233
+#: parameters/templates/parameters/contact_config.html:85
+#: parameters/templates/parameters/opcua_config.html:77
+#: parameters/templates/parameters/parameters_info.html:224
+#: taggroups/templates/taggroups/group_details.html:105
+#: tags/templates/tags/index.html:82
+msgid "Dernier"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:235
+#: messagelogs/templates/messagelogs/index.html:236
+#: parameters/templates/parameters/contact_config.html:88
+#: parameters/templates/parameters/opcua_config.html:80
+#: parameters/templates/parameters/parameters_info.html:227
+#: taggroups/templates/taggroups/group_details.html:108
+#: tags/templates/tags/index.html:85
+msgid ": activer pour trier la colonne par ordre croissant"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:236
+#: messagelogs/templates/messagelogs/index.html:237
+#: parameters/templates/parameters/contact_config.html:89
+#: parameters/templates/parameters/opcua_config.html:81
+#: parameters/templates/parameters/parameters_info.html:228
+#: taggroups/templates/taggroups/group_details.html:109
+#: tags/templates/tags/index.html:86
+msgid ": activer pour trier la colonne par ordre d&eacute;croissant"
+msgstr ""
+
+#: messagelogs/forms.py:46
+msgid "<Tous les types XXX>"
+msgstr ""
+
+#: messagelogs/forms.py:60
+msgid "Message ID"
+msgstr ""
+
+#: messagelogs/forms.py:61 messagelogs/forms.py:78
+msgid "Application"
+msgstr ""
+
+#: messagelogs/forms.py:62
+msgid "Code Message"
+msgstr ""
+
+#: messagelogs/forms.py:64 messagelogs/templates/messagelogs/index.html:43
+#: notifications/forms.py:69 parameters/forms.py:96 parameters/forms.py:141
+msgid "Message"
+msgstr ""
+
+#: messagelogs/templates/messagelogs/index.html:12
+msgid "Type Message"
+msgstr ""
+
+#: messagelogs/templates/messagelogs/index.html:15
+msgid "Programme"
+msgstr ""
+
+#: messagelogs/views.py:28
+msgid "<Tous les types>"
+msgstr ""
+
+#: modules/forms.py:29 modules/forms.py:68 modules/forms.py:110
+msgid "Module ID"
+msgstr ""
+
+#: modules/forms.py:29 modules/forms.py:68 modules/forms.py:111
+#: notifications/forms.py:65 parameters/forms.py:326
+#: parameters/templates/parameters/opcua_config.html:11
+#: taggroups/templates/taggroups/group_details.html:21 tags/forms.py:91
+#: tags/forms.py:173 tags/templates/tags/index.html:12
+msgid "Description"
+msgstr ""
+
+#: modules/forms.py:29 modules/forms.py:68
+msgid "Module Type"
+msgstr "Type de module"
+
+#: modules/forms.py:30 modules/forms.py:69
+msgid "Statut"
+msgstr ""
+
+#: modules/forms.py:30 modules/forms.py:70
+msgid "IP Address"
+msgstr "Adresse IP"
+
+#: modules/forms.py:31 modules/forms.py:70
+msgid "Pour contrôle"
+msgstr ""
+
+#: modules/forms.py:31 modules/forms.py:70
+msgid "Pour collecte"
+msgstr ""
+
+#: modules/forms.py:32
+msgid "Dernière connexion"
+msgstr "Dernière connexion"
+
+#: modules/forms.py:32 modules/forms.py:71
+msgid "Identifiant du module"
+msgstr ""
+
+#: modules/forms.py:58 notifications/forms.py:33 notifications/forms.py:41
+#: parameters/forms.py:20 tags/forms.py:35 tags/forms.py:48
+msgid "<vide>"
+msgstr ""
+
+#: modules/forms.py:110
+msgid "Sonde ID"
+msgstr ""
+
+#: modules/forms.py:110
+msgid "Nom sonde"
+msgstr ""
+
+#: modules/forms.py:111
+msgid "Type sonde"
+msgstr ""
+
+#: modules/forms.py:112
+msgid "Fonction"
+msgstr ""
+
+#: modules/forms.py:112
+msgid "Temps de delais"
+msgstr ""
+
+#: modules/forms.py:112 notifications/forms.py:71 notifications/forms.py:147
+#: tags/forms.py:99 tags/forms.py:181
+msgid "Notes"
+msgstr ""
+
+#: modules/forms.py:113
+msgid "Contrôle"
+msgstr ""
+
+#: modules/forms.py:113
+msgid "Collecte de données"
+msgstr ""
+
+#: modules/forms.py:113
+msgid "À démarrer"
+msgstr ""
+
+#: modules/templates/modules/module_check_delete.html:14
+msgid "Effacer Module"
+msgstr "Effacer Module"
+
+#: modules/templates/modules/module_check_delete.html:21
+msgid "Êtes-vous sur de vouloir effacer le module"
+msgstr "Êtes-vous sur de vouloir effacer le module"
+
+#: modules/templates/modules/module_main.html:13
+#: notifications/templates/notifications/index.html:79
+#: parameters/templates/parameters/parameters_main.html:13
+#: taggroups/templates/taggroups/index.html:12
+msgid "Recherche..."
+msgstr ""
+
+#: modules/templates/modules/module_main.html:36
+msgid "Module limite atteinte:"
+msgstr ""
+
+#: modules/templates/modules/sensor_check_delete.html:21
+msgid "Êtes-vous sur de vouloir effacer la sonde"
+msgstr "Êtes-vous sur de vouloir effacer la sonde"
+
+#: modules/views.py:100 modules/views.py:128 modules/views.py:149
+msgid "List des modules"
+msgstr "Liste des modules"
+
+#: modules/views.py:189
+msgid "The form was not updated successfully."
+msgstr ""
+
+#: modules/views.py:322
+msgid "Nouvelle sonde"
+msgstr ""
+
+#: notifications/forms.py:63 notifications/forms.py:117
+msgid "NotificationID"
+msgstr ""
+
+#: notifications/forms.py:64 notifications/forms.py:118
+#: notifications/forms.py:143 parameters/forms.py:189
+#: parameters/templates/parameters/contact_config.html:11
+#: parameters/templates/parameters/parameters_info.html:156
+#: taggroups/forms.py:26 tags/templates/tags/index.html:11
+msgid "Nom"
+msgstr ""
+
+#: notifications/forms.py:66
+msgid "Active"
+msgstr ""
+
+#: notifications/forms.py:67
+msgid "Priorité"
+msgstr ""
+
+#: notifications/forms.py:68
+msgid "Object"
+msgstr ""
+
+#: notifications/forms.py:70 parameters/forms.py:97 parameters/forms.py:142
+msgid "SMS Topic"
+msgstr ""
+
+#: notifications/forms.py:72
+msgid "Fréquence"
+msgstr ""
+
+#: notifications/forms.py:73 tags/templates/tags/index.html:13
+msgid "Unité"
+msgstr ""
+
+#: notifications/forms.py:74
+msgid "Délai"
+msgstr ""
+
+#: notifications/forms.py:75
+msgid "Ré envois"
+msgstr ""
+
+#: notifications/forms.py:76
+msgid "Prochaine Validation"
+msgstr ""
+
+#: notifications/forms.py:77
+msgid "Exéc. au début"
+msgstr ""
+
+#: notifications/forms.py:78
+msgid "Exéc. a la fin"
+msgstr ""
+
+#: notifications/forms.py:79
+#, fuzzy
+#| msgid "Téléchargement"
+msgid "Type événement"
+msgstr "Téléchargement"
+
+#: notifications/forms.py:106
+msgid "Priority"
+msgstr ""
+
+#: notifications/forms.py:140
+msgid "RecordID"
+msgstr ""
+
+#: notifications/forms.py:141 parameters/forms.py:36 parameters/forms.py:86
+#: parameters/forms.py:138 parameters/forms.py:188 parameters/forms.py:325
+#: parameters/templates/parameters/contact_config.html:10
+#: parameters/templates/parameters/opcua_config.html:10
+#: parameters/templates/parameters/parameters_info.html:155
+#: taggroups/templates/taggroups/group_details.html:22
+#: tags/templates/tags/index.html:17
+msgid "ID"
+msgstr ""
+
+#: notifications/forms.py:142
+msgid "ConditionID"
+msgstr ""
+
+#: notifications/forms.py:144
+msgid "Opérateur"
+msgstr ""
+
+#: notifications/forms.py:145
+msgid "Valeur"
+msgstr ""
+
+#: notifications/forms.py:146
+msgid "Opérateur pour prochaine condition"
+msgstr ""
+
+#: notifications/forms.py:164
+msgid "Condition Tag"
+msgstr ""
+
+#: notifications/templates/notifications/condition_delete.html:15
+#: notifications/templates/notifications/obj_check_delete.html:15
+#: parameters/templates/parameters/obj_check_delete.html:15
+msgid "Delete"
+msgstr ""
+
+#: notifications/templates/notifications/condition_delete.html:22
+#: notifications/templates/notifications/obj_check_delete.html:22
+#: parameters/templates/parameters/obj_check_delete.html:22
+#: taggroups/templates/taggroups/group_check_delete.html:21
+#: taggroups/templates/taggroups/group_check_delete.old.html:11
+#: tags/templates/tags/tag_check_delete.html:21
+msgid "Êtes-vous sur de vouloir effacer"
+msgstr "Êtes-vous sur de vouloir effacer"
+
+#: notifications/templates/notifications/contact_table.html:25
+msgid "Nom Contact"
+msgstr ""
+
+#: notifications/templates/notifications/contact_table.html:26
+#: parameters/forms.py:41 parameters/forms.py:190
+#: parameters/templates/parameters/contact_config.html:12
+#: parameters/templates/parameters/parameters_info.html:157
+msgid "Courriel"
+msgstr ""
+
+#: notifications/templates/notifications/contact_table.html:27
+#: parameters/forms.py:191
+#: parameters/templates/parameters/contact_config.html:13
+#: parameters/templates/parameters/parameters_info.html:158
+msgid "SMS"
+msgstr ""
+
+#: notifications/templates/notifications/contact_table.html:65
+msgid "Retirer un contact"
+msgstr ""
+
+#: notifications/templates/notifications/contact_table.html:65
+msgid "Contact retiré avec succès."
+msgstr ""
+
+#: notifications/templates/notifications/contact_table.html:90
+msgid "Alert"
+msgstr ""
+
+#: notifications/templates/notifications/contact_table.html:90
+msgid "Le contact sélectionné est déjà dans la liste."
+msgstr ""
+
+#: notifications/templates/notifications/contact_table.html:94
+msgid "Ajout d'un contact"
+msgstr ""
+
+#: notifications/templates/notifications/contact_table.html:94
+msgid "Contact ajouté avec succès."
+msgstr ""
+
+#: notifications/views.py:67
+msgid "Liste des notifications"
+msgstr "Liste des notifications"
+
+#: notifications/views.py:227
+msgid "Liste des contacts"
+msgstr "Liste des contacts"
+
+#: parameters/forms.py:37
+#, fuzzy
+#| msgid "No. de licence:"
+msgid "Numéro de Licence"
+msgstr "No. de licence:"
+
+#: parameters/forms.py:38
+msgid "Client"
+msgstr ""
+
+#: parameters/forms.py:39
+msgid "Contact"
+msgstr ""
+
+#: parameters/forms.py:40
+#, fuzzy
+#| msgid "Téléphone:"
+msgid "Téléphone"
+msgstr "Téléphone"
+
+#: parameters/forms.py:42
+msgid "Nombre de tag maximum"
+msgstr ""
+
+#: parameters/forms.py:43
+msgid "Nombre de dispositifs maximum"
+msgstr ""
+
+#: parameters/forms.py:44
+msgid "Tag préfixe"
+msgstr ""
+
+#: parameters/forms.py:47
+msgid "Longitude"
+msgstr ""
+
+#: parameters/forms.py:48
+msgid "Latitude"
+msgstr ""
+
+#: parameters/forms.py:87 parameters/forms.py:146
+msgid "Courriel de"
+msgstr ""
+
+#: parameters/forms.py:88 parameters/forms.py:147
+msgid "EmailTo"
+msgstr ""
+
+#: parameters/forms.py:89 parameters/forms.py:148
+msgid "SMSTo"
+msgstr ""
+
+#: parameters/forms.py:90 parameters/forms.py:149
+msgid "SMTP Serveur"
+msgstr ""
+
+#: parameters/forms.py:91 parameters/forms.py:150
+msgid "SMTP Port"
+msgstr ""
+
+#: parameters/forms.py:92 parameters/forms.py:151
+msgid "SMTP Utilisateur"
+msgstr ""
+
+#: parameters/forms.py:93 parameters/forms.py:152
+msgid "SMTP Mot de passe"
+msgstr ""
+
+#: parameters/forms.py:94 parameters/forms.py:139
+msgid "SubjectPrefix"
+msgstr ""
+
+#: parameters/forms.py:95 parameters/forms.py:140
+msgid "Objet"
+msgstr ""
+
+#: parameters/forms.py:98 parameters/forms.py:143
+msgid "Fréquence dexécution"
+msgstr ""
+
+#: parameters/forms.py:99 parameters/forms.py:144
+msgid "Valider Modules"
+msgstr ""
+
+#: parameters/forms.py:100 parameters/forms.py:145
+msgid "Valider Tags"
+msgstr ""
+
+#: parameters/forms.py:192
+#: parameters/templates/parameters/contact_config.html:14
+#: parameters/templates/parameters/parameters_info.html:159
+msgid "Envoyer Mess Erreur"
+msgstr ""
+
+#: parameters/forms.py:218 parameters/forms.py:244 parameters/forms.py:271
+#: parameters/forms.py:298
+msgid "DigitalSetID"
+msgstr ""
+
+#: parameters/forms.py:219
+msgid "DigitalSetName"
+msgstr ""
+
+#: parameters/forms.py:220 parameters/forms.py:246
+msgid "Protected"
+msgstr ""
+
+#: parameters/forms.py:245
+msgid "DigitalStateName"
+msgstr ""
+
+#: parameters/forms.py:270
+msgid "Django Key"
+msgstr ""
+
+#: parameters/forms.py:272 parameters/forms.py:299
+msgid "Digital State ID"
+msgstr ""
+
+#: parameters/forms.py:273 parameters/forms.py:300
+msgid "Digitial State Name"
+msgstr ""
+
+#: parameters/forms.py:327 parameters/templates/parameters/opcua_config.html:12
+#: tags/templates/tags/index.html:15
+msgid "Type"
+msgstr ""
+
+#: parameters/forms.py:328
+msgid "OPCServer Endpoint"
+msgstr ""
+
+#: parameters/forms.py:329
+msgid "Sign"
+msgstr ""
+
+#: parameters/forms.py:330
+msgid "OPCServer Account"
+msgstr ""
+
+#: parameters/forms.py:331
+msgid "OPCServer Password"
+msgstr ""
+
+#: parameters/templates/parameters/contact_info.html:84
+#: parameters/templates/parameters/contact_info.html:104
+#: parameters/templates/parameters/contact_info.html:110
+#: parameters/templates/parameters/parameters_main.html:98
+#: parameters/templates/parameters/parameters_main.html:101
+#: parameters/templates/parameters/parameters_main.html:105
+msgid "Parametres"
+msgstr ""
+
+#: parameters/templates/parameters/contact_info.html:84
+#: parameters/templates/parameters/contact_info.html:110
+#: parameters/templates/parameters/parameters_main.html:98
+#: parameters/templates/parameters/parameters_main.html:105
+msgid "Un erreur est survenue: "
+msgstr "Un erreur est survenue: "
+
+#: parameters/templates/parameters/contact_info.html:104
+msgid "Le contact est effacé."
+msgstr ""
+
+#: parameters/templates/parameters/digital_config.html:16
+#, fuzzy
+#| msgid "Liste des tags"
+msgid "Liste des Digital Sets"
+msgstr "Liste des tags"
+
+#: parameters/templates/parameters/digitalset_check_delete.html:14
+#, fuzzy
+#| msgid "Effacer Aire"
+msgid "Effacer DigitalSet"
+msgstr "Effacer l'aire"
+
+#: parameters/templates/parameters/digitalset_check_delete.html:21
+#, fuzzy
+#| msgid "Êtes-vous sur de vouloir effacer le module"
+msgid "Êtes-vous sur de vouloir effacer le digital set"
+msgstr "Êtes-vous sur de vouloir effacer le module"
+
+#: parameters/templates/parameters/digitalstate_check_delete.html:14
+#, fuzzy
+#| msgid "Effacer Aire"
+msgid "Effacer DigitalState"
+msgstr "Effacer l'aire"
+
+#: parameters/templates/parameters/digitalstate_check_delete.html:21
+#, fuzzy
+#| msgid "Êtes-vous sur de vouloir effacer le module"
+msgid "Êtes-vous sur de vouloir effacer le digital set state "
+msgstr "Êtes-vous sur de vouloir effacer le module"
+
+#: parameters/templates/parameters/email_config.html:22
+#: parameters/templates/parameters/parameters_info.html:15
+msgid "Configuration Courriel"
+msgstr ""
+
+#: parameters/templates/parameters/opcua_config.html:13
+msgid "OPC Server Endpoint"
+msgstr ""
+
+#: parameters/templates/parameters/opcua_config.html:14
+msgid "SignIn"
+msgstr ""
+
+#: parameters/templates/parameters/opcua_config.html:15
+msgid "Compte"
+msgstr ""
+
+#: parameters/templates/parameters/opcua_config.html:16
+#: scadmin/templates/registration/change_password.html:21
+#: scadmin/templates/registration/ipsettings_login.html:27
+#: scadmin/templates/registration/login.html:28
+#: tools/templates/tools/layout_apps.html:18
+msgid "Mot de passe"
+msgstr ""
+
+#: parameters/templates/parameters/parameters_info.html:72
+#: parameters/templates/parameters/watchdog_config.html:22
+msgid "Notification d'erreur de fonctionnement"
+msgstr ""
+
+#: parameters/templates/parameters/parameters_info.html:120
+#: parameters/templates/parameters/watchdog_config.html:70
+msgid "Configuration du Watchdog"
+msgstr ""
+
+#: parameters/templates/parameters/parameters_main.html:101
+msgid "Les paramètres sont sauvegardé avec succès."
+msgstr ""
+
+#: parameters/templates/parameters/site_config.html:15
+msgid "Site Principal"
+msgstr ""
+
+#: parameters/views.py:304
+msgid "Parameters"
+msgstr ""
+
+#: scadmin/templates/admin/base_site.html:5
+msgid "UHistorian Administration"
+msgstr ""
+
+#: scadmin/templates/registration/change_password.html:13
+msgid "Entrer votre nouveau mot de passe."
+msgstr ""
+
+#: scadmin/templates/registration/change_password.html:25
+msgid "Confirme mot de passe"
+msgstr ""
+
+#: scadmin/templates/registration/change_password.html:28
+msgid "Appliquer"
+msgstr ""
+
+#: scadmin/templates/registration/change_password.html:67
+#: scadmin/templates/registration/ipsettings_login.html:69
+msgid "IP Settings"
+msgstr ""
+
+#: scadmin/templates/registration/ipsettings_login.html:15
+#: scadmin/templates/registration/login.html:15
+msgid "Entrer votre nom d'usager et votre mot de passe."
+msgstr ""
+
+#: scadmin/templates/registration/ipsettings_login.html:23
+#: scadmin/templates/registration/login.html:24
+msgid "Usager"
+msgstr ""
+
+#: scadmin/templates/registration/ipsettings_login.html:30
+#: scadmin/templates/registration/logged_out.html:10
+#: scadmin/templates/registration/login.html:31
+msgid "Se connecter"
+msgstr ""
+
+#: scadmin/templates/registration/ipsettings_login.html:61
+#: scadmin/templates/registration/login.html:18
+msgid ""
+"Votre nom d'usager et le mot de passe ne corresponde pas. Veuillez réessayer."
+msgstr ""
+
+#: scadmin/templates/registration/logged_out.html:7
+msgid "Vous avez déconnecté correctement de l'outil de configuration."
+msgstr ""
+
+#: scadmin/views.py:33
+msgid "Les mots de passe ne sont pas identiques."
+msgstr ""
+
+#: taggroups/forms.py:26
+msgid "Group ID"
+msgstr ""
+
+#: taggroups/templates/taggroups/group_check_delete.html:14
+msgid "Effacer Group"
+msgstr "Effacer Groupe"
+
+#: taggroups/templates/taggroups/group_details.html:20
+msgid "Nom du tag"
+msgstr ""
+
+#: taggroups/templates/taggroups/group_details.html:154
+#: taggroups/templates/taggroups/group_details.html:165
+#: taggroups/templates/taggroups/group_details.html:169
+msgid "Tag Groups"
+msgstr ""
+
+#: taggroups/templates/taggroups/group_details.html:154
+msgid "Le premier Group (Tous les Tags) ne peut pas être modifié."
+msgstr ""
+
+#: taggroups/templates/taggroups/group_details.html:165
+msgid "Sauvegarde effectué avec succès."
+msgstr ""
+
+#: taggroups/templates/taggroups/index.html:7 taggroups/views.py:70
+#: taggroups/views.py:83
+msgid "Liste de groupes"
+msgstr "Liste des groupes"
+
+#: taggroups/views.py:39 tags/views.py:50 tags/views.py:65 tags/views.py:123
+#: tags/views.py:154
+msgid "List of Tags"
+msgstr "Liste des tags"
+
+#: taggroups/views.py:120
+msgid "update done correctly"
+msgstr "Mise à jour fait correctement"
+
+#: tags/forms.py:16 tags/forms.py:17 tags/models.py:6
+msgid "On"
+msgstr ""
+
+#: tags/forms.py:16 tags/forms.py:17 tags/models.py:6
+msgid "Off"
+msgstr ""
+
+#: tags/forms.py:20
+msgid "Aucun"
+msgstr ""
+
+#: tags/forms.py:20
+msgid "Quotiden"
+msgstr ""
+
+#: tags/forms.py:20
+msgid "Mensuel"
+msgstr ""
+
+#: tags/forms.py:20
+msgid "Annuel"
+msgstr ""
+
+#: tags/forms.py:21
+msgid "Seconde"
+msgstr ""
+
+#: tags/forms.py:21
+msgid "Minute"
+msgstr ""
+
+#: tags/forms.py:21
+msgid "Heure"
+msgstr ""
+
+#: tags/forms.py:21
+msgid "Jour"
+msgstr ""
+
+#: tags/forms.py:91 tags/forms.py:173
+msgid "Tag ID"
+msgstr ""
+
+#: tags/forms.py:91 tags/forms.py:173
+msgid "Nom Tag"
+msgstr ""
+
+#: tags/forms.py:92 tags/forms.py:174
+msgid "Unités"
+msgstr ""
+
+#: tags/forms.py:92 tags/forms.py:174
+msgid "Type Données"
+msgstr ""
+
+#: tags/forms.py:92 tags/forms.py:174
+msgid "Digital Set"
+msgstr ""
+
+#: tags/forms.py:93 tags/forms.py:175
+msgid "Data Source"
+msgstr ""
+
+#: tags/forms.py:93 tags/forms.py:175
+msgid "Step Change"
+msgstr ""
+
+#: tags/forms.py:94 tags/forms.py:149 tags/forms.py:176 tags/forms.py:231
+msgid "Nom Sonde"
+msgstr ""
+
+#: tags/forms.py:96 tags/forms.py:178
+msgid "Unité Signal"
+msgstr ""
+
+#: tags/forms.py:96 tags/forms.py:178
+msgid "Équation"
+msgstr ""
+
+#: tags/forms.py:96 tags/forms.py:178
+msgid "Équation Signal à valeur"
+msgstr ""
+
+#: tags/forms.py:97 tags/forms.py:179
+msgid "Zéro"
+msgstr ""
+
+#: tags/forms.py:97 tags/forms.py:179
+msgid "Span"
+msgstr ""
+
+#: tags/forms.py:97 tags/forms.py:179
+msgid "Typique"
+msgstr ""
+
+#: tags/forms.py:97 tags/forms.py:179
+msgid "Digits"
+msgstr ""
+
+#: tags/forms.py:98 tags/forms.py:180
+msgid "Limite Bas Bas"
+msgstr ""
+
+#: tags/forms.py:98 tags/forms.py:180
+msgid "Bas"
+msgstr ""
+
+#: tags/forms.py:98 tags/forms.py:180
+msgid "Haute"
+msgstr ""
+
+#: tags/forms.py:98 tags/forms.py:180
+msgid "Haute Haute"
+msgstr ""
+
+#: tags/forms.py:99 tags/forms.py:181
+msgid "Fréquence minimale d`archivage (sec)"
+msgstr ""
+
+#: tags/forms.py:99 tags/forms.py:181
+msgid "Scan"
+msgstr ""
+
+#: tags/forms.py:100 tags/forms.py:182
+msgid "Unité de temps"
+msgstr ""
+
+#: tags/forms.py:100 tags/forms.py:150 tags/forms.py:182 tags/forms.py:232
+msgid "Tag Source"
+msgstr ""
+
+#: tags/forms.py:101 tags/forms.py:183
+msgid "Réinitialisation du Totalisateur"
+msgstr ""
+
+#: tags/forms.py:102 tags/forms.py:184
+msgid "Bande morte"
+msgstr ""
+
+#: tags/forms.py:102 tags/forms.py:184
+msgid "Pct Bande morte"
+msgstr ""
+
+#: tags/forms.py:103 tags/forms.py:185
+msgid "Exception"
+msgstr ""
+
+#: tags/forms.py:103 tags/forms.py:185
+msgid "Pct Exception"
+msgstr ""
+
+#: tags/forms.py:104 tags/forms.py:186
+msgid "Instrument Tag"
+msgstr ""
+
+#: tags/forms.py:104 tags/forms.py:186
+msgid "Date de début"
+msgstr ""
+
+#: tags/templates/tags/equation_editor.html:8
+msgid "Fonctions mathématiques"
+msgstr ""
+
+#: tags/templates/tags/equation_editor.html:19
+msgid "Librairie de calcul"
+msgstr ""
+
+#: tags/templates/tags/index.html:14
+msgid "Type Donnée"
+msgstr ""
+
+#: tags/templates/tags/index.html:16
+msgid "Sonde"
+msgstr ""
+
+#: tags/templates/tags/index.html:31
+msgid "Tag limite atteinte:"
+msgstr ""
+
+#: tags/templates/tags/tag_check_delete.html:14
+msgid "Effacer Tag"
+msgstr "Effacer Tag"
+
+#: tags/templates/tags/tag_detail.html:20
+msgid "Général"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:21
+msgid "Signal"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:22
+msgid "Archive"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:23
+msgid "Calcul"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:24
+#: tags/templates/tags/tag_detail.html:562
+#: tags/templates/tags/tag_detail.html:565
+msgid "Totalisateur"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:172
+#: tags/templates/tags/tag_detail.html:237
+msgid "Valeur Essais"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:174
+#: tags/templates/tags/tag_detail.html:239
+msgid "Tester"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:175
+#: tags/templates/tags/tag_detail.html:240
+msgid "Éditeur d'équation"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:296
+msgid "Nouvelle valeur:"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:298
+msgid "Mise à jour"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:412
+#: tags/templates/tags/tag_detail.html:446
+#: tags/templates/tags/tag_detail.html:483
+msgid "Tag"
+msgstr "Tag"
+
+#: tags/templates/tags/tag_detail.html:412
+msgid "Un nom doit être entré."
+msgstr "Un nom doit être entré."
+
+#: tags/templates/tags/tag_detail.html:562
+msgid "La valeur a été mise à jour."
+msgstr ""
+
+#: tags/views.py:194 tags/views.py:271
+msgid "Sauvegarde effectuée avec succès."
+msgstr ""
+
+#: tags/views.py:202 tags/views.py:258
+msgid "Le nom contient des caractères invalide."
+msgstr ""
+
+#: tools/templates/tools/layout.html:253
+msgid "uHistorian - Config"
+msgstr ""
+
+#: tools/templates/tools/layout.html:258
+#: tools/templates/tools/layout_dataview.html:14
+#: tools/templates/tools/layout_dock.html:259
+#: tools/templates/tools/layout_eviewer.html:258
+#: tools/templates/tools/layout_notyetdone.html:15
+msgid "Home"
+msgstr ""
+
+#: tools/templates/tools/layout.html:259
+#: tools/templates/tools/menu_options.html:9
+msgid "Modules"
+msgstr ""
+
+#: tools/templates/tools/layout.html:260
+#: tools/templates/tools/menu_options.html:10
+msgid "Tags"
+msgstr ""
+
+#: tools/templates/tools/layout.html:261
+#: tools/templates/tools/menu_options.html:11
+msgid "Groupes Tags"
+msgstr ""
+
+#: tools/templates/tools/layout.html:262
+#: tools/templates/tools/menu_options.html:12
+#: tools/templates/tools/notyetdone.html:28
+msgid "Notifications"
+msgstr ""
+
+#: tools/templates/tools/layout.html:263
+#: tools/templates/tools/menu_options.html:13
+msgid "Paramètres"
+msgstr ""
+
+#: tools/templates/tools/layout.html:264
+#: tools/templates/tools/menu_options.html:14
+msgid "Messages"
+msgstr ""
+
+#: tools/templates/tools/layout.html:266
+#: tools/templates/tools/menu_options.html:15
+msgid "Sécurité"
+msgstr ""
+
+#: tools/templates/tools/layout.html:267
+#: tools/templates/tools/layout_apps.html:15
+#: tools/templates/tools/layout_content.html:17
+#: tools/templates/tools/layout_dataview.html:15
+#: tools/templates/tools/layout_dock.html:260
+#: tools/templates/tools/layout_eviewer.html:259
+#: tools/templates/tools/layout_notyetdone.html:16
+#: tools/templates/tools/layout_panel.html:17
+msgid "Logout"
+msgstr ""
+
+#: tools/templates/tools/layout_content.html:11
+#: tools/templates/tools/layout_panel.html:11
+msgid "uHistorian"
+msgstr ""
+
+#: tools/templates/tools/layout_dock.html:254
+msgid "uHistorian - Quai de chargement"
+msgstr ""
+
+#: tools/templates/tools/layout_eviewer.html:253
+msgid "uHistorian - EventViewer"
+msgstr ""
+
+#: tools/templates/tools/layout_main.html:47
+msgid "Connexion à uHistorian"
+msgstr ""
+
+#: tools/templates/tools/menu_apps.html:7
+#: tools/templates/tools/notyetdone.html:18
+msgid "uHistorian - Applications"
+msgstr ""
+
+#: tools/templates/tools/menu_apps.html:13
+msgid "Events Viewer"
+msgstr ""
+
+#: tools/templates/tools/menu_apps.html:16
+#: tools/templates/tools/notyetdone.html:25
+msgid "Configuration"
+msgstr ""
+
+#: tools/templates/tools/menu_options.html:6
+msgid "Configuration Menu Options"
+msgstr ""
+
+#: tools/templates/tools/splash_screen.html:16
+msgid "Version:"
+msgstr "Version:"
+
+#: tools/templates/tools/splash_screen.html:17
+msgid "Date de parution:"
+msgstr "Date de parution:"
+
+#: tools/templates/tools/splash_screen.html:18
+msgid "No. de licence:"
+msgstr "No. de licence:"
+
+#: tools/templates/tools/splash_screen.html:19
+msgid "Client:"
+msgstr ""
+
+#: tools/views.py:48
+msgid "uHistorian Web"
+msgstr ""
+
+#~ msgid "Télécharger CSV"
+#~ msgstr "Télécharger CSV"
+
+#~ msgid "Area#"
+#~ msgstr "Aire#"
+
+#~ msgid "Desc."
+#~ msgstr "Desc."
+
+#~ msgid "Pluie"
+#~ msgstr "Pluie"
+
+#~ msgid "Reini. Pluie"
+#~ msgstr "Reini. Pluie"
+
+#~ msgid "Annulé"
+#~ msgstr "Annulé"
+
+#~ msgid "Area"
+#~ msgstr "Aire"
+
+#~ msgid "Êtes-vous sur de vouloir activer le mode Pluie pour l'aire"
+#~ msgstr "Êtes-vous sur de vouloir activer le mode Pluie pour l'aire"
+
+#~ msgid "Désactiver le mode pluie"
+#~ msgstr "Désactiver le mode pluie"
+
+#~ msgid "Tous les zones de l'aire seront retirées du mode Pluie."
+#~ msgstr "Tous les zones de l'aire seront retirées du mode Pluie."
+
+#~ msgid "Êtes-vous sur de vouloir désactiver le mode Pluie pour l'aire"
+#~ msgstr "Êtes-vous sur de vouloir désactiver le mode Pluie pour l'aire"
+
+#~ msgid "Sequence"
+#~ msgstr "Séquence"
+
+#~ msgid "Target"
+#~ msgstr "Cible"
+
+#~ msgid "Tous"
+#~ msgstr "Tous"
+
+#~ msgid "Volume Contrôle"
+#~ msgstr "Volume Contrôle"
+
+#~ msgid "Fermé"
+#~ msgstr "Fermé"
+
+#~ msgid "Êtes-vous sur de vouloir activer le mode Pluie pour la zone"
+#~ msgstr "Êtes-vous sur de vouloir activer le mode Pluie pour la zone"
+
+#~ msgid "Êtes-vous sur de vouloir désactiver le mode Pluie pour la zone"
+#~ msgstr "Êtes-vous sur de vouloir désactiver le mode Pluie pour la zone"
+
+#~ msgid "Liste des zones"
+#~ msgstr "Liste des zones"
+
+#~ msgid "Une journée doit être sélectionnée."
+#~ msgstr "Un journée doit être sélectionnée."
+
+#~ msgid "Êtes-vous sur de vouloir activer la zone?"
+#~ msgstr "Êtes-vous sur de vouloir activer la zone?"
+
+#~ msgid "Êtes-vous sur de vouloir désactiver la zone? "
+#~ msgstr "Êtes-vous sur de vouloir désactiver la zone? "
+
+#~ msgid "Êtes-vous sur de vouloir changer le mode de la zone?"
+#~ msgstr "Êtes-vous sur de vouloir changer le mode de la zone?"
+
+#~ msgid "Êtes-vous sur de vouloir activer le scenario?"
+#~ msgstr "Êtes-vous sur de vouloir activer le scenario?"
+
+#~ msgid "Êtes-vous sur de vouloir désactiver le scenario? "
+#~ msgstr "Êtes-vous sur de vouloir désactiver le scenario? "
+
+#~ msgid "Êtes-vous sur de vouloir ré-initialiser les services?"
+#~ msgstr "Êtes-vous sur de vouloir ré-initialiser les services?"
+
+#~ msgid "Degree-jour"
+#~ msgstr "Degré-Jour"
+
+#~ msgid "Êtes-vous sur de vouloir dupliquer le scenario"
+#~ msgstr "Êtes-vous sur de vouloir dupliquer le scenario"
+
+#~ msgid "Êtes-vous sur de vouloir effacer le programme"
+#~ msgstr "Êtes-vous sur de vouloir effacer le programme"
+
+#~ msgid "Actualiser les zones"
+#~ msgstr "Actualiser les zones"
+
+#~ msgid ""
+#~ "Êtes-vous sur de vouloir actualiser les zones sélectionnés avec ce "
+#~ "scenario"
+#~ msgstr ""
+#~ "Êtes-vous sur de vouloir actualiser les zones sélectionnés avec ce "
+#~ "scenario"
+
+#~ msgid "Un erreur c'est produit."
+#~ msgstr "Un erreur c'est produit."
+
+#~ msgid "Liste des scenarios"
+#~ msgstr "Liste des scenarios"
+
+#~ msgid "Êtes-vous sur de vouloir appliquer la configuration?"
+#~ msgstr "Êtes-vous sur de vouloir appliquer la configuration?"
+
+#~ msgid "IP Address:"
+#~ msgstr "Adresse IP:"
+
+#~ msgid "Subnet Mask:"
+#~ msgstr "Masque de sous réseau:"
+
+#~ msgid "Gateway:"
+#~ msgstr "Passerelle par défaut:"
+
+#~ msgid "IP Adresse #1 doit avoir une valeur."
+#~ msgstr "L'adresse IP #1 doit avoir une valeur."
+
+#~ msgid "IP Adresse #1 n'est pas valide."
+#~ msgstr "L'adresse IP #1 n'est pas valide."
+
+#~ msgid "IP Adresse #2 doit avoir une valeur."
+#~ msgstr "L'adresse IP #2 doit avoir une valeur."
+
+#~ msgid "IP Adresse #2 n'est pas valide."
+#~ msgstr "L'adresse IP #2 n'est pas valide."
+
+#~ msgid "IP Gateway #1 n'est pas valide."
+#~ msgstr "L'adresse IP #1 de la passerelle n'est pas valide."
+
+#~ msgid "DNS Adresse #1 n'est pas valide."
+#~ msgstr "L'adresse DNS #1 n'est pas valide."
+
+#~ msgid "DNS Adresse #2 n'est pas valide."
+#~ msgstr "L'adresse DNS #2 n'est pas valide."
+
+#~ msgid "Effacer Programme"
+#~ msgstr "Effacer Programme"
+
+#~ msgid "Gestion des scénarios"
+#~ msgstr "Gestion des scénarios"
+
+#~ msgid "Effacer Zone"
+#~ msgstr "Effacer Zone"
+
+#~ msgid "Un erreur est survenue:"
+#~ msgstr "Un erreur est survenue:"

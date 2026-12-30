@@ -1,0 +1,603 @@
+{% load i18n %}
+
+<style>
+    .sig-limits label { display: inline-block; width: 120px; }
+</style>
+
+{% block content %}
+
+{{ formset.errors }} 
+{{ formset.non_field_errors }}
+{{ form.errors }}
+{{ form.non_field_errors }}
+
+<div class="panel-body" style="border-style: solid; border-color: darkgray;border-width: 1px; ">
+
+        <form id="TagDetailForm" action="#" method="POST">
+
+            {% csrf_token %}
+            <div class="row" style="display: flex">
+                <div  class="column" style="flex: 90%; padding: 0 10px;" >
+            
+                <div class="panel-body" >
+                    <ul class="nav nav-tabs" >
+                        <li class="active" ><a data-toggle="tab" href="#general">{% trans "Général" %}</a></li>
+                        <li><a data-toggle="tab" href="#signal">{% trans "Signal" %}</a></li>
+						<li><a data-toggle="tab" href="#archive">{% trans "Archive" %}</a></li>
+                        <li><a data-toggle="tab" href="#calcul">{% trans "Calcul" %}</a></li>
+                        <li><a data-toggle="tab" href="#totalizator">{% trans "Totalisateur" %}</a></li>
+                    </ul>
+
+                    <div class="tab-content" >
+						<!-- ************ TAB GENERAL  -->   					
+                        <div id="general" class="tab-pane fade in active" >
+                            <div  class="col-md-7">
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group form-group-sm">
+                                            <div>{{ tags.number }}</div>
+                                            {{ form.RecordID }}
+                                            {{ form.TagName.label_tag}}
+                                            {{ form.TagName }}
+                                    </div> 
+									<div class="form-group form-group-sm">
+											{{ form.TagID.label_tag }}
+											{{ form.TagID }}
+									</div> 
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group form-group-sm">
+                                            {{ form.Description.label_tag}}
+                                            {{ form.Description }}
+                                    </div> 
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group  form-group-sm">
+                                            {{ form.DataType.label_tag}}
+                                            {{ form.DataType }}
+                                    </div> 
+                                    <div class="form-group  form-group-sm">
+                                            {{ form.DigitalSetID.label_tag}}
+                                            {{ form.DigitalSetID }}
+                                    </div> 
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group form-group-sm">
+                                            {{ form.EngUnit.label_tag}}
+                                            {{ form.EngUnit }}
+                                    </div> 
+                                    <div class="form-group form-group-sm">
+                                            {{ form.DisplayDigits.label_tag}}
+                                            {{ form.DisplayDigits }}
+                                    </div>                                     
+                                </div>  
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group  form-group-sm" >
+                                        {{ form.DataSource.label_tag}}
+                                        {{ form.DataSource }}
+                                    </div>                  
+                                    <div class="form-group  form-group-sm" >
+                                        {{ form.StepChange.label_tag}}
+                                        {{ form.StepChange }}
+                                    </div>                  
+									
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group  form-group-sm" >
+                                        {{ form.InstrumentTag.label_tag}}
+                                        {{ form.InstrumentTag }}
+                                    </div>           
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group  form-group-sm" >
+                                        {{ form.DescriptionShort.label_tag}}
+                                        {{ form.DescriptionShort }}
+                                    </div>           
+                                </div>
+                                
+                            </div>    
+
+                            <div  class="col-md-5">
+                                    <div class="form-group form-group-sm" style="padding-top: 5px">
+                                            {{ form.ScanState.label_tag}}
+                                            {% for radio in form.ScanState %}
+                                                {{ radio.tag }}
+                                                {{ radio.choice_label }}
+                                            {% endfor %}
+                                            <!-- {{ form.ScanState}} -->
+                                    </div> 
+                                    <div class="form-group form-group-sm">
+                                            {{ form.Notes.label_tag}}
+                                            {{ form.Notes }}
+                                    </div> 
+                            </div>
+                    
+                        </div>
+
+						<!-- ************ TAB SIGNAL  -->                        
+						<div id="signal" class="tab-pane fade">
+                            <div  class="col-md-7">
+                                <div class="form-inline" style="padding: 7px">
+                                    <!-- <div class="form-group  form-group-sm" style="padding-right: 20px"> -->
+									
+                                            <!-- {{ form.PushPull.label_tag}} -->
+                                            <!-- {% for radio in form.PushPull %} -->
+                                                <!-- {{ radio.tag }} -->
+                                                <!-- {{ radio.choice_label }} -->
+                                            <!-- {% endfor %} -->
+                                            
+                                    <!-- </div>    -->
+                                    <div class="form-group form-group-sm">
+                                        {{ form.SensorID.label_tag}}
+                                        {{ form.SensorID }}
+                                    </div>
+                            
+                                </div>
+                                <div class="form-inline" style="padding: 7px">
+
+                                    <div class="form-group form-group-sm">
+                                            {{ form.Zero.label_tag}}
+                                            {{ form.Zero}}
+                                    </div> 
+                                    <div class="form-group form-group-sm">
+                                            {{ form.Span.label_tag}}
+                                            {{ form.Span}}
+                                    </div> 
+                                    <div class="form-group form-group-sm">
+                                            {{ form.Typical.label_tag}}
+                                            {{ form.Typical }}
+                                    </div> 
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group form-group-sm">
+                                            {{ form.SignalEngUnit.label_tag}}
+                                            {{ form.SignalEngUnit}}
+                                    </div> 
+                                </div>
+                                <div style="padding: 10px 5px 2px 5px"><b>{% trans "Limites" %}</b></div>
+                                <div class="sig-limits">
+                                    <div class="form-inline" style="padding: 2px 5px">
+                                        <div class="form-group form-group-sm">
+                                                {{ form.LowLowLimit.label_tag}}
+                                                {{ form.LowLowLimit }}
+                                        </div>
+                                    </div>
+                                    <div class="form-inline" style="padding: 2px 5px">
+                                        <div class="form-group form-group-sm">
+                                                {{ form.LowLimit.label_tag}}
+                                                {{ form.LowLimit }}
+                                        </div>
+                                    </div>
+                                    <div class="form-inline" style="padding: 2px 5px">
+                                        <div class="form-group form-group-sm">
+                                                {{ form.HighLimit.label_tag}}
+                                                {{ form.HighLimit }}
+                                        </div>
+                                    </div>
+                                    <div class="form-inline" style="padding: 2px 5px">
+                                        <div class="form-group form-group-sm">
+                                                {{ form.HighHighLimit.label_tag}}
+                                                {{ form.HighHighLimit }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+						   <div  class="col-md-5">
+                                <div class="form-inline" style="padding: 5px">
+									<div class="form-group form-group-sm">
+											{{ form.SignalToValueEq.label_tag}}
+											{{ form.SignalToValueEq }}
+									</div> 
+                                </div>
+								<div class="form-inline" style="padding: 5px">
+									<div class="form-group form-group-sm">
+										<label for="testvalueinput">{% trans "Valeur Essais" %}</label>
+										<input type="text" class="form-control" id="testvalueinput" readonly>
+									</div> 
+								</div>
+								<div class="form-inline" style="padding: 5px">
+									<button class="btn btn-default" id="TestSignalEqu" onclick="onTestValueEq()"> {% trans "Tester" %} </button>
+									<button class="btn btn-default" id="EditSigEquation" onclick="onEditorClick()">{% trans "Éditeur d'équation" %}</button>
+								</div>
+							</div>
+
+                        </div>
+                        
+						<!-- ************ TAB ARCHIVE  -->
+						<div id="archive" class="tab-pane fade">
+                            <div  class="col-md-8">
+								<div class="form-inline" style="padding: 5px">
+                                    <div class="form-group form-group-sm">
+                                            {{ form.ArchiveRate.label_tag}}
+                                            {{ form.ArchiveRate }}
+                                    </div> 
+								</div> 														
+
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group" >
+                                    <!-- <div class="form-group  form-group-sm"> -->
+                                            {{ form.DeadBand.label_tag}}
+                                            {{ form.DeadBand }}
+                                    </div> 
+                                    <div class="form-group" >
+                                            {{ form.DeadBandPct.label_tag}}
+                                            {{ form.DeadBandPct}}
+                                    </div> 
+                                    <div class="form-group" >
+                                            {{ form.DeadBandPctSwitch.label_tag}}
+                                            {{ form.DeadBandPctSwitch}}
+                                    </div> 				
+								</div>				
+
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group" >
+                                            {{ form.ExceptionVal.label_tag}}
+                                            {{ form.ExceptionVal }}
+                                    </div> 
+                                    <div class="form-group" >
+                                            {{ form.ExceptionPct.label_tag}}
+                                            {{ form.ExceptionPct}}
+                                    </div> 
+                                    <div class="form-group" >
+                                            {{ form.ExceptionPctSwitch.label_tag}}
+                                            {{ form.ExceptionPctSwitch}}
+                                    </div> 				
+								</div>										
+							</div>						
+                        </div>
+						
+						<!-- ************ TAB CALCULATION  -->
+						<div id="calcul" class="tab-pane fade">
+                            <div  class="col-md-8">
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group form-group-sm">
+                                            {{ form.Equation.label_tag}}
+                                            {{ form.Equation }}
+                                    </div> 
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group form-group-sm">
+                                        
+                                        <label for="testvalue2input">{% trans "Valeur Essais" %}</label>
+                                        <input type="text" class="form-control" id="testvalue2input" readonly>
+                                        <button class="btn btn-default" id="TestEqu" onclick="onTestEquation()" > {% trans "Tester" %} </button>
+                                        <button class="btn btn-default" id="EditEquation" onclick="onEditorClick()">{% trans "Éditeur d'équation" %}</button>
+                                    </div> 
+                                    
+                                </div>
+                            </div>
+                        </div>
+						
+						<!-- ************ TAB TOTALIZER  -->
+                        <div id="totalizator" class="tab-pane fade">
+                            <!-- <div class="row" style="display: flex"> 
+                                <div  class="column" style="flex: 30%;" > -->
+                            <div  class="col-md-5">
+                                <div class="form-inline" style="padding: 5px">
+                                        <div class="form-group form-group-sm">
+                                            {{ form.TotalizerType.label_tag}}
+                                            <br>
+                                            {% for radio in form.TotalizerType %}
+                                                {{ radio.tag }}
+                                                {{ radio.choice_label }}
+                                            {% endfor %}
+                                            <br>
+                                        </div> 
+                                        
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                        <div class="form-group form-group-sm">
+                                            {{ form.TotalTimeUnit.label_tag}}
+                                            <br>
+                                            {% for radio in form.TotalTimeUnit %}
+                                                {{ radio.tag }}
+                                                {{ radio.choice_label }}
+                                            {% endfor %}
+                                            <br>
+                                        </div> 
+                                </div>
+                                <div class="form-inline" style="padding: 5px">
+                                    <div class="form-group form-group-sm">
+                                            {{ form.TotalStartDate.label_tag}}
+                                            {{ form.TotalStartDate }}
+                                            <input type='datetime-local' step="1" class="form-control" id="StartDateTime" style="width:225px"/>
+                                            
+                                                <button class="btn btn-default" id="ClearDate" onclick="onClearDate()">
+                                                    <i class="glyphicon glyphicon-remove"></i>
+                                                </button>
+                                            
+                                    </div> 
+                                </div>
+                            </div>
+                                <!-- <div  class="column" style="flex: 40%;" > -->
+                                <div  class="col-md-4">
+                                    <div class="form-group form-group-sm">
+                                        {{ form.TotalSourceTagID.label_tag}}
+                                        {{ form.TotalSourceTagID }}
+                                    </div>
+                                    <div class="form-inline" style="padding: 5px">
+                                        <div class="form-group form-group-sm">
+                                            <label for="newValue">{% trans "Nouvelle valeur:" %}</label>
+                                            <input type="number" name="newValue" id="newValue" class="form-control" value=0 style="width:100px">
+                                            <button class="btn btn-default" id="updateValue" onclick="onUpdateValue()" > {% trans "Mise à jour" %} </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            <!-- </div> -->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div  class="column" style="flex: 10%; padding: 10px;" >
+
+                 {% if tags.TagID %}
+                    <div class="input-group-btn">
+                        <button class="btn btn-default" type="submit" style="margin-right: 10px;" onclick="onSaveDetails({{ tags.TagID }})">
+                            <i class="glyphicon glyphicon-floppy-disk"></i>
+                        </button>
+                        
+                        <a class="btn btn-default" type="submit"  href="#"  data-toggle="modal" data-target="#layoutmodal" onclick="CallDeleteTagPopup()">
+                            <i class="glyphicon glyphicon-trash"></i>
+                        </a>
+                    </div>
+                        
+                {% else %}
+                    <div class="input-group-btn">
+                        <button class="btn btn-default" type="submit" onclick="onSaveNewDetails()">
+                            <i class="glyphicon glyphicon-floppy-disk"></i>
+                        </button>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+        </form>
+
+        
+</div>
+
+<div id="Editor" ></div>
+
+<script  type="text/javascript">
+
+
+    $(document).ready(function() 
+    {
+        RefreshEquations();
+
+        // The equation editor only belongs to the Signal and Calcul tabs: close it on the other tabs
+        $('#TagDetailForm a[data-toggle="tab"]').on('show.bs.tab', function (e)
+        {
+            var target = $(e.target).attr('href');
+            if (target != '#signal' && target != '#calcul') $('#Editor').html('');
+        });
+
+
+    });
+
+    $.when( $.ready ).then(function() 
+    {
+  
+        var tagid = document.getElementById("id_TagName").value;
+        if("{{TagID | safe}}" == "" && tagid == "")
+        {
+            document.getElementById("id_TagName").focus();
+        }
+
+        var sDate = document.getElementById("id_TotalStartDate").value;
+        if(sDate == "") return;
+        sDate = sDate.replace(" ","T");
+        document.getElementById("StartDateTime").value = sDate;
+
+
+    });
+
+    function RefreshEquations()
+    {
+
+        var id = document.getElementById("id_DataSource").value;
+
+        if(id == 3 || id == 5 || id == 6)  // External, MQTT, OpenWeather
+         {
+            document.getElementById("TestSignalEqu").disabled = false;
+            document.getElementById("id_SignalToValueEq").readOnly = false;
+            document.getElementById("EditSigEquation").disabled = false;
+         }
+            
+        else
+        {
+            document.getElementById("TestSignalEqu").disabled = true;
+            document.getElementById("id_SignalToValueEq").readOnly = true;
+            document.getElementById("EditSigEquation").disabled = true;
+        }
+            
+
+        if(id == 2)
+        {
+            document.getElementById("TestEqu").disabled = false;
+            document.getElementById("id_Equation").readOnly = false;
+            document.getElementById("EditEquation").disabled = false;
+        }
+        else
+        {
+            document.getElementById("TestEqu").disabled = true;
+            document.getElementById("id_Equation").readOnly = true;
+            document.getElementById("EditEquation").disabled = true;
+        }
+    }
+
+    function onClearDate()
+    {
+        event.preventDefault();
+        document.getElementById("StartDateTime").value = "";
+    }
+
+    function onSaveNewDetails()
+    {
+        var tagid = document.getElementById("id_TagName").value;
+
+        if(tagid == "")
+        {
+            OpenModalPopup('{% trans "Tag" %}', '{% trans "Un nom doit être entré." %}');
+            document.getElementById("id_TagName").focus();
+            return
+        }
+
+        var sDate = document.getElementById("StartDateTime").value;
+        if(sDate != "")
+        {
+            sDate = sDate.replace("T"," ");
+        }
+        document.getElementById("id_TotalStartDate").value = sDate;
+
+        event.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'tag_new'  %}",
+            dataType: 'json',
+            data: $('#TagDetailForm').serialize(), 
+            success: function (data, textStatus) {
+
+               if(data.success == 'True')
+               {
+                    location.replace('/tags/tag/' + data.tagid);
+                    //OpenModalPopup("Tag", 'Sauvegarde effectuée avec succès.');
+                    //table.row( 100 ).scrollTo();
+                    
+               } 
+               else
+               {
+                    OpenModalPopup("Tag", data.result);
+               }
+               
+            },
+            error: function(xhr, status, e) {
+                OpenModalPopup('{% trans "Tag" %}', '{% trans "Un erreur est survenue." %}');
+            }
+        });       
+    }
+
+    function onSaveDetails(id)
+    {
+        event.preventDefault();
+
+        var sDate = document.getElementById("StartDateTime").value;
+        if(sDate != "")
+        {
+            sDate = sDate.replace("T"," ");
+        }
+        document.getElementById("id_TotalStartDate").value = sDate;
+        
+
+        $.ajax({
+            type: 'POST',
+            url: "/tags/tag/" + id  + "/updatecontent/",
+            dataType: 'json',
+            data: $('#TagDetailForm').serialize(), 
+            success: function (data, textStatus) {
+
+               if(data.success == 'True')
+               {
+                    location.replace('/tags/tag/' + id);
+                    //OpenModalPopup("Tag", 'Sauvegarde effectuée avec succès.');
+                    
+               }
+               else
+               {
+                    OpenModalPopup("Tag", data.result);
+               }
+                
+            },
+            error: function(xhr, status, e) {
+                OpenModalPopup('{% trans "Tag" %}', '{% trans "Un erreur est survenue." %}');
+            }
+        });
+    }
+
+    function onTestValueEq()
+    {
+        event.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'test_signalequation' %}",
+            dataType: 'json',
+            data: $('#TagDetailForm').serialize(), 
+            success: function (data, textStatus) {
+                document.getElementById("testvalueinput").value = data.result;
+            },
+            error: function(xhr, status, e) {
+                alert(status, e);
+            }
+        });
+    }
+
+    function onTestEquation()
+    {
+        event.preventDefault();
+        var equation = document.getElementById("id_Equation").value;
+        
+        if(equation == "")
+            return;
+
+        
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'test_equation' %}",
+            dataType: 'json',
+            data: $('#TagDetailForm').serialize(), 
+            success: function (data, textStatus) 
+            {
+                document.getElementById("testvalue2input").value = data.result;
+            },
+            error: function(xhr, status, e) {
+                alert(status, e);
+            }
+        });        
+    }
+
+    function onEditorClick()
+    {
+        event.preventDefault();
+        // The tag list stays visible: the editor opens below the form, in the same panel
+        var editor = $('#Editor');
+        if (editor.children().length) {
+            editor.html('');
+        } else {
+            editor.load('/tags/equation/editor/');
+        }
+    }
+
+    function onUpdateValue()
+    {
+        event.preventDefault();
+        var value = document.getElementById("newValue").value;
+        
+        if(value == "")
+            return;
+
+        
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'totalizer_updatevalue' %}",
+            dataType: 'json',
+            data: $('#TagDetailForm').serialize(), 
+            success: function (data, textStatus) 
+            {
+                OpenModalPopup('{% trans "Totalisateur" %}', '{% trans "La valeur a été mise à jour." %}');
+            },
+            error: function(xhr, status, e) {
+                OpenModalPopup('{% trans "Totalisateur" %}', '{% trans "Un erreur est survenue." %}');
+            }
+        });  
+    }
+
+    function CallDeleteTagPopup()
+    {
+        CallPopup("/tags/{{object.TagID}}/delete");
+    }
+
+
+</script>
+{% endblock %}

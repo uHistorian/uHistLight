@@ -1,0 +1,39 @@
+{% load i18n %}
+{% trans "Les paramètres sont sauvegardés." as t_saved %}
+{% trans "Une erreur est survenue. Votre session est peut-être expirée : rechargez la page." as t_error %}
+<script type="text/javascript">
+(function ()
+{
+    var form = $('#{{ form_id|escapejs }}');
+    var message = form.prev('.pm-message');
+
+    function show(type, text)
+    {
+        message.attr('class', 'alert pm-message alert-' + type).text(text).show();
+    }
+
+    form.on('input change', 'input', function () { message.hide(); });
+
+    form.on('submit', function (e)
+    {
+        e.preventDefault();
+        form.find('.has-error').removeClass('has-error');
+
+        $.ajax({type: 'POST', url: '{{ url|escapejs }}', dataType: 'json', data: form.serialize()})
+            .done(function (answer)
+            {
+                if (!answer.error)
+                {
+                    show('success', '{{ t_saved|escapejs }}');
+                    return;
+                }
+                $.each(answer.fields || [], function (i, name)
+                {
+                    form.find('[name="' + name + '"]').closest('.form-group').addClass('has-error');
+                });
+                show('danger', answer.errormessage);
+            })
+            .fail(function () { show('danger', '{{ t_error|escapejs }}'); });
+    });
+}());
+</script>

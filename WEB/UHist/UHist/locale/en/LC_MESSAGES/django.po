@@ -1,0 +1,3296 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-10-29 23:59-0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: dataview/templates/dataview/dataview.html:12
+msgid "Liste des affichages"
+msgstr "Display List"
+
+#: dataview/templates/dataview/dataview.html:20
+#: tags/templates/tags/equation_editor.html:28
+msgid "Liste des tags"
+msgstr "Tags List"
+
+#: dataview/templates/dataview/dataview.html:40
+msgid "Nom de l'affichage"
+msgstr "Display Name"
+
+#: dataview/templates/dataview/dataview.html:44
+msgid "Public"
+msgstr "Public"
+
+#: dataview/templates/dataview/dataview.html:47
+msgid "Lecture Seul."
+msgstr "Read Only"
+
+#: dataview/templates/dataview/dataview.html:51
+msgid "Multi. axes Y"
+msgstr "Multi. Y axis"
+
+#: dataview/templates/dataview/dataview.html:64
+msgid "Créateur"
+msgstr "Owner"
+
+#: dataview/templates/dataview/dataview.html:113
+msgid "Auto"
+msgstr "Auto"
+
+#: dataview/templates/dataview/dataview.html:119
+msgid "1m"
+msgstr "1m"
+
+#: dataview/templates/dataview/dataview.html:120
+msgid "1w"
+msgstr "1w"
+
+#: dataview/templates/dataview/dataview.html:121
+msgid "1d"
+msgstr "1d"
+
+#: dataview/templates/dataview/dataview.html:122
+msgid "8h"
+msgstr "8h"
+
+#: dataview/templates/dataview/dataview.html:123
+msgid "1h"
+msgstr "1h"
+
+#: dataview/templates/dataview/dataview.html:343
+#: dataview/templates/dataview/dataview.html:361
+#: tools/templates/tools/layout_dataview.html:10
+#: tools/templates/tools/layout_notyetdone.html:11
+#: tools/templates/tools/menu_apps.html:11
+#: tools/templates/tools/notyetdone.html:22
+msgid "Dataview"
+msgstr "Dataview"
+
+#: dataview/templates/dataview/dataview.html:343
+#: dataview/templates/dataview/dataview.html:361
+msgid "Vous avez atteint le maximum de tags (8)."
+msgstr "You reach the maximum limit of tags (8)."
+
+#: dataview/templates/dataview/dataview.html:758
+#: dataview/templates/dataview/dataview.html:768
+#: dataview/templates/dataview/dataview.html:787
+#: dataview/templates/dataview/dataview.html:862
+msgid "Affichage"
+msgstr "Display"
+
+#: dataview/templates/dataview/dataview.html:758
+msgid "Vous devez entrer un nom."
+msgstr "You must enter a name."
+
+#: dataview/templates/dataview/dataview.html:768
+msgid "L'affichage a été sauvegardé."
+msgstr "The Display has been saved."
+
+#: dataview/templates/dataview/dataview.html:787
+#: dataview/templates/dataview/dataview.html:862
+#: notifications/templates/notifications/contact_table.html:70
+#: notifications/templates/notifications/contact_table.html:101
+#: scadmin/templates/registration/change_password.html:67
+#: scadmin/templates/registration/ipsettings_login.html:69
+#: taggroups/templates/taggroups/group_details.html:169
+#: tags/templates/tags/tag_detail.html:446
+#: tags/templates/tags/tag_detail.html:483
+#: tags/templates/tags/tag_detail.html:565
+msgid "Un erreur est survenue."
+msgstr "An error occured."
+
+#: dataview/templates/dataview/dataview.html:841
+msgid "Télécharger"
+msgstr "Download"
+
+#: dataview/templates/dataview/dataview.html:841
+msgid "Un affichage doit être sélectionné."
+msgstr "A Display must be selected."
+
+#: dataview/templates/dataview/dataview.html:847
+msgid "Téléchargement"
+msgstr "Download"
+
+#: dataview/templates/dataview/dataview.html:848
+msgid ""
+"Veuillez patienter. Le téléchargement peut prendre quelques minutes.<br>"
+msgstr "The download could take few minutes.<br>"
+
+#: dataview/templates/dataview/dataview.html:849
+msgid "La bar de téléchargement vas apparaître.<br>"
+msgstr "The download bar will be displayed.<br>"
+
+#: dataview/templates/dataview/dataview.html:850
+#, fuzzy
+#| msgid ""
+#| "Le fichier simplicollect.csv seras créé dans votre répertoire de "
+#| "téléchargement.<br>"
+msgid ""
+"Le fichier uhistorian.csv seras créé dans votre répertoire de "
+"téléchargement.<br>"
+msgstr "File simplicollect.csv will be created in the downlaod folder.<br>"
+
+#: dataview/templates/dataview/dataview.html:851
+msgid "Vous pouvez continuer à utiliser Dataview en attendant."
+msgstr "You can continue using Dataview while waiting."
+
+#: dataview/templates/dataview/dataview_delete.html:15
+#: modules/templates/modules/sensor_check_delete.html:14
+msgid "Effacer"
+msgstr "Delete"
+
+#: dataview/templates/dataview/dataview_delete.html:21
+msgid "Êtes-vous sur de vouloir effacer "
+msgstr "Are you sure you want to delete"
+
+#: dataview/templates/dataview/dataview_delete.html:26
+#: modules/templates/modules/module_check_delete.html:26
+#: modules/templates/modules/sensor_check_delete.html:26
+#: notifications/templates/notifications/condition_delete.html:27
+#: notifications/templates/notifications/obj_check_delete.html:27
+#: parameters/templates/parameters/digitalset_check_delete.html:26
+#: parameters/templates/parameters/digitalstate_check_delete.html:26
+#: parameters/templates/parameters/obj_check_delete.html:27
+#: taggroups/templates/taggroups/group_check_delete.html:26
+#: taggroups/templates/taggroups/group_check_delete.old.html:12
+#: tags/templates/tags/tag_check_delete.html:26
+msgid "Confirmer"
+msgstr "Confirm"
+
+#: dataview/templates/dataview/dataview_delete.html:27
+#: eventviewer/templates/eventviewer/eventviewer_info.html:62
+#: messagelogs/templates/messagelogs/messagelog_info.html:55
+#: modules/templates/modules/module_check_delete.html:27
+#: modules/templates/modules/sensor_check_delete.html:27
+#: notifications/templates/notifications/condition_delete.html:28
+#: notifications/templates/notifications/obj_check_delete.html:28
+#: parameters/templates/parameters/digitalset_check_delete.html:27
+#: parameters/templates/parameters/digitalstate_check_delete.html:27
+#: parameters/templates/parameters/obj_check_delete.html:28
+#: taggroups/templates/taggroups/group_check_delete.html:27
+#: tags/templates/tags/tag_check_delete.html:27
+#: tools/templates/tools/layout.html:293
+#: tools/templates/tools/layout_dock.html:286
+#: tools/templates/tools/layout_eviewer.html:285
+msgid "Fermer"
+msgstr "Close"
+
+#: dataview/views.py:326
+msgid "L'affichage n'a pas été effacé. Il n'y a pas d'identifiant."
+msgstr "The Display was not deleted. There's no Identifier."
+
+#: dataview/views.py:335
+msgid "L'affichage a été effacé."
+msgstr "The Display was deleted."
+
+#: eventviewer/forms.py:13 eventviewer/forms.py:72 eventviewer/forms.py:117
+#: eventviewer/templates/eventviewer/index.html:91 modules/forms.py:30
+#: modules/forms.py:69
+msgid "Actif"
+msgstr "Active"
+
+#: eventviewer/forms.py:13
+#, fuzzy
+#| msgid "Inactif"
+msgid "Innactif"
+msgstr "Inactive"
+
+#: eventviewer/forms.py:58 eventviewer/forms.py:113
+msgid "Event ID"
+msgstr ""
+
+#: eventviewer/forms.py:59
+msgid "Code Event"
+msgstr "Event code"
+
+#: eventviewer/templates/eventviewer/index.html:12
+msgid "Type Event"
+msgstr "Event type"
+
+#: eventviewer/forms.py:61 eventviewer/forms.py:114 messagelogs/forms.py:63
+msgid "Time Stamp"
+msgstr ""
+
+#: eventviewer/forms.py:62 eventviewer/forms.py:115
+msgid "Début"
+msgstr "Start"
+
+#: eventviewer/forms.py:63 eventviewer/forms.py:116
+msgid "Fin"
+msgstr "End"
+
+#: eventviewer/forms.py:64
+#, fuzzy
+#| msgid "Durée 100%"
+msgid "Durée"
+msgstr "Duration"
+
+#: eventviewer/forms.py:65
+#, fuzzy
+#| msgid "Statut"
+msgid "Status"
+msgstr "State"
+
+#: eventviewer/forms.py:66 eventviewer/templates/eventviewer/index.html:89
+#, fuzzy
+#| msgid "NotificationID"
+msgid "NotifID"
+msgstr "NotificationID"
+
+#: eventviewer/forms.py:67 notifications/forms.py:80
+msgid "AutreID"
+msgstr "OtherID"
+
+#: eventviewer/forms.py:68
+#, fuzzy
+#| msgid "ConditionID"
+msgid "Conditions"
+msgstr "ConditionID"
+
+#: eventviewer/forms.py:69 eventviewer/forms.py:118
+msgid "Commentaires"
+msgstr "Comments"
+
+#: eventviewer/forms.py:70
+msgid "Updated By"
+msgstr ""
+
+#: eventviewer/forms.py:71
+msgid "Updated DT"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/eventviewer_info.html:61
+msgid "Confirmé"
+msgstr "Confirm"
+
+#: eventviewer/templates/eventviewer/index.html:31
+msgid "From"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:38
+#, fuzzy
+#| msgid "Tous"
+msgid "To"
+msgstr "All"
+
+#: eventviewer/templates/eventviewer/index.html:45
+#: messagelogs/templates/messagelogs/index.html:80
+msgid "Auto Rafraîch."
+msgstr "Auto Refresh"
+
+#: eventviewer/templates/eventviewer/index.html:84
+msgid "TimeStamp"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:85
+msgid "StartTime"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:86
+msgid "EndTime"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:87
+msgid "Duration"
+msgstr "Duration"
+
+#: eventviewer/templates/eventviewer/index.html:90
+msgid "OtherID"
+msgstr ""
+
+#: eventviewer/templates/eventviewer/index.html:218
+#: messagelogs/templates/messagelogs/index.html:219
+#: parameters/templates/parameters/contact_config.html:71
+#: parameters/templates/parameters/opcua_config.html:63
+#: parameters/templates/parameters/parameters_info.html:210
+#: taggroups/templates/taggroups/group_details.html:91
+#: tags/templates/tags/index.html:68
+msgid "Traitement en cours..."
+msgstr "Processing..."
+
+#: eventviewer/templates/eventviewer/index.html:219
+#: messagelogs/templates/messagelogs/index.html:220
+#: parameters/templates/parameters/contact_config.html:72
+#: parameters/templates/parameters/opcua_config.html:64
+#: parameters/templates/parameters/parameters_info.html:211
+#: taggroups/templates/taggroups/group_details.html:92
+#: tags/templates/tags/index.html:69
+msgid "Rechercher&nbsp;:"
+msgstr "Search:"
+
+#: eventviewer/templates/eventviewer/index.html:220
+#: messagelogs/templates/messagelogs/index.html:221
+#: parameters/templates/parameters/contact_config.html:73
+#: parameters/templates/parameters/opcua_config.html:65
+#: parameters/templates/parameters/parameters_info.html:212
+#: taggroups/templates/taggroups/group_details.html:93
+#: tags/templates/tags/index.html:70
+msgid "Afficher _MENU_ &eacute;l&eacute;ments"
+msgstr "Show _MENU_ entries"
+
+#: eventviewer/templates/eventviewer/index.html:221
+#: messagelogs/templates/messagelogs/index.html:222
+#: parameters/templates/parameters/contact_config.html:74
+#: parameters/templates/parameters/opcua_config.html:66
+#: parameters/templates/parameters/parameters_info.html:213
+#: taggroups/templates/taggroups/group_details.html:94
+#: tags/templates/tags/index.html:71
+msgid ""
+"Affichage de l&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ "
+"&eacute;l&eacute;ments"
+msgstr "Showing item _START_ to _END_ of _TOTAL_ items"
+
+#: eventviewer/templates/eventviewer/index.html:222
+#: messagelogs/templates/messagelogs/index.html:223
+#: parameters/templates/parameters/contact_config.html:75
+#: parameters/templates/parameters/opcua_config.html:67
+#: parameters/templates/parameters/parameters_info.html:214
+#: taggroups/templates/taggroups/group_details.html:95
+#: tags/templates/tags/index.html:72
+msgid "Affichage de l&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments"
+msgstr "Showing item 0 to 0 of 0 items"
+
+#: eventviewer/templates/eventviewer/index.html:223
+#: messagelogs/templates/messagelogs/index.html:224
+#: parameters/templates/parameters/contact_config.html:76
+#: parameters/templates/parameters/opcua_config.html:68
+#: parameters/templates/parameters/parameters_info.html:215
+#: taggroups/templates/taggroups/group_details.html:96
+#: tags/templates/tags/index.html:73
+msgid "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)"
+msgstr "(filtered from _MAX_ total items)"
+
+#: eventviewer/templates/eventviewer/index.html:225
+#: messagelogs/templates/messagelogs/index.html:226
+#: parameters/templates/parameters/contact_config.html:78
+#: parameters/templates/parameters/opcua_config.html:70
+#: parameters/templates/parameters/parameters_info.html:217
+#: taggroups/templates/taggroups/group_details.html:98
+#: tags/templates/tags/index.html:75
+msgid "Chargement en cours..."
+msgstr "Loading..."
+
+#: eventviewer/templates/eventviewer/index.html:226
+#: messagelogs/templates/messagelogs/index.html:227
+#: parameters/templates/parameters/contact_config.html:79
+#: parameters/templates/parameters/opcua_config.html:71
+#: parameters/templates/parameters/parameters_info.html:218
+#: taggroups/templates/taggroups/group_details.html:99
+#: tags/templates/tags/index.html:76
+msgid "Aucun &eacute;l&eacute;ment &agrave; afficher"
+msgstr "No items to display"
+
+#: eventviewer/templates/eventviewer/index.html:227
+#: messagelogs/templates/messagelogs/index.html:228
+#: parameters/templates/parameters/contact_config.html:80
+#: parameters/templates/parameters/opcua_config.html:72
+#: parameters/templates/parameters/parameters_info.html:219
+#: taggroups/templates/taggroups/group_details.html:100
+#: tags/templates/tags/index.html:77
+msgid "Aucune donn&eacute;e disponible dans le tableau"
+msgstr "No data available in the table"
+
+#: eventviewer/templates/eventviewer/index.html:229
+#: messagelogs/templates/messagelogs/index.html:230
+#: parameters/templates/parameters/contact_config.html:82
+#: parameters/templates/parameters/opcua_config.html:74
+#: parameters/templates/parameters/parameters_info.html:221
+#: taggroups/templates/taggroups/group_details.html:102
+#: tags/templates/tags/index.html:79
+msgid "Premier"
+msgstr "First"
+
+#: eventviewer/templates/eventviewer/index.html:230
+#: messagelogs/templates/messagelogs/index.html:231
+#: parameters/templates/parameters/contact_config.html:83
+#: parameters/templates/parameters/opcua_config.html:75
+#: parameters/templates/parameters/parameters_info.html:222
+#: taggroups/templates/taggroups/group_details.html:103
+#: tags/templates/tags/index.html:80
+msgid "Pr&eacute;c&eacute;dent"
+msgstr "Previous"
+
+#: eventviewer/templates/eventviewer/index.html:231
+#: messagelogs/templates/messagelogs/index.html:232
+#: parameters/templates/parameters/contact_config.html:84
+#: parameters/templates/parameters/opcua_config.html:76
+#: parameters/templates/parameters/parameters_info.html:223
+#: taggroups/templates/taggroups/group_details.html:104
+#: tags/templates/tags/index.html:81
+msgid "Suivant"
+msgstr "Next"
+
+#: eventviewer/templates/eventviewer/index.html:232
+#: messagelogs/templates/messagelogs/index.html:233
+#: parameters/templates/parameters/contact_config.html:85
+#: parameters/templates/parameters/opcua_config.html:77
+#: parameters/templates/parameters/parameters_info.html:224
+#: taggroups/templates/taggroups/group_details.html:105
+#: tags/templates/tags/index.html:82
+msgid "Dernier"
+msgstr "Last"
+
+#: eventviewer/templates/eventviewer/index.html:235
+#: messagelogs/templates/messagelogs/index.html:236
+#: parameters/templates/parameters/contact_config.html:88
+#: parameters/templates/parameters/opcua_config.html:80
+#: parameters/templates/parameters/parameters_info.html:227
+#: taggroups/templates/taggroups/group_details.html:108
+#: tags/templates/tags/index.html:85
+msgid ": activer pour trier la colonne par ordre croissant"
+msgstr ": activate for column sorting ascending"
+
+#: eventviewer/templates/eventviewer/index.html:236
+#: messagelogs/templates/messagelogs/index.html:237
+#: parameters/templates/parameters/contact_config.html:89
+#: parameters/templates/parameters/opcua_config.html:81
+#: parameters/templates/parameters/parameters_info.html:228
+#: taggroups/templates/taggroups/group_details.html:109
+#: tags/templates/tags/index.html:86
+msgid ": activer pour trier la colonne par ordre d&eacute;croissant"
+msgstr ": activate for column sorting descending"
+
+#: messagelogs/forms.py:46
+#, fuzzy
+#| msgid "<Tous les types>"
+msgid "<Tous les types XXX>"
+msgstr "<All XXX types>"
+
+#: messagelogs/forms.py:60
+#, fuzzy
+#| msgid "Message"
+msgid "Message ID"
+msgstr "Message"
+
+#: messagelogs/forms.py:61 messagelogs/forms.py:78
+#, fuzzy
+#| msgid "UHistorian - Applications"
+msgid "Application"
+msgstr "UHistorian - Applications"
+
+#: messagelogs/forms.py:62
+#, fuzzy
+#| msgid "Type Message"
+msgid "Code Message"
+msgstr "Message code"
+
+#: messagelogs/forms.py:64 messagelogs/templates/messagelogs/index.html:43
+#: notifications/forms.py:69 parameters/forms.py:96 parameters/forms.py:141
+msgid "Message"
+msgstr "Message"
+
+#: messagelogs/templates/messagelogs/index.html:12
+msgid "Type Message"
+msgstr "Message Type"
+
+#: messagelogs/templates/messagelogs/index.html:15
+msgid "Programme"
+msgstr "Program"
+
+#: messagelogs/templates/messagelogs/index.html:40
+msgid "De"
+msgstr "From"
+
+#: messagelogs/templates/messagelogs/index.html:55
+msgid "À"
+msgstr "To"
+
+#: messagelogs/views.py:28
+msgid "<Tous les types>"
+msgstr "<All types>"
+
+#: modules/forms.py:29 modules/forms.py:68 modules/forms.py:110
+msgid "Module ID"
+msgstr "Module ID"
+
+#: modules/forms.py:29 modules/forms.py:68 modules/forms.py:111
+#: notifications/forms.py:65 parameters/forms.py:326
+#: parameters/templates/parameters/opcua_config.html:11
+#: taggroups/templates/taggroups/group_details.html:21 tags/forms.py:91
+#: tags/forms.py:173 tags/templates/tags/index.html:12
+msgid "Description"
+msgstr "Description"
+
+#: modules/forms.py:29 modules/forms.py:68
+msgid "Module Type"
+msgstr "Module Type"
+
+#: modules/forms.py:30 modules/forms.py:69
+msgid "Statut"
+msgstr "State"
+
+#: modules/forms.py:30 modules/forms.py:70
+msgid "IP Address"
+msgstr "IP Address"
+
+#: modules/forms.py:31 modules/forms.py:70
+msgid "Pour contrôle"
+msgstr "For Control"
+
+#: modules/forms.py:31 modules/forms.py:70
+msgid "Pour collecte"
+msgstr "For Collect"
+
+#: modules/forms.py:32
+msgid "Dernière connexion"
+msgstr "Lastest Connection"
+
+#: modules/forms.py:32 modules/forms.py:71
+msgid "Identifiant du module"
+msgstr "Module Identifier"
+
+#: modules/forms.py:58 notifications/forms.py:33 notifications/forms.py:41
+#: parameters/forms.py:20 tags/forms.py:35 tags/forms.py:48
+msgid "<vide>"
+msgstr "<empty>"
+
+#: modules/forms.py:110
+msgid "Sonde ID"
+msgstr "Sensor ID"
+
+#: modules/forms.py:110
+msgid "Nom sonde"
+msgstr "Sensor Name"
+
+#: modules/forms.py:111
+msgid "Type sonde"
+msgstr "Sensor Type"
+
+#: modules/forms.py:112
+msgid "Fonction"
+msgstr "Function"
+
+#: modules/forms.py:112
+msgid "Temps de delais"
+msgstr "Delay Time"
+
+#: modules/forms.py:112 notifications/forms.py:71 notifications/forms.py:147
+#: tags/forms.py:99 tags/forms.py:181
+msgid "Notes"
+msgstr "Notes"
+
+#: modules/forms.py:113
+msgid "Contrôle"
+msgstr "Control"
+
+#: modules/forms.py:113
+msgid "Collecte de données"
+msgstr "Data Collect"
+
+#: modules/forms.py:113
+msgid "À démarrer"
+msgstr "To Start"
+
+#: modules/templates/modules/module_check_delete.html:14
+msgid "Effacer Module"
+msgstr "Delete Module"
+
+#: modules/templates/modules/module_check_delete.html:21
+msgid "Êtes-vous sur de vouloir effacer le module"
+msgstr "Are you sure you want to delete this module"
+
+#: modules/templates/modules/module_main.html:13
+#: notifications/templates/notifications/index.html:79
+#: parameters/templates/parameters/parameters_main.html:13
+#: taggroups/templates/taggroups/index.html:12
+msgid "Recherche..."
+msgstr "Search..."
+
+#: modules/templates/modules/module_main.html:36
+msgid "Module limite atteinte:"
+msgstr "Module Limit Reach:"
+
+#: modules/templates/modules/sensor_check_delete.html:21
+msgid "Êtes-vous sur de vouloir effacer la sonde"
+msgstr "Are you sure you want to delete this sensor"
+
+#: modules/views.py:100 modules/views.py:128 modules/views.py:149
+msgid "List des modules"
+msgstr "Modules List"
+
+#: modules/views.py:189
+msgid "The form was not updated successfully."
+msgstr "The form was not updated successfully."
+
+#: modules/views.py:322
+msgid "Nouvelle sonde"
+msgstr "New Sensor"
+
+#: notifications/forms.py:63 notifications/forms.py:117
+msgid "NotificationID"
+msgstr "NotificationID"
+
+#: notifications/forms.py:64 notifications/forms.py:118
+#: notifications/forms.py:143 parameters/forms.py:189
+#: parameters/templates/parameters/contact_config.html:11
+#: parameters/templates/parameters/parameters_info.html:156
+#: taggroups/forms.py:26 tags/templates/tags/index.html:11
+msgid "Nom"
+msgstr "Name"
+
+#: notifications/forms.py:66
+msgid "Active"
+msgstr "Active"
+
+#: notifications/forms.py:67
+msgid "Priorité"
+msgstr "Priority"
+
+#: notifications/forms.py:68
+msgid "Object"
+msgstr "Object"
+
+#: notifications/forms.py:70 parameters/forms.py:97 parameters/forms.py:142
+msgid "SMS Topic"
+msgstr "SMS Topic"
+
+#: notifications/forms.py:72
+msgid "Fréquence"
+msgstr "Frequency"
+
+#: notifications/forms.py:73 tags/templates/tags/index.html:13
+msgid "Unité"
+msgstr "Unit"
+
+#: notifications/forms.py:74
+msgid "Délai"
+msgstr "Delay"
+
+#: notifications/forms.py:75
+msgid "Ré envois"
+msgstr "Resend"
+
+#: notifications/forms.py:76
+#, fuzzy
+#| msgid "Prochaine validation"
+msgid "Prochaine Validation"
+msgstr "Next validation"
+
+#: notifications/forms.py:77
+msgid "Exéc. au début"
+msgstr "Run at start"
+
+#: notifications/forms.py:78
+msgid "Exéc. a la fin"
+msgstr "Run at end"
+
+#: notifications/forms.py:79
+#, fuzzy
+#| msgid "Téléchargement"
+msgid "Type événement"
+msgstr "Event type"
+
+#: notifications/forms.py:106
+#, fuzzy
+#| msgid "Priorité"
+msgid "Priority"
+msgstr "Priority"
+
+#: notifications/forms.py:140
+msgid "RecordID"
+msgstr "Record ID"
+
+#: notifications/forms.py:141 parameters/forms.py:36 parameters/forms.py:86
+#: parameters/forms.py:138 parameters/forms.py:188 parameters/forms.py:325
+#: parameters/templates/parameters/contact_config.html:10
+#: parameters/templates/parameters/opcua_config.html:10
+#: parameters/templates/parameters/parameters_info.html:155
+#: taggroups/templates/taggroups/group_details.html:22
+#: tags/templates/tags/index.html:17
+msgid "ID"
+msgstr "ID"
+
+#: notifications/forms.py:142
+msgid "ConditionID"
+msgstr "ConditionID"
+
+#: notifications/forms.py:144
+msgid "Opérateur"
+msgstr "Operator"
+
+#: notifications/forms.py:145
+msgid "Valeur"
+msgstr "Value"
+
+#: notifications/forms.py:146
+msgid "Opérateur pour prochaine condition"
+msgstr "Operator for next condition"
+
+#: notifications/forms.py:164
+msgid "Condition Tag"
+msgstr "Condition Tag"
+
+#: notifications/templates/notifications/condition_delete.html:15
+#: notifications/templates/notifications/obj_check_delete.html:15
+#: parameters/templates/parameters/obj_check_delete.html:15
+msgid "Delete"
+msgstr "Delete"
+
+#: notifications/templates/notifications/condition_delete.html:22
+#: notifications/templates/notifications/obj_check_delete.html:22
+#: parameters/templates/parameters/obj_check_delete.html:22
+#: taggroups/templates/taggroups/group_check_delete.html:21
+#: taggroups/templates/taggroups/group_check_delete.old.html:11
+#: tags/templates/tags/tag_check_delete.html:21
+msgid "Êtes-vous sur de vouloir effacer"
+msgstr "Are you sure you want to delete"
+
+#: notifications/templates/notifications/contact_table.html:25
+msgid "Nom Contact"
+msgstr "Contact Name"
+
+#: notifications/templates/notifications/contact_table.html:26
+#: parameters/forms.py:41 parameters/forms.py:190
+#: parameters/templates/parameters/contact_config.html:12
+#: parameters/templates/parameters/parameters_info.html:157
+msgid "Courriel"
+msgstr "Email"
+
+#: notifications/templates/notifications/contact_table.html:27
+#: parameters/forms.py:191
+#: parameters/templates/parameters/contact_config.html:13
+#: parameters/templates/parameters/parameters_info.html:158
+msgid "SMS"
+msgstr "SMS"
+
+#: notifications/templates/notifications/contact_table.html:65
+msgid "Retirer un contact"
+msgstr "Remove Contact"
+
+#: notifications/templates/notifications/contact_table.html:65
+msgid "Contact retiré avec succès."
+msgstr "Contact removed successfully."
+
+#: notifications/templates/notifications/contact_table.html:90
+msgid "Alert"
+msgstr "Alert"
+
+#: notifications/templates/notifications/contact_table.html:90
+msgid "Le contact sélectionné est déjà dans la liste."
+msgstr "The selected contact is already in the list."
+
+#: notifications/templates/notifications/contact_table.html:94
+msgid "Ajout d'un contact"
+msgstr "Add Contact"
+
+#: notifications/templates/notifications/contact_table.html:94
+msgid "Contact ajouté avec succès."
+msgstr "Contact added successfully."
+
+#: notifications/views.py:67
+msgid "Liste des notifications"
+msgstr "Notifications List"
+
+#: notifications/views.py:227
+msgid "Liste des contacts"
+msgstr "Contacts List"
+
+#: parameters/forms.py:37
+#, fuzzy
+#| msgid "No. de licence:"
+msgid "Numéro de Licence"
+msgstr "License Number:"
+
+#: parameters/forms.py:38
+#, fuzzy
+#| msgid "Client:"
+msgid "Client"
+msgstr "Customer"
+
+#: parameters/forms.py:39
+#, fuzzy
+#| msgid "Contact:"
+msgid "Contact"
+msgstr "Contact:"
+
+#: parameters/forms.py:40
+#, fuzzy
+#| msgid "Téléphone:"
+msgid "Téléphone"
+msgstr "Phone"
+
+#: parameters/forms.py:42
+msgid "Nombre de tag maximum"
+msgstr "Maximum number of tags"
+
+#: parameters/forms.py:43
+msgid "Nombre de dispositifs maximum"
+msgstr "Maximum number of devices"
+
+#: parameters/forms.py:44
+#, fuzzy
+#| msgid "Tag Durée"
+msgid "Tag préfixe"
+msgstr "Tag prefix"
+
+#: parameters/forms.py:47
+msgid "Longitude"
+msgstr "Longitude"
+
+#: parameters/forms.py:48
+msgid "Latitude"
+msgstr "Latitude"
+
+#: parameters/forms.py:87 parameters/forms.py:146
+msgid "Courriel de"
+msgstr "Email of"
+
+#: parameters/forms.py:88 parameters/forms.py:147
+msgid "EmailTo"
+msgstr "Email to"
+
+#: parameters/forms.py:89 parameters/forms.py:148
+msgid "SMSTo"
+msgstr "SMS To"
+
+#: parameters/forms.py:90 parameters/forms.py:149
+msgid "SMTP Serveur"
+msgstr "SMTP Server"
+
+#: parameters/forms.py:91 parameters/forms.py:150
+msgid "SMTP Port"
+msgstr "SMTP Port"
+
+#: parameters/forms.py:92 parameters/forms.py:151
+msgid "SMTP Utilisateur"
+msgstr "SMTP User"
+
+#: parameters/forms.py:93 parameters/forms.py:152
+msgid "SMTP Mot de passe"
+msgstr "SMTP Password"
+
+#: parameters/forms.py:94 parameters/forms.py:139
+msgid "SubjectPrefix"
+msgstr "SubjectPrefix"
+
+#: parameters/forms.py:95 parameters/forms.py:140
+msgid "Objet"
+msgstr "Object"
+
+#: parameters/forms.py:98 parameters/forms.py:143
+msgid "Fréquence dexécution"
+msgstr "Execution Frequency"
+
+#: parameters/forms.py:99 parameters/forms.py:144
+msgid "Valider Modules"
+msgstr "Validate Module"
+
+#: parameters/forms.py:100 parameters/forms.py:145
+msgid "Valider Tags"
+msgstr "Validate Tag"
+
+#: parameters/forms.py:192
+#: parameters/templates/parameters/contact_config.html:14
+#: parameters/templates/parameters/parameters_info.html:159
+msgid "Envoyer Mess Erreur"
+msgstr "Send Mess Error"
+
+#: parameters/forms.py:218 parameters/forms.py:244 parameters/forms.py:271
+#: parameters/forms.py:298
+msgid "DigitalSetID"
+msgstr ""
+
+#: parameters/forms.py:219
+msgid "DigitalSetName"
+msgstr ""
+
+#: parameters/forms.py:220 parameters/forms.py:246
+#, fuzzy
+#| msgid "Pour collecte"
+msgid "Protected"
+msgstr "For Collect"
+
+#: parameters/forms.py:245
+msgid "DigitalStateName"
+msgstr ""
+
+#: parameters/forms.py:270
+msgid "Django Key"
+msgstr ""
+
+#: parameters/forms.py:272 parameters/forms.py:299
+msgid "Digital State ID"
+msgstr ""
+
+#: parameters/forms.py:273 parameters/forms.py:300
+msgid "Digitial State Name"
+msgstr ""
+
+#: parameters/forms.py:327
+#: parameters/templates/parameters/opcua_config.html:12
+#: tags/templates/tags/index.html:15
+msgid "Type"
+msgstr "Type"
+
+#: parameters/forms.py:328
+msgid "OPCServer Endpoint"
+msgstr ""
+
+#: parameters/forms.py:329
+#, fuzzy
+#| msgid "Signal"
+msgid "Sign"
+msgstr "Signal"
+
+#: parameters/forms.py:330
+msgid "OPCServer Account"
+msgstr ""
+
+#: parameters/forms.py:331
+msgid "OPCServer Password"
+msgstr ""
+
+#: parameters/templates/parameters/contact_info.html:84
+#: parameters/templates/parameters/contact_info.html:104
+#: parameters/templates/parameters/contact_info.html:110
+#: parameters/templates/parameters/parameters_main.html:98
+#: parameters/templates/parameters/parameters_main.html:101
+#: parameters/templates/parameters/parameters_main.html:105
+#, fuzzy
+#| msgid "Paramètres"
+msgid "Parametres"
+msgstr "Parameters"
+
+#: parameters/templates/parameters/contact_info.html:84
+#: parameters/templates/parameters/contact_info.html:110
+#: parameters/templates/parameters/parameters_main.html:98
+#: parameters/templates/parameters/parameters_main.html:105
+msgid "Un erreur est survenue: "
+msgstr "An error occured."
+
+#: parameters/templates/parameters/contact_info.html:104
+#, fuzzy
+#| msgid "La plage de dates est effacée. "
+msgid "Le contact est effacé."
+msgstr "The contact is deleted."
+
+#: parameters/templates/parameters/digital_config.html:16
+#, fuzzy
+#| msgid "Liste des tags"
+msgid "Liste des Digital Sets"
+msgstr "Digital Sets list"
+
+#: parameters/templates/parameters/digitalset_check_delete.html:14
+#, fuzzy
+#| msgid "Effacer Aire"
+msgid "Effacer DigitalSet"
+msgstr "Delete Area"
+
+#: parameters/templates/parameters/digitalset_check_delete.html:21
+#, fuzzy
+#| msgid "Êtes-vous sur de vouloir effacer le module"
+msgid "Êtes-vous sur de vouloir effacer le digital set"
+msgstr "Are you sure you want to delete this module"
+
+#: parameters/templates/parameters/digitalstate_check_delete.html:14
+#, fuzzy
+#| msgid "Effacer Aire"
+msgid "Effacer DigitalState"
+msgstr "Delete Area"
+
+#: parameters/templates/parameters/digitalstate_check_delete.html:21
+#, fuzzy
+#| msgid "Êtes-vous sur de vouloir effacer le module"
+msgid "Êtes-vous sur de vouloir effacer le digital set state "
+msgstr "Are you sure you want to delete this module"
+
+#: parameters/templates/parameters/email_config.html:22
+#: parameters/templates/parameters/parameters_info.html:15
+msgid "Configuration Courriel"
+msgstr "Email Configuration"
+
+#: parameters/templates/parameters/opcua_config.html:13
+msgid "OPC Server Endpoint"
+msgstr ""
+
+#: parameters/templates/parameters/opcua_config.html:14
+#, fuzzy
+#| msgid "Signal"
+msgid "SignIn"
+msgstr "Signal"
+
+#: parameters/templates/parameters/opcua_config.html:15
+msgid "Compte"
+msgstr ""
+
+#: parameters/templates/parameters/opcua_config.html:16
+#: scadmin/templates/registration/change_password.html:21
+#: scadmin/templates/registration/ipsettings_login.html:27
+#: scadmin/templates/registration/login.html:28
+#: tools/templates/tools/layout_apps.html:18
+msgid "Mot de passe"
+msgstr "Password"
+
+#: parameters/templates/parameters/parameters_info.html:72
+#: parameters/templates/parameters/watchdog_config.html:22
+msgid "Notification d'erreur de fonctionnement"
+msgstr "Functional Error Notification"
+
+#: parameters/templates/parameters/parameters_info.html:120
+#: parameters/templates/parameters/watchdog_config.html:70
+msgid "Configuration du Watchdog"
+msgstr "Watchdog Configuration"
+
+#: parameters/templates/parameters/parameters_main.html:101
+msgid "Les paramètres sont sauvegardé avec succès."
+msgstr "Settings saved successfully."
+
+#: parameters/templates/parameters/site_config.html:15
+msgid "Site Principal"
+msgstr "Main site"
+
+#: parameters/views.py:304
+#, fuzzy
+#| msgid "Paramètres"
+msgid "Parameters"
+msgstr "Settings"
+
+#: scadmin/templates/admin/base_site.html:5
+msgid "UHistorian Administration"
+msgstr "UHistorian Administration"
+
+#: scadmin/templates/registration/change_password.html:13
+msgid "Entrer votre nouveau mot de passe."
+msgstr "Enter your new password."
+
+#: scadmin/templates/registration/change_password.html:25
+msgid "Confirme mot de passe"
+msgstr "Confirm Password"
+
+#: scadmin/templates/registration/change_password.html:28
+msgid "Appliquer"
+msgstr "Apply"
+
+#: scadmin/templates/registration/change_password.html:67
+#: scadmin/templates/registration/ipsettings_login.html:69
+msgid "IP Settings"
+msgstr "IP Settings"
+
+#: scadmin/templates/registration/ipsettings_login.html:15
+#: scadmin/templates/registration/login.html:15
+msgid "Entrer votre nom d'usager et votre mot de passe."
+msgstr "Enter your username and password"
+
+#: scadmin/templates/registration/ipsettings_login.html:23
+#: scadmin/templates/registration/login.html:24
+msgid "Usager"
+msgstr "User"
+
+#: scadmin/templates/registration/ipsettings_login.html:30
+#: scadmin/templates/registration/logged_out.html:10
+#: scadmin/templates/registration/login.html:31
+msgid "Se connecter"
+msgstr "Connect"
+
+#: scadmin/templates/registration/ipsettings_login.html:61
+#: scadmin/templates/registration/login.html:18
+msgid ""
+"Votre nom d'usager et le mot de passe ne corresponde pas. Veuillez "
+"réessayer."
+msgstr "Your username and password don't match. Please try again."
+
+#: scadmin/templates/registration/logged_out.html:7
+msgid "Vous avez déconnecté correctement de l'outil de configuration."
+msgstr "You loggout successfully."
+
+#: scadmin/views.py:33
+msgid "Les mots de passe ne sont pas identiques."
+msgstr "Passwords don't match."
+
+#: taggroups/forms.py:26
+msgid "Group ID"
+msgstr "Group ID"
+
+#: taggroups/templates/taggroups/group_check_delete.html:14
+msgid "Effacer Group"
+msgstr "Delete Group"
+
+#: taggroups/templates/taggroups/group_details.html:20
+msgid "Nom du tag"
+msgstr "Tag Name"
+
+#: taggroups/templates/taggroups/group_details.html:154
+#: taggroups/templates/taggroups/group_details.html:165
+#: taggroups/templates/taggroups/group_details.html:169
+msgid "Tag Groups"
+msgstr "Tag Groups"
+
+#: taggroups/templates/taggroups/group_details.html:154
+msgid "Le premier Group (Tous les Tags) ne peut pas être modifié."
+msgstr "The first Group (All Tags) cannot be modified."
+
+#: taggroups/templates/taggroups/group_details.html:165
+msgid "Sauvegarde effectué avec succès."
+msgstr "Save done successfully."
+
+#: taggroups/templates/taggroups/index.html:7 taggroups/views.py:70
+#: taggroups/views.py:83
+msgid "Liste de groupes"
+msgstr "Group List"
+
+#: taggroups/views.py:39 tags/views.py:50 tags/views.py:65 tags/views.py:123
+#: tags/views.py:154
+msgid "List of Tags"
+msgstr "Tags List"
+
+#: taggroups/views.py:120
+msgid "update done correctly"
+msgstr "update done correctly"
+
+#: tags/forms.py:16 tags/forms.py:17 tags/models.py:6
+msgid "On"
+msgstr "On"
+
+#: tags/forms.py:16 tags/forms.py:17 tags/models.py:6
+msgid "Off"
+msgstr "Off"
+
+#: tags/forms.py:20
+msgid "Aucun"
+msgstr "None"
+
+#: tags/forms.py:20
+msgid "Quotiden"
+msgstr "Daily"
+
+#: tags/forms.py:20
+msgid "Mensuel"
+msgstr "Monthly"
+
+#: tags/forms.py:20
+msgid "Annuel"
+msgstr "Annual"
+
+#: tags/forms.py:21
+msgid "Seconde"
+msgstr "Second"
+
+#: tags/forms.py:21
+msgid "Minute"
+msgstr "Minute"
+
+#: tags/forms.py:21
+msgid "Heure"
+msgstr "Hour"
+
+#: tags/forms.py:21
+msgid "Jour"
+msgstr "Day"
+
+#: tags/forms.py:91 tags/forms.py:173
+msgid "Tag ID"
+msgstr "Tag ID"
+
+#: tags/forms.py:91 tags/forms.py:173
+msgid "Nom Tag"
+msgstr "Tag Name"
+
+#: tags/forms.py:92 tags/forms.py:174
+msgid "Unités"
+msgstr "Unit"
+
+#: tags/forms.py:92 tags/forms.py:174
+msgid "Type Données"
+msgstr "Data Type"
+
+#: tags/forms.py:92 tags/forms.py:174
+msgid "Digital Set"
+msgstr ""
+
+#: tags/forms.py:93 tags/forms.py:175
+#, fuzzy
+#| msgid "Tag Source"
+msgid "Data Source"
+msgstr "Source Tag"
+
+#: tags/forms.py:93 tags/forms.py:175
+msgid "Step Change"
+msgstr ""
+
+#: tags/forms.py:94 tags/forms.py:149 tags/forms.py:176 tags/forms.py:231
+msgid "Nom Sonde"
+msgstr "Sensor Name"
+
+#: tags/forms.py:96 tags/forms.py:178
+#, fuzzy
+#| msgid "Unité Sig."
+msgid "Unité Signal"
+msgstr "Signal unit"
+
+#: tags/forms.py:96 tags/forms.py:178
+msgid "Équation"
+msgstr "Equation"
+
+#: tags/forms.py:96 tags/forms.py:178
+msgid "Équation Signal à valeur"
+msgstr "Signal To Value Equation"
+
+#: tags/forms.py:97 tags/forms.py:179
+msgid "Zéro"
+msgstr "Zero"
+
+#: tags/forms.py:97 tags/forms.py:179
+msgid "Span"
+msgstr "Span"
+
+#: tags/forms.py:97 tags/forms.py:179
+msgid "Typique"
+msgstr "Typique"
+
+#: tags/forms.py:97 tags/forms.py:179
+msgid "Digits"
+msgstr "Digits"
+
+#: tags/forms.py:98 tags/forms.py:180
+msgid "Limite Bas Bas"
+msgstr "Low Low Limit"
+
+#: tags/forms.py:98 tags/forms.py:180
+msgid "Bas"
+msgstr "Low"
+
+#: tags/forms.py:98 tags/forms.py:180
+msgid "Haute"
+msgstr "High"
+
+#: tags/forms.py:98 tags/forms.py:180
+msgid "Haute Haute"
+msgstr "High High"
+
+#: tags/forms.py:99 tags/forms.py:181
+#, fuzzy
+#| msgid "Fréquence Archivage"
+msgid "Fréquence minimale d`archivage (sec)"
+msgstr "Minimum archiving frequency (sec)"
+
+#: tags/forms.py:99 tags/forms.py:181
+msgid "Scan"
+msgstr "Scan"
+
+#: tags/forms.py:100 tags/forms.py:182
+msgid "Unité de temps"
+msgstr "Time Unit"
+
+#: tags/forms.py:100 tags/forms.py:150 tags/forms.py:182 tags/forms.py:232
+msgid "Tag Source"
+msgstr "Source Tag"
+
+#: tags/forms.py:101 tags/forms.py:183
+msgid "Réinitialisation du Totalisateur"
+msgstr "Totalizer reset"
+
+#: tags/forms.py:102 tags/forms.py:184
+msgid "Bande morte"
+msgstr "Deadband"
+
+#: tags/forms.py:102 tags/forms.py:184
+msgid "Pct Bande morte"
+msgstr "Deadband pct"
+
+#: tags/forms.py:103 tags/forms.py:185
+#, fuzzy
+#| msgid "Description"
+msgid "Exception"
+msgstr "Description"
+
+#: tags/forms.py:103 tags/forms.py:185
+msgid "Pct Exception"
+msgstr "Exception pct"
+
+#: tags/forms.py:104 tags/forms.py:186
+msgid "Instrument Tag"
+msgstr "Instrument Tag"
+
+#: tags/forms.py:104 tags/forms.py:186
+msgid "Date de début"
+msgstr "Start Date"
+
+#: tags/templates/tags/equation_editor.html:8
+msgid "Fonctions mathématiques"
+msgstr "Math Functions"
+
+#: tags/templates/tags/equation_editor.html:19
+msgid "Librairie de calcul"
+msgstr "Calculation library"
+
+#: tags/templates/tags/index.html:14
+msgid "Type Donnée"
+msgstr "Data Type"
+
+#: tags/templates/tags/index.html:16
+msgid "Sonde"
+msgstr "Sensor"
+
+#: tags/templates/tags/index.html:31
+msgid "Tag limite atteinte:"
+msgstr "Tag Limit Reach:"
+
+#: tags/templates/tags/tag_check_delete.html:14
+msgid "Effacer Tag"
+msgstr "Delete Tag"
+
+#: tags/templates/tags/tag_detail.html:20
+msgid "Général"
+msgstr "General"
+
+#: tags/templates/tags/tag_detail.html:21
+msgid "Signal"
+msgstr "Signal"
+
+#: tags/templates/tags/tag_detail.html:22
+msgid "Archive"
+msgstr ""
+
+#: tags/templates/tags/tag_detail.html:23
+msgid "Calcul"
+msgstr "Calcul"
+
+#: tags/templates/tags/tag_detail.html:24
+#: tags/templates/tags/tag_detail.html:562
+#: tags/templates/tags/tag_detail.html:565
+msgid "Totalisateur"
+msgstr "Totalizer"
+
+#: tags/templates/tags/tag_detail.html:172
+#: tags/templates/tags/tag_detail.html:237
+msgid "Valeur Essais"
+msgstr "Test Value"
+
+#: tags/templates/tags/tag_detail.html:174
+#: tags/templates/tags/tag_detail.html:239
+msgid "Tester"
+msgstr "Test"
+
+#: tags/templates/tags/tag_detail.html:175
+#: tags/templates/tags/tag_detail.html:240
+msgid "Éditeur d'équation"
+msgstr "Equation Editor"
+
+#: tags/templates/tags/tag_detail.html:296
+msgid "Nouvelle valeur:"
+msgstr "New Value:"
+
+#: tags/templates/tags/tag_detail.html:298
+msgid "Mise à jour"
+msgstr "Update"
+
+#: tags/templates/tags/tag_detail.html:412
+#: tags/templates/tags/tag_detail.html:446
+#: tags/templates/tags/tag_detail.html:483
+msgid "Tag"
+msgstr "Tag"
+
+#: tags/templates/tags/tag_detail.html:412
+msgid "Un nom doit être entré."
+msgstr "A name must be entered."
+
+#: tags/templates/tags/tag_detail.html:562
+msgid "La valeur a été mise à jour."
+msgstr "The value has been updated."
+
+#: tags/views.py:194 tags/views.py:271
+msgid "Sauvegarde effectuée avec succès."
+msgstr "Save done successfully."
+
+#: tags/views.py:202 tags/views.py:258
+msgid "Le nom contient des caractères invalide."
+msgstr "The name has invalid characters."
+
+#: tools/templates/tools/layout.html:253
+#, fuzzy
+#| msgid "UHistorian - Configuration réseau"
+msgid "uHistorian - Config"
+msgstr "uHistorian - Config"
+
+#: tools/templates/tools/layout.html:258
+#: tools/templates/tools/layout_dataview.html:14
+#: tools/templates/tools/layout_dock.html:259
+#: tools/templates/tools/layout_eviewer.html:258
+#: tools/templates/tools/layout_notyetdone.html:15
+msgid "Home"
+msgstr "Home"
+
+#: tools/templates/tools/layout.html:259
+#: tools/templates/tools/menu_options.html:9
+msgid "Modules"
+msgstr "Modules"
+
+#: tools/templates/tools/layout.html:260
+#: tools/templates/tools/menu_options.html:10
+msgid "Tags"
+msgstr "Tags"
+
+#: tools/templates/tools/layout.html:261
+#: tools/templates/tools/menu_options.html:11
+msgid "Groupes Tags"
+msgstr "Tags Groups"
+
+#: tools/templates/tools/layout.html:262
+#: tools/templates/tools/menu_options.html:12
+#: tools/templates/tools/notyetdone.html:28
+msgid "Notifications"
+msgstr "Notifications"
+
+#: tools/templates/tools/layout.html:263
+#: tools/templates/tools/menu_options.html:13
+msgid "Paramètres"
+msgstr "Settings"
+
+#: tools/templates/tools/layout.html:264
+#: tools/templates/tools/menu_options.html:14
+msgid "Messages"
+msgstr "Messages"
+
+#: tools/templates/tools/layout.html:266
+#: tools/templates/tools/menu_options.html:15
+msgid "Sécurité"
+msgstr "Security"
+
+#: tools/templates/tools/layout.html:267
+#: tools/templates/tools/layout_apps.html:15
+#: tools/templates/tools/layout_content.html:17
+#: tools/templates/tools/layout_dataview.html:15
+#: tools/templates/tools/layout_dock.html:260
+#: tools/templates/tools/layout_eviewer.html:259
+#: tools/templates/tools/layout_notyetdone.html:16
+#: tools/templates/tools/layout_panel.html:17
+msgid "Logout"
+msgstr "Logout"
+
+#: tools/templates/tools/layout_content.html:11
+#: tools/templates/tools/layout_panel.html:11
+#, fuzzy
+#| msgid "UHistorian Web"
+msgid "uHistorian"
+msgstr "UHistorian Web"
+
+#: tools/templates/tools/layout_dock.html:254
+#, fuzzy
+#| msgid "UHistorian - Outils de configuration"
+msgid "uHistorian - Quai de chargement"
+msgstr "uHistorian - Loading dock"
+
+#: tools/templates/tools/layout_eviewer.html:253
+#, fuzzy
+#| msgid "UHistorian - Menu Options"
+msgid "uHistorian - EventViewer"
+msgstr "uHistorian - EventViewer"
+
+#: tools/templates/tools/layout_main.html:47
+#, fuzzy
+#| msgid "Connexion à UHistorian"
+msgid "Connexion à uHistorian"
+msgstr "Sign in to uHistorian"
+
+#: tools/templates/tools/menu_apps.html:7
+#: tools/templates/tools/notyetdone.html:18
+#, fuzzy
+#| msgid "UHistorian - Applications"
+msgid "uHistorian - Applications"
+msgstr "uHistorian - Applications"
+
+#: tools/templates/tools/menu_apps.html:13
+msgid "Events Viewer"
+msgstr "Events Viewer"
+
+#: tools/templates/tools/menu_apps.html:16
+#: tools/templates/tools/notyetdone.html:25
+msgid "Configuration"
+msgstr "Configuration"
+
+#: tools/templates/tools/menu_options.html:6
+#, fuzzy
+#| msgid "Configuration du Watchdog"
+msgid "Configuration Menu Options"
+msgstr "Configuration Menu Options"
+
+#: tools/templates/tools/splash_screen.html:16
+msgid "Version:"
+msgstr "Version:"
+
+#: tools/templates/tools/splash_screen.html:17
+msgid "Date de parution:"
+msgstr "Release Date:"
+
+#: tools/templates/tools/splash_screen.html:18
+msgid "No. de licence:"
+msgstr "License Number:"
+
+#: tools/templates/tools/splash_screen.html:19
+msgid "Client:"
+msgstr "Client:"
+
+#: tools/views.py:48
+#, fuzzy
+#| msgid "UHistorian Web"
+msgid "uHistorian Web"
+msgstr "uHistorian Web"
+
+msgid "Version de relâche"
+msgstr "Release version"
+
+msgid "Clé API de Open Weather"
+msgstr "Open Weather API key"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Ajouter un affichage"
+msgstr "Add a display"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Enregistrer"
+msgstr "Save"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Supprimer"
+msgstr "Delete"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Exporter les données"
+msgstr "Export data"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Excel (.xlsx)"
+msgstr "Excel (.xlsx)"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "CSV (.csv)"
+msgstr "CSV (.csv)"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Période précédente"
+msgstr "Previous period"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Période suivante"
+msgstr "Next period"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Actualiser"
+msgstr "Refresh"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Maintenant (garde la durée choisie)"
+msgstr "Now (keeps the selected time span)"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Actualisation automatique (5 s)"
+msgstr "Automatic refresh (5 s)"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Ne pas relier la courbe quand il manque des données"
+msgstr "Do not connect the line where data is missing"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Trous"
+msgstr "Gaps"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Graphique"
+msgstr "Chart"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Statistiques"
+msgstr "Statistics"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Maximiser"
+msgstr "Maximize"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Aucun tag sélectionné."
+msgstr "No tag selected."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Veuillez sélectionner un affichage."
+msgstr "Please select a display."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Préparation du fichier..."
+msgstr "Preparing the file..."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Le fichier a été téléchargé : "
+msgstr "The file was downloaded: "
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Restaurer"
+msgstr "Restore"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Période"
+msgstr "Period"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Points"
+msgstr "Points"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Min"
+msgstr "Min"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Max"
+msgstr "Max"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Étendue"
+msgstr "Range"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Moyenne"
+msgstr "Mean"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Médiane"
+msgstr "Median"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Écart-type"
+msgstr "Std. deviation"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Variation"
+msgstr "Change"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Interv. médian"
+msgstr "Median interval"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Réinitialiser le zoom"
+msgstr "Reset zoom"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Réinitialiser le zoom au niveau 1:1"
+msgstr "Reset zoom to 1:1"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Date invalide."
+msgstr "Invalid date."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "La date de début doit précéder la date de fin."
+msgstr "The start date must be before the end date."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Liste de tags invalide."
+msgstr "Invalid tag list."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid ""
+"Le module Python XlsxWriter n'est pas installé (pip install XlsxWriter)."
+msgstr ""
+"The Python module XlsxWriter is not installed (pip install XlsxWriter)."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid ""
+"Trop de données pour Excel (plus de 1 000 000 de lignes). Réduisez la "
+"période."
+msgstr ""
+"Too much data for Excel (more than 1,000,000 rows). Reduce the period."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Données"
+msgstr "Data"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Informations"
+msgstr "Information"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Courbes"
+msgstr "Curves"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Horodatage"
+msgstr "Timestamp"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Date du min"
+msgstr "Date of min"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Date du max"
+msgstr "Date of max"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Intervalle médian (s)"
+msgstr "Median interval (s)"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Début de la période"
+msgstr "Period start"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Fin de la période"
+msgstr "Period end"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Exporté le"
+msgstr "Exported on"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Exporté par"
+msgstr "Exported by"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Nombre de lignes"
+msgstr "Number of rows"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Non inclus (trop de points). Réduisez la période."
+msgstr "Not included (too many points). Reduce the period."
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Décimales"
+msgstr "Decimals"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Couleur dans Dataview"
+msgstr "Colour in Dataview"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "horodatage"
+msgstr "timestamp"
+
+#: dataview (page Dataview, export Excel) / language selector
+msgid "Langue"
+msgstr "Language"
+
+msgid "Tags cannot be removed from the default group."
+msgstr "Tags cannot be removed from the default group."
+
+msgid "Le premier Group (Tous les Tags) ne peut pas être détruit."
+msgstr "The first group (All Tags) cannot be deleted."
+
+msgid "sudo est introuvable sur ce serveur."
+msgstr "sudo was not found on this server."
+
+msgid "Le service ne répond pas."
+msgstr "The service is not responding."
+
+#, python-format
+msgid "Erreur %(code)s du gestionnaire de services."
+msgstr "Error %(code)s from the service manager."
+
+#, python-format
+msgid "La liste des services %(file)s n'est pas installée."
+msgstr "The service list %(file)s is not installed."
+
+msgid "Action ou service inconnu."
+msgstr "Unknown action or service."
+
+#, python-format
+msgid "%(field)s est obligatoire."
+msgstr "%(field)s is required."
+
+#, python-format
+msgid "%(field)s est limité à %(max)s caractères."
+msgstr "%(field)s is limited to %(max)s characters."
+
+#, python-format
+msgid "%(field)s contient des caractères non permis."
+msgstr "%(field)s contains characters that are not allowed."
+
+#, python-format
+msgid "%(field)s doit être un nombre."
+msgstr "%(field)s must be a number."
+
+#, python-format
+msgid "%(field)s doit être un nombre entier."
+msgstr "%(field)s must be a whole number."
+
+#, python-format
+msgid "%(field)s doit être entre %(min)s et %(max)s."
+msgstr "%(field)s must be between %(min)s and %(max)s."
+
+msgid "Données invalides."
+msgstr "Invalid data."
+
+msgid "Le nom"
+msgstr "The name"
+
+msgid "Ajoutez au moins un topic."
+msgstr "Add at least one topic."
+
+msgid "20 topics au maximum."
+msgstr "A maximum of 20 topics."
+
+#, python-format
+msgid "Topic invalide : %(topic)s"
+msgstr "Invalid topic: %(topic)s"
+
+msgid "Le broker"
+msgstr "The broker"
+
+msgid "Le port"
+msgstr "The port"
+
+msgid "L'utilisateur"
+msgstr "The user"
+
+msgid "Le certificat CA"
+msgstr "The CA certificate"
+
+msgid "Le keep-alive"
+msgstr "The keep-alive"
+
+msgid "Le Client ID"
+msgstr "The Client ID"
+
+msgid "Le zéro"
+msgstr "The zero"
+
+msgid "L'étendue"
+msgstr "The range"
+
+msgid "La valeur typique"
+msgstr "The typical value"
+
+msgid "Le nombre de décimales"
+msgstr "The number of decimals"
+
+msgid "Mot de passe invalide."
+msgstr "Invalid password."
+
+msgid "Un mot de passe demande un utilisateur."
+msgstr "A password requires a user."
+
+msgid "L'utilisateur ne peut pas commencer par un point."
+msgstr "The user cannot start with a dot."
+
+#, python-format
+msgid "Ce Client ID est déjà utilisé par « %(name)s »."
+msgstr "This Client ID is already used by \"%(name)s\"."
+
+msgid "Le SiteID"
+msgstr "The SiteID"
+
+msgid "La latitude"
+msgstr "The latitude"
+
+msgid "La longitude"
+msgstr "The longitude"
+
+msgid "L'intervalle"
+msgstr "The interval"
+
+msgid "Clé API invalide (lettres et chiffres seulement)."
+msgstr "Invalid API key (letters and digits only)."
+
+#, python-format
+msgid "Ce SiteID est déjà utilisé par « %(name)s »."
+msgstr "This SiteID is already used by \"%(name)s\"."
+
+msgid "Clé API"
+msgstr "API key"
+
+msgid "Type d'interface inconnu."
+msgstr "Unknown interface type."
+
+#, python-format
+msgid "La source de données %(name)s n'existe pas dans la table DataSource."
+msgstr "The data source %(name)s does not exist in the DataSource table."
+
+msgid "Cette instance n'existe plus."
+msgstr "This instance no longer exists."
+
+msgid "Une instance porte déjà ce nom."
+msgstr "An instance already has this name."
+
+#, python-format
+msgid "%(what)s non enregistré(e) : %(error)s"
+msgstr "%(what)s not saved: %(error)s"
+
+#, python-format
+msgid "Service : %(error)s"
+msgstr "Service: %(error)s"
+
+msgid "Action inconnue."
+msgstr "Unknown action."
+
+#, python-format
+msgid "Le service n'a pas pu être retiré, instance conservée : %(error)s"
+msgstr "The service could not be removed, instance kept: %(error)s"
+
+msgid "Date de relâche"
+msgstr "Release date"
+
+msgid "Préfixe de l'objet"
+msgstr "Object prefix"
+
+msgid "Fréquence d'exécution (minutes)"
+msgstr "Execution frequency (minutes)"
+
+msgid "Valider les dispositifs"
+msgstr "Validate devices"
+
+msgid "Valider les tags"
+msgstr "Validate tags"
+
+msgid "Accès refusé."
+msgstr "Access denied."
+
+msgid "Le nom du contact est obligatoire."
+msgstr "The contact name is required."
+
+msgid "Les champs d'un contact sont limités à 50 caractères."
+msgstr "Contact fields are limited to 50 characters."
+
+msgid "Ce contact n'existe plus."
+msgstr "This contact no longer exists."
+
+msgid "Le nom du digital set est obligatoire."
+msgstr "The digital set name is required."
+
+msgid "Le nom du digital set est limité à 50 caractères."
+msgstr "The digital set name is limited to 50 characters."
+
+msgid "Ajoutez au moins un état."
+msgstr "Add at least one state."
+
+msgid "Chaque valeur doit être un nombre entier."
+msgstr "Each value must be a whole number."
+
+msgid "Valeur hors limites."
+msgstr "Value out of range."
+
+#, python-format
+msgid "La valeur %(value)s est utilisée plus d'une fois."
+msgstr "The value %(value)s is used more than once."
+
+msgid "Chaque état doit avoir un nom."
+msgstr "Each state must have a name."
+
+msgid "Le nom d'un état est limité à 50 caractères."
+msgstr "A state name is limited to 50 characters."
+
+msgid "Ce digital set n'existe plus."
+msgstr "This digital set no longer exists."
+
+msgid "Ce digital set est protégé."
+msgstr "This digital set is protected."
+
+msgid "Un digital set porte déjà ce nom."
+msgstr "A digital set already has this name."
+
+msgid "Ce digital set est utilisé par des tags."
+msgstr "This digital set is used by tags."
+
+msgid "Sites météo (OpenWeather)"
+msgstr "Weather sites (OpenWeather)"
+
+msgid "Nouveau site"
+msgstr "New site"
+
+msgid "Actualiser l'état"
+msgstr "Refresh status"
+
+msgid "ex. VALDAVID"
+msgstr "e.g. VALDAVID"
+
+msgid "Active (service démarré)"
+msgstr "Active (service started)"
+
+msgid "Emplacement et lecture"
+msgstr "Location and reading"
+
+msgid "Intervalle (s)"
+msgstr "Interval (s)"
+
+msgid "Clé API OpenWeather"
+msgstr "OpenWeather API key"
+
+msgid "Laisser vide pour conserver"
+msgstr "Leave empty to keep"
+
+msgid ""
+"La clé API est commune à tous les sites. Elle est rangée dans "
+"/etc/uhistorian/openweather/api_key et n'est jamais réaffichée."
+msgstr ""
+"The API key is shared by all sites. It is stored in "
+"/etc/uhistorian/openweather/api_key and is never displayed again."
+
+msgid "Tags du site"
+msgstr "Site tags"
+
+msgid "Créer les tags manquants"
+msgstr "Create the missing tags"
+
+msgid "Enregistrer et appliquer"
+msgstr "Save and apply"
+
+msgid "Redémarrer le service"
+msgstr "Restart the service"
+
+msgid "Arrêter le service"
+msgstr "Stop the service"
+
+msgid "Effacer le site et son service"
+msgstr "Delete the site and its service"
+
+msgid "Nouveau site météo"
+msgstr "New weather site"
+
+msgid "Aucun site."
+msgstr "No site."
+
+msgid "état"
+msgstr "status"
+
+msgid "Les modifications non enregistrées seront perdues. Continuer?"
+msgstr "Unsaved changes will be lost. Continue?"
+
+msgid "Effacer le site, arrêter et retirer son service"
+msgstr "Delete the site, stop and remove its service"
+
+msgid "Le site est sauvegardé et appliqué."
+msgstr "The site is saved and applied."
+
+msgid "Le site est sauvegardé, avec des avertissements :"
+msgstr "The site is saved, with warnings:"
+
+msgid "Le site est effacé."
+msgstr "The site is deleted."
+
+msgid "Service mis à jour."
+msgstr "Service updated."
+
+msgid ""
+"Une erreur est survenue. Votre session est peut-être expirée : rechargez la "
+"page."
+msgstr "An error occurred. Your session may have expired: reload the page."
+
+msgid "Température actuelle"
+msgstr "Current temperature"
+
+msgid "Température minimum"
+msgstr "Minimum temperature"
+
+msgid "Température maximum"
+msgstr "Maximum temperature"
+
+msgid "Humidité actuelle"
+msgstr "Current humidity"
+
+msgid "Pression atmosphérique actuelle"
+msgstr "Current atmospheric pressure"
+
+msgid "Vitesse du vent actuelle"
+msgstr "Current wind speed"
+
+msgid "Direction du vent actuelle"
+msgstr "Current wind direction"
+
+msgid "Interfaces MQTT"
+msgstr "MQTT interfaces"
+
+msgid "Nouvelle instance"
+msgstr "New instance"
+
+msgid "Adresse"
+msgstr "Address"
+
+msgid "Keep-alive (s)"
+msgstr "Keep-alive (s)"
+
+msgid "Certificat CA (TLS)"
+msgstr "CA certificate (TLS)"
+
+msgid "Vide : pas de TLS"
+msgstr "Empty: no TLS"
+
+msgid "Utilisateur"
+msgstr "User"
+
+msgid "Vide : uhist-mqtt-n° d'instance"
+msgstr "Empty: uhist-mqtt-instance number"
+
+msgid ""
+"Le mot de passe est rangé dans le fichier secret du compte, "
+"/etc/uhistorian/mqtt/&lt;utilisateur&gt;, commun aux instances qui utilisent"
+" ce compte."
+msgstr ""
+"The password is stored in the account secret file, "
+"/etc/uhistorian/mqtt/&lt;user&gt;, shared by the instances that use this "
+"account."
+
+msgid "Filtres d'abonnement (un par ligne)"
+msgstr "Subscription filters (one per line)"
+
+msgid "Ex. : uhist/#, uhist/+/temperature, # (tous)"
+msgstr "E.g.: uhist/#, uhist/+/temperature, # (all)"
+
+msgid "Nouveaux tags"
+msgstr "New tags"
+
+msgid "Créer un tag pour un nouveau topic"
+msgstr "Create a tag for a new topic"
+
+msgid "Décim."
+msgstr "Decim."
+
+msgid "Effacer l'instance et son service"
+msgstr "Delete the instance and its service"
+
+msgid "Nouvelle instance MQTT"
+msgstr "New MQTT instance"
+
+msgid "Aucune instance."
+msgstr "No instance."
+
+msgid "Effacer l'instance, arrêter et retirer son service"
+msgstr "Delete the instance, stop and remove its service"
+
+msgid "L'instance est sauvegardée et appliquée."
+msgstr "The instance is saved and applied."
+
+msgid "L'instance est sauvegardée, avec des avertissements :"
+msgstr "The instance is saved, with warnings:"
+
+msgid "L'instance est effacée."
+msgstr "The instance is deleted."
+
+msgid "Surveillance"
+msgstr "Monitoring"
+
+msgid "Nouveau"
+msgstr "New"
+
+msgid "Ajouter un état"
+msgstr "Add a state"
+
+msgid "Nouveau digital set"
+msgstr "New digital set"
+
+msgid "protégé"
+msgstr "protected"
+
+msgid "Aucun digital set."
+msgstr "No digital set."
+
+msgid "Utilisé par les tags"
+msgstr "Used by tags"
+
+msgid "Non utilisé par les tags."
+msgstr "Not used by any tag."
+
+msgid "Êtes-vous sûr de vouloir effacer le digital set"
+msgstr "Are you sure you want to delete the digital set"
+
+msgid "Le digital set est sauvegardé."
+msgstr "The digital set is saved."
+
+msgid "Le digital set est effacé."
+msgstr "The digital set is deleted."
+
+msgid "Retirer cet état"
+msgstr "Remove this state"
+
+msgid "Rechercher"
+msgstr "Search"
+
+msgid "Envoyer les messages d'erreur"
+msgstr "Send error messages"
+
+msgid "Nouveau contact"
+msgstr "New contact"
+
+msgid "Aucun contact."
+msgstr "No contact."
+
+msgid "Êtes-vous sûr de vouloir effacer le contact"
+msgstr "Are you sure you want to delete the contact"
+
+msgid "Le contact est sauvegardé."
+msgstr "The contact is saved."
+
+msgid "Services uHistorian"
+msgstr "uHistorian services"
+
+msgid "Au démarrage"
+msgstr "At startup"
+
+msgid "Dernier démarrage"
+msgstr "Last start"
+
+msgid "Dernier arrêt"
+msgstr "Last stop"
+
+msgid ""
+"Actualisé toutes les 15 secondes. Les heures de démarrage et d'arrêt sont "
+"remises à zéro au redémarrage du serveur."
+msgstr ""
+"Refreshed every 15 seconds. Start and stop times are reset when the server "
+"restarts."
+
+msgid "Démarrer (et activer au démarrage du serveur)"
+msgstr "Start (and enable at server startup)"
+
+msgid "Redémarrer"
+msgstr "Restart"
+
+msgid "Arrêter (il repartira au démarrage du serveur)"
+msgstr "Stop (it will start again at server startup)"
+
+msgid "Désactiver (arrêter et ne plus lancer au démarrage du serveur)"
+msgstr "Disable (stop and no longer start at server startup)"
+
+msgid "Désactiver le service"
+msgstr "Disable the service"
+
+msgid "Aucun service dans la liste."
+msgstr "No service in the list."
+
+msgid "introuvable"
+msgstr "not found"
+
+msgid "actif"
+msgstr "active"
+
+msgid "arrêté"
+msgstr "stopped"
+
+msgid "en échec"
+msgstr "failed"
+
+msgid "démarrage"
+msgstr "starting"
+
+msgid "arrêt en cours"
+msgstr "stopping"
+
+msgid "activé"
+msgstr "enabled"
+
+msgid "désactivé"
+msgstr "disabled"
+
+msgid "Les paramètres sont sauvegardés."
+msgstr "The parameters are saved."
+
+msgid "Autre ID"
+msgstr "Other ID"
+
+msgid "Approuvé"
+msgstr "Approved"
+
+msgid "Identifiant du dispositif"
+msgstr "Device identifier"
+
+msgid "Fabricant"
+msgstr "Manufacturer"
+
+msgid "Type de dispositif"
+msgstr "Device type"
+
+msgid "Adresse IP"
+msgstr "IP address"
+
+msgid "Adresse MAC"
+msgstr "MAC address"
+
+msgid "Cet identifiant est déjà utilisé."
+msgstr "This identifier is already in use."
+
+msgid "Adresse IP invalide."
+msgstr "Invalid IP address."
+
+msgid "Adresse MAC invalide."
+msgstr "Invalid MAC address."
+
+msgid "Unité de mesure"
+msgstr "Unit of measure"
+
+msgid "Liste des dispositifs"
+msgstr "Device list"
+
+msgid "L'enregistrement a échoué. Consultez le journal du serveur."
+msgstr "The save failed. See the server log."
+
+msgid "Effacer le dispositif"
+msgstr "Delete the device"
+
+msgid "Êtes-vous sûr de vouloir effacer le dispositif"
+msgstr "Are you sure you want to delete the device"
+
+msgid "Approuvé par"
+msgstr "Approved by"
+
+msgid "Dernière alerte"
+msgstr "Last alert"
+
+msgid "Limite de dispositifs atteinte :"
+msgstr "Device limit reached:"
+
+msgid "Desc.Courte"
+msgstr "Short desc."
+
+msgid "Formulaire"
+msgstr "Form"
+
+msgid "Sélectionnez un tag dans la liste ou cliquez sur + pour en créer un."
+msgstr "Select a tag in the list or click + to create one."
+
+msgid "Ajouter un tag"
+msgstr "Add a tag"
+
+msgid "Limites"
+msgstr "Limits"
+
+msgid "Bas Bas"
+msgstr "Low Low"
+
+msgid "Effacer les critères"
+msgstr "Clear the criteria"
+
+msgid "Détails du message"
+msgstr "Message details"
+
+msgid "Veuillez sélectionner un message."
+msgstr "Please select a message."
+
+msgid "TimeStamp"
+msgstr "TimeStamp"
+
+#~ msgid "Télécharger CSV"
+#~ msgstr "Download CSV"
+
+#~ msgid "Area ID"
+#~ msgstr "Area ID"
+
+#~ msgid "Volets (serres)"
+#~ msgstr "Flap"
+
+#~ msgid "Proc. Exéc."
+#~ msgstr "Proc Exec"
+
+#~ msgid "NotificationName"
+#~ msgstr "NotificationName"
+
+#~ msgid "Météo"
+#~ msgstr "Weather"
+
+#~ msgid "Your password was successfully updated!"
+#~ msgstr "Your password was successfully updated!"
+
+#~ msgid "Please correct the error below."
+#~ msgstr "Please correct the error below."
+
+#~ msgid "Mesuré"
+#~ msgstr "Measured"
+
+#~ msgid "Calculé"
+#~ msgstr "Calculated"
+
+#~ msgid "Externe"
+#~ msgstr "External"
+
+#~ msgid "Type Tag"
+#~ msgstr "Tag Type"
+
+#~ msgid "Méthode"
+#~ msgstr "Method"
+
+#~ msgid "Type Totalisateur"
+#~ msgstr "Totalizer Type"
+
+#~ msgid "SC-MaestrEau"
+#~ msgstr "SC-MaestrEau"
+
+#~ msgid "SC-Météo"
+#~ msgstr "SC-Weather"
+
+#~ msgid "Prévision CDJ"
+#~ msgstr "Forecast GDD"
+
+#~ msgid "En construction...."
+#~ msgstr "In construction"
+
+#~ msgid "Area#"
+#~ msgstr "Area#"
+
+#~ msgid "Desc."
+#~ msgstr "Desc."
+
+#~ msgid "Pluie"
+#~ msgstr "Rain"
+
+#~ msgid "Reini. Pluie"
+#~ msgstr "Reinit. Rain"
+
+#~ msgid "Offset"
+#~ msgstr "Offset"
+
+#~ msgid "Actuateur à démarrer"
+#~ msgstr "Actuator to start"
+
+#~ msgid "Zone ID"
+#~ msgstr "Zone ID"
+
+#~ msgid "AreaID"
+#~ msgstr "Aire ID"
+
+#~ msgid "Dern. Opération"
+#~ msgstr "Last Open"
+
+#~ msgid "Prochaine Opération"
+#~ msgstr "Next Open"
+
+#~ msgid "Mode actuel"
+#~ msgstr "Actual Mode"
+
+#~ msgid "Actuateur"
+#~ msgstr "Actuator"
+
+#~ msgid "Secondaire"
+#~ msgstr "Secondary"
+
+#~ msgid "Zone couplée"
+#~ msgstr "Linked Zone"
+
+#~ msgid "Tag ciblé"
+#~ msgstr "Target Tag"
+
+#~ msgid "ZoneID"
+#~ msgstr "ZoneID"
+
+#~ msgid "Scénario ID"
+#~ msgstr "Scenario"
+
+#~ msgid "Scenario ID"
+#~ msgstr "Scenario ID"
+
+#~ msgid ""
+#~ "Le scenario que vous avez sélectionné exist déjà pour cette zone. Veuillez "
+#~ "réessayer."
+#~ msgstr "The selected scenario already exist for this zone. Please try again."
+
+#~ msgid "ScenarioID"
+#~ msgstr "Scenario ID"
+
+#~ msgid "Programme ID"
+#~ msgstr "Program ID"
+
+#~ msgid "Jours"
+#~ msgstr "Days"
+
+#~ msgid "Cycle"
+#~ msgstr "Cycle"
+
+#~ msgid "CycleUnit"
+#~ msgstr "CycleUnit"
+
+#~ msgid "DurationUnit"
+#~ msgstr "DurationUnit"
+
+#~ msgid "Décalage"
+#~ msgstr "Offset"
+
+#~ msgid "OffsetUnit"
+#~ msgstr "OffsetUnit"
+
+#~ msgid "Consigne"
+#~ msgstr "Set Point"
+
+#~ msgid "Limite basse"
+#~ msgstr "Low Limit"
+
+#~ msgid "LowLimitDirection"
+#~ msgstr "LowLimitDirection"
+
+#~ msgid "Limite haute"
+#~ msgstr "High Limit"
+
+#~ msgid "HighLimitDirection"
+#~ msgstr "HighLimitDirection"
+
+#~ msgid "SetPoint2"
+#~ msgstr "SetPoint2"
+
+#~ msgid "TagIDCtrl2"
+#~ msgstr "TagIDCtrl2"
+
+#~ msgid "LowLimit2"
+#~ msgstr "LowLimit2"
+
+#~ msgid "LowLimitDirection2"
+#~ msgstr "LowLimitDirection2"
+
+#~ msgid "HighLimit2"
+#~ msgstr "HighLimit2"
+
+#~ msgid "HighLimitDirection2"
+#~ msgstr "HighLimitDirection2"
+
+#~ msgid "Cycle Contrôle"
+#~ msgstr "Control Cycle"
+
+#~ msgid "ControlCycleUnit"
+#~ msgstr "ControlCycleUnit"
+
+#~ msgid "Mode"
+#~ msgstr "Mode"
+
+#~ msgid "Interlock"
+#~ msgstr "Interlock"
+
+#~ msgid "FlapOpenPct"
+#~ msgstr "FlapOpenPct"
+
+#~ msgid "TagIDOverride1"
+#~ msgstr "TagIDOverride1"
+
+#~ msgid "OverrideOperator1"
+#~ msgstr "OverrideOperator1"
+
+#~ msgid "OverrideValue1"
+#~ msgstr "OverrideValue1"
+
+#~ msgid "TagIDOverride2"
+#~ msgstr "TagIDOverride2"
+
+#~ msgid "OverrideOperator2"
+#~ msgstr "OverrideOperator2"
+
+#~ msgid "OverrideValue2"
+#~ msgstr "OverrideValue2"
+
+#~ msgid "ZoneIDFlap1"
+#~ msgstr "ZoneIDFlap1"
+
+#~ msgid "ZoneIDFlapOpenPct1"
+#~ msgstr "ZoneIDFlapOpenPct1"
+
+#~ msgid "ZoneIDFlap2"
+#~ msgstr "ZoneIDFlap2"
+
+#~ msgid "ZoneIDFlapOpenPct2"
+#~ msgstr "ZoneIDFlapOpenPct2"
+
+#~ msgid "ZoneIDFlap3"
+#~ msgstr "ZoneIDFlap3"
+
+#~ msgid "ZoneIDFlapOpenPct3"
+#~ msgstr "ZoneIDFlapOpenPct3"
+
+#~ msgid "Monday"
+#~ msgstr "Monday"
+
+#~ msgid "Tuesday"
+#~ msgstr "Tuesday"
+
+#~ msgid "Wednesday"
+#~ msgstr "Wednesday"
+
+#~ msgid "Thursday"
+#~ msgstr "Thursday"
+
+#~ msgid "Friday"
+#~ msgstr "Friday"
+
+#~ msgid "Saturday"
+#~ msgstr "Saturday"
+
+#~ msgid "Sunday"
+#~ msgstr "Sunday"
+
+#~ msgid "SetPoint3"
+#~ msgstr "SetPoint3"
+
+#~ msgid "Consigne-Volume"
+#~ msgstr "Volume Set Point"
+
+#~ msgid "Consigne-Pression"
+#~ msgstr "Pressure Set Point"
+
+#~ msgid "Consigne-Débit"
+#~ msgstr "Debit Set Point"
+
+#~ msgid "Durée maximale"
+#~ msgstr "Maximum Duration"
+
+#~ msgid "Cycle de Contrôle"
+#~ msgstr "Control Cycle"
+
+#~ msgid "Tag Commutateur"
+#~ msgstr "Tag Switch"
+
+#~ msgid "Annulé"
+#~ msgstr "Cancel"
+
+#~ msgid "Area"
+#~ msgstr "Area"
+
+#~ msgid "Activer le mode pluie"
+#~ msgstr "Activate Rain Mode"
+
+#~ msgid ""
+#~ "Spécifiez le nombre d`heures pour maintenir le mode pluie activé ou la date "
+#~ "et l`heure de son expiration. Après ce délai, le mode Pluie sera "
+#~ "réinitialisé pour les Zones."
+#~ msgstr ""
+#~ "Specify the number of hour to maintain the rain mode activated or the "
+#~ "dateand time of the expiration. After this delay, the rain mode will be "
+#~ "reinitialized for the zone."
+
+#~ msgid "ou"
+#~ msgstr "or"
+
+#~ msgid "Tous les zones de l'aire seront mis en mode Pluie."
+#~ msgstr "All area zones will be set to Rain Mode."
+
+#~ msgid "Êtes-vous sur de vouloir activer le mode Pluie pour l'aire"
+#~ msgstr "Are you sure you want to activate the rain mode for the area"
+
+#~ msgid "Désactiver le mode pluie"
+#~ msgstr "Deactivate Rain Mode"
+
+#~ msgid "Tous les zones de l'aire seront retirées du mode Pluie."
+#~ msgstr "All area zones will be removed from Rain Mode."
+
+#~ msgid "Êtes-vous sur de vouloir désactiver le mode Pluie pour l'aire"
+#~ msgstr "Are you sure you want to deactivate the rain mode for the area"
+
+#~ msgid "Error"
+#~ msgstr "Error"
+
+#~ msgid "Aire"
+#~ msgstr "Area"
+
+#~ msgid "Zone"
+#~ msgstr "Zone"
+
+#~ msgid "La zone n'est pas active."
+#~ msgstr "The zone is not activated."
+
+#~ msgid "Veuillez entré un nom pour ajouter le program."
+#~ msgstr "Please enter a name to add a program."
+
+#~ msgid "Veuillez faire une sélection pour ajouter le scénario."
+#~ msgstr "Please select to add a scenario."
+
+#~ msgid "Save"
+#~ msgstr "Save"
+
+#~ msgid "Veuillez entrer un identifiant pour ajouter une zone."
+#~ msgstr "Please enter an identifier to add a zone."
+
+#~ msgid "Sequence"
+#~ msgstr "Sequence"
+
+#~ msgid "Target"
+#~ msgstr "Target"
+
+#~ msgid "Horaire"
+#~ msgstr "Schedule"
+
+#~ msgid "Jour entier"
+#~ msgstr "All Day"
+
+#~ msgid "Volume Contrôle"
+#~ msgstr "Control Volume"
+
+#~ msgid "Ouvert"
+#~ msgstr "Open"
+
+#~ msgid "Fermé"
+#~ msgstr "Close"
+
+#~ msgid "Réinit"
+#~ msgstr "Reinit"
+
+#~ msgid "Manuel"
+#~ msgstr "Manual"
+
+#~ msgid "Erreur"
+#~ msgstr "Error"
+
+#~ msgid "Attente"
+#~ msgstr "Pending"
+
+#~ msgid "ReInit"
+#~ msgstr "ReInit"
+
+#~ msgid "Arrêt"
+#~ msgstr "Stop"
+
+#~ msgid ""
+#~ "Spécifiez le nombre d`heures pour maintenir le mode pluie activé ou la date "
+#~ "et l`heure de son expiration. Après ce délai, le mode Pluie sera "
+#~ "réinitialisé pour la Zone."
+#~ msgstr ""
+#~ "Specify the number of hour to maintain the rain mode activated or the date "
+#~ "and time of its expiration. After this delay, the Rain Mode will be "
+#~ "reinitialized for the Zone."
+
+#~ msgid "Êtes-vous sur de vouloir activer le mode Pluie pour la zone"
+#~ msgstr "Are you sure you want to activate the rain mode for the zone"
+
+#~ msgid "La zone seras retirée du mode Pluie."
+#~ msgstr "The Zone will be removed from the Rain Mode."
+
+#~ msgid "Êtes-vous sur de vouloir désactiver le mode Pluie pour la zone"
+#~ msgstr "Are you sure you want to deactivate the rain mode for the zone"
+
+#~ msgid "Auto Rafraîchir"
+#~ msgstr "Auto Refresh"
+
+#~ msgid "État"
+#~ msgstr "State"
+
+#~ msgid "Name"
+#~ msgstr "Name"
+
+#~ msgid "Scénario"
+#~ msgstr "Scenario"
+
+#~ msgid "Dernière action"
+#~ msgstr "Last Open"
+
+#~ msgid "Prochaine action"
+#~ msgstr "Next Open"
+
+#~ msgid "Liste des zones"
+#~ msgstr "Zone List"
+
+#~ msgid "Champ"
+#~ msgstr "Crop"
+
+#~ msgid "Fonction de calcul"
+#~ msgstr "Calculation Function"
+
+#~ msgid "Plantation"
+#~ msgstr "Plantation"
+
+#~ msgid "Valeur actuelle"
+#~ msgstr "Current Value"
+
+#~ msgid "Valeur moyenne"
+#~ msgstr "Average Value"
+
+#~ msgid "Cible de maturité"
+#~ msgstr "Maturity target"
+
+#~ msgid "Date de maturité projetée"
+#~ msgstr "Projected maturity date"
+
+#~ msgid "Prévision degré-jour croissance (7 jours)"
+#~ msgstr "Growth degree-day forecast (7 days)"
+
+#~ msgid "Date"
+#~ msgstr "Date"
+
+#~ msgid "Temperature"
+#~ msgstr "Temperature"
+
+#~ msgid "Temp Min"
+#~ msgstr "Temp Min"
+
+#~ msgid "Temp Max"
+#~ msgstr "Temp Max"
+
+#~ msgid "Deg Jour"
+#~ msgstr "Deg Day"
+
+#~ msgid "Total Deg Jour"
+#~ msgstr "Total Deg Day"
+
+#~ msgid "Prévision sur normales - degré-jour croissance"
+#~ msgstr "Forecast on Normals - Degree-Day Growth"
+
+#~ msgid "Degré-jour croissance cumulatif depuis la plantation"
+#~ msgstr "Cumulative growth degree-days since planting"
+
+#~ msgid "Conditions actuelles"
+#~ msgstr "Current Conditions"
+
+#~ msgid "Mininum:"
+#~ msgstr "Minimum:"
+
+#~ msgid "Maximum:"
+#~ msgstr "Maximum:"
+
+#~ msgid "Refroidissement:"
+#~ msgstr "Cooling:"
+
+#~ msgid "Humidité:"
+#~ msgstr "Humidity:"
+
+#~ msgid "Pression:"
+#~ msgstr "Pressure:"
+
+#~ msgid "Vent:"
+#~ msgstr "Wind:"
+
+#~ msgid "Lever:"
+#~ msgstr "Sunrise:"
+
+#~ msgid "Coucher:"
+#~ msgstr "Sunset:"
+
+#~ msgid "Visibilité:"
+#~ msgstr "Visibility:"
+
+#~ msgid "48 hrs"
+#~ msgstr "48 hrs"
+
+#~ msgid "7 jours"
+#~ msgstr "7 days"
+
+#~ msgid "Temp (C)"
+#~ msgstr "Temp (C)"
+
+#~ msgid "Humidité (%%)"
+#~ msgstr "Humidity (%%)"
+
+#~ msgid "Pression (kPA)"
+#~ msgstr "Pressure (kPA)"
+
+#~ msgid "Vent (km/h)"
+#~ msgstr "Wind (km/h)"
+
+#~ msgid "Direction"
+#~ msgstr "Direction"
+
+#~ msgid "N"
+#~ msgstr "N"
+
+#~ msgid "NE"
+#~ msgstr "NE"
+
+#~ msgid "E"
+#~ msgstr "E"
+
+#~ msgid "SE"
+#~ msgstr "SE"
+
+#~ msgid "S"
+#~ msgstr "S"
+
+#~ msgid "SO"
+#~ msgstr "SW"
+
+#~ msgid "O"
+#~ msgstr "W"
+
+#~ msgid "NO"
+#~ msgstr "NW"
+
+#~ msgid "Prévisions - Degré-jour"
+#~ msgstr "Forecast - Degree-Day"
+
+#~ msgid "Prévision"
+#~ msgstr "Forecast"
+
+#~ msgid "Degree-jour"
+#~ msgstr "Degree-Day"
+
+#~ msgid "Chauffage"
+#~ msgstr "Heating"
+
+#~ msgid "Éclairage"
+#~ msgstr "Lighting"
+
+#~ msgid "Moteur"
+#~ msgstr "Motor"
+
+#~ msgid "Pompe"
+#~ msgstr "Pomp"
+
+#~ msgid "Valve"
+#~ msgstr "Valve"
+
+#~ msgid "Ventilation"
+#~ msgstr "Ventilation"
+
+#~ msgid "Volet"
+#~ msgstr "Flap"
+
+#~ msgid "sec"
+#~ msgstr "sec"
+
+#~ msgid "min"
+#~ msgstr "min"
+
+#~ msgid "open"
+#~ msgstr "open"
+
+#~ msgid "close"
+#~ msgstr "close"
+
+#~ msgid "ScenarioName"
+#~ msgstr "ScenarioName"
+
+#~ msgid "Consigne-Pression Min"
+#~ msgstr "Pressure-SetPoint Min"
+
+#~ msgid "L'heure de début doit être plus petite que l'heure d'arrêt."
+#~ msgstr "Start Hour must be lower than Stop Hour"
+
+#~ msgid ""
+#~ "Il doit y avoir une différence de 15 minutes entre l'heure de départ et "
+#~ "d'arrêt."
+#~ msgstr "It must have 15 minutes between Start Hour and Stop Hour."
+
+#~ msgid "L'horaire du program chevauche: "
+#~ msgstr "The program schedule overlap: "
+
+#~ msgid ""
+#~ "Les champs Cycle, Durée et Décalage doivent avoir une valeur pour les unités"
+#~ " de mesures."
+#~ msgstr "Cycle Fields, Duration and Offset must have a measurment unit values."
+
+#~ msgid "Les champs Cycle, Durée et Décalage doivent avoir une valeur."
+#~ msgstr "Cycle Fields, Duration and Offset must have a values."
+
+#~ msgid "Le Cycle ne peut pas dépasser la valeur de 1440 minutes."
+#~ msgstr "Cycle value should not be over 1440 minutes."
+
+#~ msgid "La durée ne peut pas dépasser 1800 secondes."
+#~ msgstr "Duration should not be over 1800 seconds."
+
+#~ msgid "Le décalage ne peut pas dépasser 120 secondes."
+#~ msgstr "Offset should not be over 120 seconds."
+
+#~ msgid "La Consigne doit avoir une valeur."
+#~ msgstr "Set Point must have a value."
+
+#~ msgid "La limite haute ne peut pas être vide."
+#~ msgstr "High Limit cannot be empty."
+
+#~ msgid "La limite basse ne peut pas être vide."
+#~ msgstr "Low Limit cannot be empty."
+
+#~ msgid "Les limites doivent avoir un état Open/Close."
+#~ msgstr "Limits must have a Open/Close State."
+
+#~ msgid ""
+#~ "Le cycle de contrôle ne peut pas être vide pour les modes Séquence+Cible, "
+#~ "Cible et Volet."
+#~ msgstr ""
+#~ "Cycle Control cannot be empty for the Sequence+Traget, Traget and Flap."
+
+#~ msgid "Le cycle de contrôle doit avoir un unité de mesure."
+#~ msgstr "Cycle Control must have a measurment unit value."
+
+#~ msgid ""
+#~ "La limite Haute de contrôle doit être plus haute que la Consigne et la "
+#~ "Limite Basse doit être plus petite que la Consigne."
+#~ msgstr ""
+#~ "Control High Limit must be higher than the Set Point and the Low Limit must "
+#~ "be lower than the Set Point."
+
+#~ msgid "Le Cycle de contrôle ne peut pas dépasser la valeur de 1440 minutes."
+#~ msgstr "Control Cycle should not be over 1440 minutes."
+
+#~ msgid "La limite Haute de contrôle doit être plus haute que la Limite Basse."
+#~ msgstr "Control High Limit must be higher than the Low Limit."
+
+#~ msgid "Dupliquer Scenario"
+#~ msgstr "Duplicate Scenario"
+
+#~ msgid "Êtes-vous sur de vouloir dupliquer le scenario"
+#~ msgstr "Are you sure you want to duplicate the scenario?"
+
+#~ msgid "Veuillez entrer un nom pour ajouter le program."
+#~ msgstr "Please enter a name to add a program."
+
+#~ msgid "Delete programme"
+#~ msgstr "Program"
+
+#~ msgid "Êtes-vous sur de vouloir effacer le programme"
+#~ msgstr "Are you sure you want to delete"
+
+#~ msgid "Actualiser les zones"
+#~ msgstr "Refresh Zones"
+
+#~ msgid "Veuillez cocher les zones suivants pour actualiser le scenario"
+#~ msgstr "Please mark the following zones to refresh the secnario"
+
+#~ msgid ""
+#~ "Êtes-vous sur de vouloir actualiser les zones sélectionnés avec ce scenario"
+#~ msgstr "Are you sure you want to refresh the zones with this scenario"
+
+#~ msgid "cocher tous"
+#~ msgstr "mark all"
+
+#~ msgid "décocher tous"
+#~ msgstr "unmark all"
+
+#~ msgid "Zones actualisés avec succès."
+#~ msgstr "Zones refreshed successfully."
+
+#~ msgid "Les zones n'ont pas été actualisés. Un erreur c'est produit."
+#~ msgstr "The zones were not refreshed. An error occured."
+
+#~ msgid "Un erreur c'est produit."
+#~ msgstr "An error occured."
+
+#~ msgid "Veuillez sélectioner au moins une zone."
+#~ msgstr "Please select at least one zone."
+
+#~ msgid "Selection"
+#~ msgstr "Selection"
+
+#~ msgid "Selected"
+#~ msgstr "Selected"
+
+#~ msgid "Liste des scenarios"
+#~ msgstr "Scenarios List"
+
+#~ msgid "Configuration réseaux"
+#~ msgstr "Network Configuration"
+
+#~ msgid "Êtes-vous sur de vouloir appliquer la configuration?"
+#~ msgstr "Are you sure you want to apply the configuration?"
+
+#~ msgid "Entrer l'information réseau."
+#~ msgstr "Enter Network Cards Settings."
+
+#~ msgid "Carte réseau #1"
+#~ msgstr "Network Card #1"
+
+#~ msgid "Carte réseau #2"
+#~ msgstr "Network Card #2"
+
+#~ msgid "IP Address:"
+#~ msgstr "IP Address:"
+
+#~ msgid "Subnet Mask:"
+#~ msgstr "Subnet Mask:"
+
+#~ msgid "Gateway:"
+#~ msgstr "Gateway:"
+
+#~ msgid "DNS1:"
+#~ msgstr "DNS1:"
+
+#~ msgid "DNS2:"
+#~ msgstr "DNS2:"
+
+#~ msgid "Configuration réseau"
+#~ msgstr "Network Configuration"
+
+#~ msgid ""
+#~ "Nouvelle configuration a été appliquée. Si vous avez changé l’adresse IP "
+#~ "principale, il faudra utiliser la nouvelle adresse IP pour pouvoir vous "
+#~ "connecter à la passerelle. <br><br> LA PASSERELLE VA REDÉMARRER DANS 60 "
+#~ "SECONDES."
+#~ msgstr ""
+#~ "New settings was applied. If you have changed the main IP Address, You will "
+#~ "have to use the new IP Address to be able to connect to the gateway.<br><br>"
+#~ " THE GATEWAY WILL REBOOT IN 60 SECONDS."
+
+#~ msgid "Information ont été appliqué."
+#~ msgstr "Network Information was applied."
+
+#~ msgid ""
+#~ "Le système va redémarrer. Si vous avez changé l’adresse IP principale, il "
+#~ "faudra utiliser la nouvelle adresse IP pour pouvoir vous connecter à la "
+#~ "passerelle."
+#~ msgstr ""
+#~ "The system will reboot. If you have changed the main IP Address, You will "
+#~ "have to use the new IP Address to be able to connect to the gateway."
+
+#~ msgid "OK"
+#~ msgstr "OK"
+
+#~ msgid "Zones"
+#~ msgstr "Zones"
+
+#~ msgid "Scénarios"
+#~ msgstr "Scenarios"
+
+#~ msgid "SC-Dataview"
+#~ msgstr "SC-Dataview"
+
+#~ msgid "MaestrEau"
+#~ msgstr "MaestrEau"
+
+#~ msgid "IP Adresse #1 doit avoir une valeur."
+#~ msgstr "IP Address #1 must have a value."
+
+#~ msgid "Subnet Mask doit avoir une valeur."
+#~ msgstr "Subnet Mask must have a value."
+
+#~ msgid "Gateway #1 doit avoir une valeur."
+#~ msgstr "Gateway #1 must have a value."
+
+#~ msgid "IP Adresse #1 n'est pas valide."
+#~ msgstr "IP Address #1 is not valid."
+
+#~ msgid "IP Gatway #1 n'est pas valide."
+#~ msgstr "IP Gateway #1 is not valid."
+
+#~ msgid ""
+#~ "L'adresse IP et l'adresse de la passerelle par défaut ne peuvent pas être là"
+#~ " même."
+#~ msgstr "IP Address and the Gateway cannot be the same."
+
+#~ msgid "IP Adresse #2 doit avoir une valeur."
+#~ msgstr "IP Address #2 must have a value."
+
+#~ msgid ""
+#~ "L'adresse IP de la carte #1 doit être différente de l'adresse IP de la carte"
+#~ " #2."
+#~ msgstr "The Card #1 IP Address must be different than the Card #2 IP Address."
+
+#~ msgid ""
+#~ "La passerelle par défaut de la carte #1 doit être différente de l'adresse IP"
+#~ " de la carte #2."
+#~ msgstr "The Gateway must be different than the Card #2 IP Address."
+
+#~ msgid "Subnet Mask #2 doit avoir une valeur."
+#~ msgstr "Subnet Mask #2 must have a value."
+
+#~ msgid "IP Adresse #2 n'est pas valide."
+#~ msgstr "IP Address #2 is not valid."
+
+#~ msgid "Un redémarrage de la passerelle est nécessaire."
+#~ msgstr "You need to reboot the Gateway."
+
+#~ msgid "Un erreur est survenu lors de la configuration des DNS. Code:"
+#~ msgstr "An error occured while setting the DNS. Code:"
+
+#~ msgid "Un erreur est survenu lors de la configuration du réseaux."
+#~ msgstr "An error occured while setting the network."
+
+#~ msgid "IP Gateway #1 n'est pas valide."
+#~ msgstr "IP Gateway #1 is not valid."
+
+#~ msgid "DNS Adresse #1 n'est pas valide."
+#~ msgstr "DNS Address #1 is not valid."
+
+#~ msgid "DNS Adresse #2 n'est pas valide."
+#~ msgstr "DNS Address #2 is not valid."
+
+#~ msgid "RainResetDT"
+#~ msgstr "RainResetDT"
+
+#~ msgid "Le numéro d'identification de la zone existe déjà: "
+#~ msgstr "Identifiant Number of the zone already exists: "
+
+#~ msgid "L'actuateur ne peut pas être le même que l'actuateur secondaire."
+#~ msgstr "The Actuator cannot be the same has the secondary actuator."
+
+#~ msgid "L'heure de début et l'heure d'arrêt doivent avoir une valeur."
+#~ msgstr "Start Hour and End Hour must have a value."
+
+#~ msgid "Les zones doivent être effacées avant de pouvoir effacer cette aire. "
+#~ msgstr "All Zones must be deleted before deleting the Area."
+
+#~ msgid "Zone limite atteinte:"
+#~ msgstr "Zone Limit Reach:"
+
+#~ msgid "Avec Tag"
+#~ msgstr "With Tag"
+
+#~ msgid "Avec Dates"
+#~ msgstr "With Dates"
+
+#~ msgid "Effacer Programme"
+#~ msgstr "Delete Program"
+
+#~ msgid "Effacer Scénario"
+#~ msgstr "Delete Scenario"
+
+#~ msgid ""
+#~ "Les programmes doivent être effacées avant de pouvoir effacer ce scénario. "
+#~ msgstr "All Programs must be deleted before deleting this Scenario."
+
+#~ msgid "Défaut"
+#~ msgstr "Default"
+
+#~ msgid "Gestion des scénarios"
+#~ msgstr "Scenario Management"
+
+#~ msgid "La gestion des scénario est sauvegardé. "
+#~ msgstr "Scenario Management has been saved."
+
+#~ msgid "Vous devez saisir une plage de dates."
+#~ msgstr "You must entered a Date Range."
+
+#~ msgid "La date de début doit être plus petite que la date de fin."
+#~ msgstr "The Start Date must be lower than the End Date."
+
+#~ msgid "La plage de dates par défaut ne peut pas être effacée. "
+#~ msgstr "The Default Date Range cannot be deleted."
+
+#~ msgid " La plage de dates ne peut pas chevauchée une autre plage."
+#~ msgstr "The Date Range cannot overlap another range of dates."
+
+#~ msgid "Au moins une plage de dates doit être par Défaut."
+#~ msgstr "At least one Date Range must be Default."
+
+#~ msgid "Une seul plage de dates doit être par Défaut."
+#~ msgstr "Only one Date Range must be Default."
+
+#~ msgid "La plage de dates est sauvagardée. "
+#~ msgstr "The Date Range has been saved."
+
+#~ msgid "La gestion des scénario est effacé. "
+#~ msgstr "Scenario Management has been deleted."
+
+#~ msgid " La valeur De doit être plus petite que la valeur À."
+#~ msgstr "From value must be lower than To value."
+
+#~ msgid " La plage de données ne peut pas chevauchée une autre plage."
+#~ msgstr "Data range cannot overlap another range."
+
+#~ msgid "Au moins une plage de données doit être par Défaut."
+#~ msgstr "At least one range must be Default."
+
+#~ msgid "Une seul plage de données doit être par Défaut."
+#~ msgstr "Only one range must be Default."
+
+#~ msgid "L'heure de début doit être plus petite que l'heure de fin."
+#~ msgstr "Start Hour must be lower than End Hour"
+
+#~ msgid "La plage de données est sauvagardée. "
+#~ msgstr "The Range has been saved."
+
+#~ msgid "La plage de données par défaut ne peut pas être effacée. "
+#~ msgstr "The Default Data Range cannot be deleted."
+
+#~ msgid "La plage de données est effacée. "
+#~ msgstr "The Range was deleted."
+
+#~ msgid "Effacer Zone"
+#~ msgstr "Delete Zone"
+
+#~ msgid "Un erreur est survenue:"
+#~ msgstr "An error occured."
+
+#~ msgid ""
+#~ "Les scénarios doivent être effacées avant de pouvoir effacer cette zone. "
+#~ msgstr "All Scenarios must be deleted before deleting this Zone."
+
+#~ msgid "Gestionaire de scénario"
+#~ msgstr "Scenarios Management"
+
+#~ msgid "Module"
+#~ msgstr "Module"
+
+#~ msgid "Courriel:"
+#~ msgstr "Email:"
+
+#~ msgid "Error'"
+#~ msgstr "Error"
+
+#~ msgid "Un erreur occured."
+#~ msgstr "An error occured."

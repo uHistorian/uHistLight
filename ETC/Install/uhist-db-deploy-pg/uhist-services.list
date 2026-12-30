@@ -1,0 +1,15 @@
+# uHistorian PostgreSQL (Raspberry Pi): services shown on the Parameters page,
+# section "Services uHistorian"  (27DEC2026)
+# One systemd unit name per line, without ".service". The page can restart, stop,
+# start and disable only these (uhist-iface-service checks this list).
+# Installed by interfaces.sh as /etc/uhistorian/services/uhist-services.list:
+# change this file, then run interfaces.sh again.
+# The web site (uhpg-web) is not listed: stopped from its own page, it could not
+# be started again there. The interfaces have their own sections.
+uhpg-pcinfo
+uhpg-calc
+uhpg-notif
+uhpg-watchdog
+uhpg-totalizer
+uhpg-rest
+mosquitto

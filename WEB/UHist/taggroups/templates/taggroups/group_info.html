@@ -1,0 +1,64 @@
+{% block content %}
+
+
+{{ formset.errors }} 
+{{ formset.non_field_errors }}
+{{ form.errors }}
+{{ form.non_field_errors }}
+
+<div class="panel-body" style="border-style: solid; border-color: darkgray;border-width: 1px; ">
+
+    {% if taggroup.GroupID %}
+        <form action="{% url 'group_editcontent' pk=taggroup.GroupID %}" method="POST">
+    {% else %}
+        <form action="{% url 'group_new'  %}" method="POST">
+    {% endif %}
+
+    
+            {% csrf_token %}
+             {{ form.GroupID }}
+
+             <div class="row" style="display: flex">
+                <div  class="column" style="flex: 90%; padding: 0 10px;" >
+                    <div  class="col-md-6">
+                        <div class="form-group">
+                            {{ form.Name.label_tag}}
+                            {{ form.Name }}
+                        </div> 
+                    </div>
+                </div>
+                <div  class="column" style="flex: 10%; padding: 10px;" >
+                <div  class="col-sm-2" >
+                    <div class="input-group-btn">
+                        <button class="btn btn-default" style="margin-right: 10px;" type="submit">
+                            <i class="glyphicon glyphicon-floppy-disk"></i>
+                            </button>
+                        </div>
+                
+                    {% if taggroup.GroupID %}
+                        
+                        <div class="input-group-btn">
+                            <a class="btn btn-default" type="submit"  href="#"  data-toggle="modal" data-target="#layoutmodal" onclick="CallDeleteGroupPopup()">
+                                <i class="glyphicon glyphicon-trash"></i>
+                            </a>
+                        </div>
+                            
+                    {% endif %}
+                </div>
+                </div>
+            </div>
+        </form>
+</div>
+
+<script>
+
+    function CallDeleteGroupPopup()
+    {
+        //groupid = document.getElementById('id_groupid').value
+        CallPopup("/groups/{{taggroup.GroupID}}/delete");
+    }
+
+
+</script>
+
+{% endblock %}

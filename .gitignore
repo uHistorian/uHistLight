@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Venvs Poetry du poste de développement (un .venv par composant)
+.venv/
+
+# Venv du web sur le serveur, partagé par Django et l'API REST (dans le clone /UHist)
+/WEB/venv/
+
+# Local configuration — credentials must never be committed
+**/config.json
+.env
+.env.*
+!.env.sample
+
+# Secret files (servers: /etc/uhistorian/<name>, root:uhsecrets 640) — never in the repo
+**/django_secret_key
+**/uhdb_service
+**/uhdb_rest
+**/uhdb_web
+**/uhdb_admin
+
+# Journaux des services : /UHist/LOG sur le serveur (propriétaire uhservice), BIN/LOG sur le poste — jamais dans le dépôt
+/LOG/
+/BIN/LOG/
+
+# Journaux des API Flask : stderr, rangé par Apache dans le journal du site, jamais dans le dépôt
+WEB/FLASK/**/*.log
+
+# SQL Server Data files 
+DATA/
+BIN/venv/
+
+# Documentation site built by MkDocs
+/site/

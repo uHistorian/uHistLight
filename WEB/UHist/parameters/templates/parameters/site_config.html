@@ -1,0 +1,34 @@
+{% load i18n %}
+{% block content %}
+
+{% include "parameters/panel_style.html" %}
+
+<div class="alert pm-message" style="display:none"></div>
+<form id="SiteConfig" class="pm-panel" method="POST" autocomplete="off" novalidate>
+        {% csrf_token %}
+        <h4>{% trans "Site Principal" %}</h4>
+
+        {{ form.ID }}
+        <h5>{% trans "Client" %}</h5>
+        {% include "parameters/field.html" with field=form.ClientName %}
+        <div class="row">
+            <div class="col-sm-6">{% include "parameters/field.html" with field=form.ContactName %}</div>
+            <div class="col-sm-6">{% include "parameters/field.html" with field=form.ContactPhone %}</div>
+        </div>
+        {% include "parameters/field.html" with field=form.ContactEmail %}
+        <h5>{% trans "Configuration" %}</h5>
+        <div class="row">
+            <div class="col-sm-4">{% include "parameters/field.html" with field=form.MaxTag %}</div>
+            <div class="col-sm-4">{% include "parameters/field.html" with field=form.MaxModule %}</div>
+            <div class="col-sm-4">{% include "parameters/field.html" with field=form.ClientTagPrefix %}</div>
+        </div>
+        <hr>
+        <button type="submit" class="btn btn-default" title="{% trans "Enregistrer" %}">
+            <i class="glyphicon glyphicon-floppy-disk"></i>
+        </button>
+</form>
+
+{% url 'site_editcontent' as save_url %}
+{% include "parameters/form_script.html" with form_id="SiteConfig" url=save_url %}
+
+{% endblock %}

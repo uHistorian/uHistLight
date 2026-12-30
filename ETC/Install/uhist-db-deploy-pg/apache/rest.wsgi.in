@@ -1,0 +1,25 @@
+# uHistorian REST API, loaded by Apache (mod_wsgi)  (27DEC2026)
+# Written by apache.sh from apache/rest.wsgi.in (see web.wsgi for the passwords).
+import os
+import sys
+
+ROOT = '@ROOT@'
+RUN = '/run/uhist-web/'
+
+def secret(name):
+    with open(RUN + name, encoding='utf-8') as f:
+        return f.read().strip()
+
+os.environ.update({
+    'UHIST_DB_ENGINE': 'postgresql',
+    'UHIST_DB_NAME': '@DB@',
+    'UHIST_DB_PASSWORD': secret('db_service'),
+    'UHIST_DB_REST_USER': 'uhdb_rest',
+    'UHIST_DB_REST_PASSWORD': secret('db_rest'),
+    'UHIST_JWT_SECRET': secret('jwt_secret'),
+    'UHIST_LOG_DIR': '/var/log/uhist-pg',
+})
+sys.dont_write_bytecode = True
+sys.path[:0] = [ROOT + '/WEB/FLASK/REST', ROOT + '/BIN/Lib']
+
+from REST import app as application

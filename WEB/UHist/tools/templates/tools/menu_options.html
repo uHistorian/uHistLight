@@ -1,0 +1,21 @@
+{% load i18n %}
+{% block content %}
+
+<div class="page-container">
+    <br>
+    <h3>{% trans "Configuration Menu Options" %}</h3>
+    <br>
+    <div class="btn-group-vertical" style="width:35%;">
+        <a class="btn btn-primary"  href="{% url 'devices' %}"> <h4>{% trans "Devices" %}</h4> </a>
+        <a class="btn btn-primary"  href="{% url 'tags' %}"> <h4>{% trans "Tags" %}</h4>  </a>
+        <a class="btn btn-primary"  href="{% url 'groups' %}"> <h4>{% trans "Groupes Tags" %}</h4> </a>
+        <a class="btn btn-primary"  href="{% url 'notifications' %}"> <h4>{% trans "Notifications" %}</h4> </a>
+        <a class="btn btn-primary"  href="{% url 'parameters' %}"> <h4>{% trans "Paramètres" %}</h4> </a>
+        <a class="btn btn-primary"  href="{% url 'messagelogs' %}"> <h4>{% trans "Messages" %}</h4> </a>
+        <a class="btn btn-primary"  href="/admin/scadmin/scuser/"> <h4>{% trans "Sécurité" %}</h4> </a>
+    </div>
+
+</div>
+
+{% endblock %}
+

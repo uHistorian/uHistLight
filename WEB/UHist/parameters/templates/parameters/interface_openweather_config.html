@@ -1,0 +1,346 @@
+{% load i18n %}
+{% block content %}
+
+{% include "parameters/panel_style.html" %}
+<style>
+    #owPanel .ow-list { height: 300px; overflow-y: auto; border: 1px solid darkgray; }
+    #owPanel .ow-list .list-group-item { border-radius: 0; border-width: 0 0 1px 0; cursor: pointer; padding: 6px 10px; }
+    #owPanel .ow-list .active small,
+    #owPanel .ow-list .active .ow-state { color: white; }
+    #owPanel .ow-state { font-size: 90%; }
+    #owPanel #owMessage { padding: 6px 10px; margin-bottom: 8px; }
+    /* compact editor: fits on one screen */
+    #owEditor { padding-top: 8px; padding-bottom: 8px; }
+    #owEditor h4 { margin: 0 0 2px 0; }
+    #owEditor h5 { margin: 6px 0 4px 0; padding-bottom: 2px; border-bottom: 1px solid #e5e5e5; font-weight: bold; }
+    #owEditor .form-group { margin-bottom: 6px; }
+    #owEditor label { margin-bottom: 1px; font-size: 90%; }
+    #owEditor .checkbox { margin: 4px 0; }
+    #owEditor .checkbox label { font-weight: normal; }
+    #owEditor .help-block { margin: 2px 0 0 0; font-size: 85%; }
+    #owEditor #owService { margin: 0 0 6px 0; }
+    #owEditor .ow-tags { margin-bottom: 0; font-size: 90%; }
+    #owEditor .ow-tags td { padding: 2px 6px; }
+    #owEditor .ow-tags code { white-space: nowrap; }
+    #owEditor .ow-buttons { margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e5e5; }
+</style>
+
+<div id="owPanel">
+    {% csrf_token %}
+
+    <div class="row">
+        <div class="col-md-4">
+            <h4>{% trans "Sites météo (OpenWeather)" %}</h4>
+            <div class="list-group ow-list" id="owList"></div>
+            <button type="button" class="btn btn-default" id="owNew" title="{% trans "Nouveau site" %}">
+                <i class="glyphicon glyphicon-plus"></i>
+            </button>
+            <button type="button" class="btn btn-default" id="owRefresh" title="{% trans "Actualiser l'état" %}">
+                <i class="glyphicon glyphicon-refresh"></i>
+            </button>
+        </div>
+
+        <div class="col-md-8">
+            <div id="owMessage" class="alert pm-message" style="display:none"></div>
+
+            <form id="owEditor" class="pm-panel" style="display:none" autocomplete="off">
+                <h4 id="owTitle"></h4>
+                <p class="help-block" id="owService"></p>
+
+                <div class="row">
+                    <div class="col-sm-5 form-group">
+                        <label for="owName">{% trans "Nom" %} :</label>
+                        <input type="text" class="form-control input-sm" id="owName" maxlength="100">
+                    </div>
+                    <div class="col-sm-3 form-group">
+                        <label for="owSite">{% trans "SiteID" %} :</label>
+                        <input type="text" class="form-control input-sm" id="owSite" maxlength="20"
+                               placeholder="{% trans "ex. VALDAVID" %}">
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="checkbox" style="margin-top:22px">
+                            <label><input type="checkbox" id="owActive"> {% trans "Active (service démarré)" %}</label>
+                        </div>
+                    </div>
+                </div>
+
+                <h5>{% trans "Emplacement et lecture" %}</h5>
+                <div class="row">
+                    <div class="col-sm-3 form-group">
+                        <label for="owLat">{% trans "Latitude" %} :</label>
+                        <input type="number" class="form-control input-sm" id="owLat" step="any" min="-90" max="90">
+                    </div>
+                    <div class="col-sm-3 form-group">
+                        <label for="owLon">{% trans "Longitude" %} :</label>
+                        <input type="number" class="form-control input-sm" id="owLon" step="any" min="-180" max="180">
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label for="owInterval">{% trans "Intervalle (s)" %} :</label>
+                        <input type="number" class="form-control input-sm" id="owInterval" min="60" max="3600">
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label for="owKey">{% trans "Clé API OpenWeather" %} :</label>
+                        <input type="password" class="form-control input-sm" id="owKey" maxlength="64"
+                               autocomplete="new-password" placeholder="{% trans "Laisser vide pour conserver" %}">
+                    </div>
+                </div>
+                <p class="help-block">{% trans "La clé API est commune à tous les sites. Elle est rangée dans /etc/uhistorian/openweather/api_key et n'est jamais réaffichée." %}</p>
+
+                <h5>{% trans "Tags du site" %}</h5>
+                <div class="checkbox">
+                    <label><input type="checkbox" id="owAuto"> {% trans "Créer les tags manquants" %}</label>
+                </div>
+                <table class="table table-condensed ow-tags">
+                    <tbody id="owTags"></tbody>
+                </table>
+
+                <div class="ow-buttons">
+                    <button type="submit" class="btn btn-default btn-sm" title="{% trans "Enregistrer et appliquer" %}">
+                        <i class="glyphicon glyphicon-floppy-disk"></i>
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm ow-existing" id="owRestart" title="{% trans "Redémarrer le service" %}">
+                        <i class="glyphicon glyphicon-repeat"></i>
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm ow-existing" id="owStop" title="{% trans "Arrêter le service" %}">
+                        <i class="glyphicon glyphicon-stop"></i>
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm ow-existing" id="owDelete" title="{% trans "Effacer le site et son service" %}">
+                        <i class="glyphicon glyphicon-trash"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% trans "Nouveau site météo" as t_new %}
+{% trans "Site" as t_instance %}
+{% trans "Aucun site." as t_none %}
+{% trans "Service" as t_service %}
+{% trans "état" as t_state %}
+{% trans "Les modifications non enregistrées seront perdues. Continuer?" as t_discard %}
+{% trans "Effacer le site, arrêter et retirer son service" as t_confirm %}
+{% trans "Le site est sauvegardé et appliqué." as t_saved %}
+{% trans "Le site est sauvegardé, avec des avertissements :" as t_warn %}
+{% trans "Le site est effacé." as t_deleted %}
+{% trans "Service mis à jour." as t_done %}
+{% trans "Une erreur est survenue. Votre session est peut-être expirée : rechargez la page." as t_error %}
+{% trans "Température actuelle" as m1 %}{% trans "Température minimum" as m2 %}{% trans "Température maximum" as m3 %}
+{% trans "Humidité actuelle" as m4 %}{% trans "Pression atmosphérique actuelle" as m5 %}
+{% trans "Vitesse du vent actuelle" as m6 %}{% trans "Direction du vent actuelle" as m7 %}
+
+<script type="text/javascript">
+(function ()
+{
+    var base = "{% url 'interface_list' 'openweather' %}";    // .../interfaces/openweather/
+    var csrf = $('#owPanel input[name=csrfmiddlewaretoken]').val();
+    var instances = [];
+    var current = null;     // site in the editor (id null = new one)
+    var dirty = false;
+    var stateClass = {active: 'text-success', failed: 'text-danger', activating: 'text-warning'};
+    // same list and InstrumentTag rule ("<measure>.<SiteID>") as interfaces.py and OpenWeather.py
+    var measures = [
+        ['OW_Temp', "{{ m1|escapejs }}", '°C'], ['OW_TempMin', "{{ m2|escapejs }}", '°C'],
+        ['OW_TempMax', "{{ m3|escapejs }}", '°C'], ['OW_Humidity', "{{ m4|escapejs }}", '%'],
+        ['OW_Pressure', "{{ m5|escapejs }}", 'kPa'], ['OW_WindSpeed', "{{ m6|escapejs }}", 'km/h'],
+        ['OW_WindDir', "{{ m7|escapejs }}", '°']
+    ];
+
+    function showMessage(type, text)
+    {
+        $('#owMessage').attr('class', 'alert pm-message alert-' + type).text(text).show();
+    }
+
+    function request(method, url, data)
+    {
+        return $.ajax({
+            type: method,
+            url: url,
+            dataType: 'json',
+            cache: false,
+            contentType: 'application/json',
+            data: data ? JSON.stringify(data) : undefined,
+            headers: method === 'POST' ? {'X-CSRFToken': csrf} : {}
+        }).fail(function (xhr)
+        {
+            var answer = xhr.responseJSON || {};
+            showMessage('danger', answer.errormessage || "{{ t_error|escapejs }}");
+        });
+    }
+
+    function canLeave()
+    {
+        return !dirty || window.confirm("{{ t_discard|escapejs }}");
+    }
+
+    function stateLabel(state)
+    {
+        return $('<span class="ow-state">').addClass(stateClass[state] || 'text-muted').text(state || '?');
+    }
+
+    function drawTags()
+    {
+        var site = $('#owSite').val().trim() || '<SiteID>';
+        var body = $('#owTags').empty();
+        $.each(measures, function (i, m)
+        {
+            body.append($('<tr>')
+                .append($('<td>').text(m[1]))
+                .append($('<td>').append($('<code>').text(m[0] + '.' + site)))
+                .append($('<td class="text-muted">').text(m[2])));
+        });
+    }
+
+    function drawList()
+    {
+        var list = $('#owList').empty();
+        $.each(instances, function (i, inst)
+        {
+            var item = $('<a class="list-group-item">').attr('data-id', inst.id).text(inst.name + ' ');
+            item.append($('<small>').text('#' + inst.id + ' - ').append(stateLabel(inst.state)));
+            if (current && current.id === inst.id) { item.addClass('active'); }
+            list.append(item);
+        });
+        if (!list.children().length)
+        {
+            list.append($('<div class="list-group-item">').text("{{ t_none|escapejs }}"));
+        }
+    }
+
+    function loadList()
+    {
+        return request('GET', base).done(function (answer)
+        {
+            instances = answer.instances;
+            drawList();
+        });
+    }
+
+    function showService(inst)
+    {
+        var line = $('#owService').empty();
+        if (inst.id === null) { return; }
+        line.text("{{ t_service|escapejs }} " + inst.service + ", {{ t_state|escapejs }} : ").append(stateLabel(inst.state));
+    }
+
+    function showEditor(inst)
+    {
+        current = inst;
+        dirty = false;
+        $('#owTitle').text(inst.id === null ? "{{ t_new|escapejs }}" : "{{ t_instance|escapejs }} " + inst.id);
+        $('#owName').val(inst.name);
+        $('#owSite').val(inst.site_id);
+        $('#owActive').prop('checked', inst.active);
+        $('#owLat').val(inst.latitude);
+        $('#owLon').val(inst.longitude);
+        $('#owInterval').val(inst.interval_s);
+        $('#owKey').val('');
+        $('#owAuto').prop('checked', inst.auto_create_tags);
+        $('.ow-existing').toggle(inst.id !== null);
+        showService(inst);
+        drawTags();
+        $('#owEditor').show();
+        drawList();
+    }
+
+    function openInstance(id)
+    {
+        return request('GET', base + id + '/').done(showEditor);
+    }
+
+    function intOrText(selector)
+    {
+        // numbers as numbers; anything else is sent as typed and refused by the server
+        var text = $(selector).val().trim();
+        return /^-?\d+$/.test(text) ? parseInt(text, 10) : text;
+    }
+
+    $('#owList').on('click', 'a', function ()
+    {
+        if (!canLeave()) { return; }
+        $('#owMessage').hide();
+        openInstance($(this).data('id'));
+    });
+
+    $('#owNew').on('click', function ()
+    {
+        if (!canLeave()) { return; }
+        $('#owMessage').hide();
+        showEditor({id: null, name: '', site_id: '', active: true, service: '', state: '',
+                    latitude: '', longitude: '', interval_s: 300, auto_create_tags: true});
+        $('#owName').focus();
+    });
+
+    $('#owRefresh').on('click', function ()
+    {
+        loadList();
+        if (current && current.id !== null && !dirty) { openInstance(current.id); }
+    });
+
+    $('#owEditor').on('input change', 'input', function () { dirty = true; });
+    $('#owSite').on('input', drawTags);
+
+    $('#owEditor').on('submit', function (e)
+    {
+        e.preventDefault();
+        var data = {
+            id: current.id,
+            name: $('#owName').val(),
+            site_id: $('#owSite').val(),
+            active: $('#owActive').prop('checked'),
+            latitude: $('#owLat').val(),
+            longitude: $('#owLon').val(),
+            interval_s: intOrText('#owInterval'),
+            api_key: $('#owKey').val(),
+            auto_create_tags: $('#owAuto').prop('checked')
+        };
+
+        request('POST', base + 'save/', data).done(function (answer)
+        {
+            dirty = false;
+            loadList();
+            openInstance(answer.id).done(function ()
+            {
+                if (answer.warnings && answer.warnings.length)
+                {
+                    showMessage('warning', "{{ t_warn|escapejs }} " + answer.warnings.join(' | '));
+                }
+                else
+                {
+                    showMessage('success', "{{ t_saved|escapejs }}");
+                }
+            });
+        });
+    });
+
+    function serviceAction(action)
+    {
+        request('POST', base + current.id + '/' + action + '/').done(function ()
+        {
+            loadList();
+            openInstance(current.id).done(function () { showMessage('success', "{{ t_done|escapejs }}"); });
+        });
+    }
+
+    $('#owRestart').on('click', function () { serviceAction('restart'); });
+    $('#owStop').on('click', function () { serviceAction('stop'); });
+
+    $('#owDelete').on('click', function ()
+    {
+        if (!window.confirm("{{ t_confirm|escapejs }} \"" + current.name + "\" ?")) { return; }
+
+        request('POST', base + current.id + '/delete/').done(function ()
+        {
+            current = null;
+            dirty = false;
+            $('#owEditor').hide();
+            loadList();
+            showMessage('success', "{{ t_deleted|escapejs }}");
+        });
+    });
+
+    loadList();
+}());
+</script>
+
+{% endblock %}

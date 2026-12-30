@@ -1,0 +1,29 @@
+{% load i18n %}
+{% block content %}
+
+{% include "parameters/panel_style.html" %}
+
+<div class="alert pm-message" style="display:none"></div>
+<form id="EmailConfig" class="pm-panel" method="POST" autocomplete="off" novalidate>
+        {% csrf_token %}
+        <h4>{% trans "Configuration Courriel" %}</h4>
+
+        {% include "parameters/field.html" with field=form.EmailFrom %}
+        <div class="row">
+            <div class="col-sm-9">{% include "parameters/field.html" with field=form.SMTPServer %}</div>
+            <div class="col-sm-3">{% include "parameters/field.html" with field=form.SMTPPort %}</div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">{% include "parameters/field.html" with field=form.SMTPUser %}</div>
+            <div class="col-sm-6">{% include "parameters/field.html" with field=form.SMTPPassword %}</div>
+        </div>
+        <hr>
+        <button type="submit" class="btn btn-default" title="{% trans "Enregistrer" %}">
+            <i class="glyphicon glyphicon-floppy-disk"></i>
+        </button>
+</form>
+
+{% url 'email_editcontent' as save_url %}
+{% include "parameters/form_script.html" with form_id="EmailConfig" url=save_url %}
+
+{% endblock %}

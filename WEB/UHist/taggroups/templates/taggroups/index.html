@@ -1,0 +1,207 @@
+{% extends 'tools/layout.html' %}
+
+{% load i18n %}
+{% block content %}
+
+    <div class="col-md-4" style="transform: scaleY(1.0);">
+        <h3>{% trans "Liste de groupes" %}</h3>   
+        <br> 
+
+        <div class="input-group">
+            <input type="text" id="input-search" class="form-control" 
+                placeholder='{% trans "Recherche..." %}' value=""
+                onkeyup="onSearchEvent()"
+            >
+            <div class="input-group-btn">
+                <button id="btn-search" class="btn btn-default" type="submit" onclick="onSearchEvent()">
+                    <i class="glyphicon glyphicon-search" ></i>
+                </button>
+                <button id="btn-clear-search" class="btn btn-default" type="submit" onclick="onClearSearchEvent()">
+                    <i class="glyphicon glyphicon-remove"></i>
+                </button>
+            </div>
+        </div>    
+        <br>
+        <div id="treeview-searchable" class="" style="height:700px; overflow: auto;"></div>
+        <br>
+        <div class="input-group-btn">
+                <button class="btn btn-default" onclick="DisplayNewGroup()" >
+                    <i class="glyphicon glyphicon-plus"></i>
+                </button>
+        </div>
+
+    </div>
+    <br>     
+    <div style="transform: scaleY(1.0);">
+        <div  class="col-md-8">
+            <div id="info"></div>
+            <br>
+            <div id="details"></div>
+        </div>
+    </div>
+
+<script  type="text/javascript">
+
+    $(document).ready(function() 
+    {
+        // if("{{groupid | safe}}" != "")
+        // {
+        //     DisplayGroupInfo( "{{groupid | safe}}" ); 
+        // }
+
+        $.getJSON( {
+            url: "{% url 'tree_groupdata' %}",
+            async:false,
+            success: initTreeview
+            }
+        ) 
+
+        var rectList = document.getElementById("treeview-searchable").getBoundingClientRect();
+        document.getElementById('treeview-searchable').style.height = (window.innerHeight - 100 - rectList.top) + "px";
+
+        
+    });
+
+    function reportWindowSize() 
+    {
+        var rectList = document.getElementById("treeview-searchable").getBoundingClientRect();
+        document.getElementById('treeview-searchable').style.height = (window.innerHeight - 100 - rectList.top) + "px";
+        
+        // rectList = document.getElementById("grouptable").getBoundingClientRect();
+        // document.getElementById('grouptable').style.height = (window.innerHeight - 150 - rectList.top) + "px";
+
+        // if(tagGroupID > 0)
+        //     DisplayGroupInfo( tagGroupID ); 
+    }
+
+window.onresize = reportWindowSize;
+
+    // Set by TagGroupDelete when the default group deletion is refused
+    $(document).ready(function()
+    {
+        if (new URLSearchParams(window.location.search).get('denied') !== '1')
+            return;
+
+        // Remove the parameter so a page reload does not show the popup again
+        window.history.replaceState(null, '', window.location.pathname);
+        OpenModalPopup('{% trans "Tag Groups" %}', '{% trans "Le premier Group (Tous les Tags) ne peut pas être détruit." %}');
+    });
+
+    $.when( $.ready ).then(function() {
+
+        var trv = $('#treeview-searchable').data('treeview');
+        trv.collapseAll();
+        var allCollapsedNodes = trv.getCollapsed();
+        var node = GetNode( allCollapsedNodes, 'Group', '{{groupid}}' );
+        if(node != 'notfound')
+            selectNode ( node);
+
+    });
+
+    function initTreeview(data)
+    {
+        
+        $('#treeview-searchable').treeview({
+            data: data,
+            multiSelect: false,
+            level: 1,
+            onNodeSelected: onSelectNodeEvent,
+            });
+        
+        $('#treeview-searchable').treeview('collapseAll', { silent: true });
+    };
+
+    var tagGroupID = 0;
+
+    function onSelectNodeEvent (event, node) 
+    {
+        DisplayGroupInfo( node.elementid ); 
+        tagGroupID = node.elementid;
+
+    };
+
+    function onSearchEvent (e) 
+    {
+        var pattern = $('#input-search').val();
+        var options = {
+                        ignoreCase: true,
+                        exactMatch: false,
+                        revealResults: true
+                    };
+
+        searchNodes ( pattern, options)            
+        
+    }
+
+    function searchNodes ( pattern, options) 
+    {
+        $('#treeview-searchable').treeview('collapseAll', { silent: true });
+        var results = $('#treeview-searchable').treeview('search', [ pattern, options ]);
+        selectNode ( results[0] )
+    }
+
+    function GetNode( nodes, type, groupid )
+    {
+
+        var group = FindNode( nodes, 'Group', parseInt(groupid));
+        if( type == 'Group' )
+        {
+            return group;
+        }
+
+        return 'notfound';
+
+    }
+
+    function FindNode( nodes, type, id)
+    {
+        var i;
+        for (i = 0; i < nodes.length; i++) { 
+        
+            var element = nodes[i];
+            if( element.elementid == id && type == element.type)
+            {
+                return element;
+            }
+        };
+
+        return 'notfound';
+    }
+
+    function selectNode (node)
+    {
+        // select the specific node in the treeview
+        $('#treeview-searchable').treeview('selectNode', [ node, { silent: false }]);
+    
+        // make the node visible by expanding the treeview
+        $('#treeview-searchable').treeview('revealNode', [ node, { silent: true } ]);
+
+        // scroll inside the treeview to make the node visible
+        ScrollToNode('treeview-searchable', node.text);
+
+    }
+
+    function onClearSearchEvent(e) 
+    {
+
+        $('#treeview-searchable').treeview('clearSearch');
+        $('#input-search').val('');
+        $('#search-output').html('');
+        $('#treeview-searchable').treeview('collapseAll', { silent: true });
+    }
+
+    function DisplayGroupInfo( id ) 
+    {
+        $('#info').load('/groups/group/' + id + '/updatecontent/');
+        $('#details').load('/groups/details/' + id);
+
+        
+    };
+
+    function DisplayNewGroup() {
+        $('#info').load("{% url 'group_new' %}");
+        $('#details').html('');
+    };
+
+</script>
+{% endblock %}

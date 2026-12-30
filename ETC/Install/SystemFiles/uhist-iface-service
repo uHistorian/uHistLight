@@ -1,0 +1,157 @@
+#!/bin/bash
+#################################################################################
+#
+#   uhist-iface-service - manage the systemd units of the uHistorian interfaces
+#
+#   Install:  sudo install -o root -g root -m 755 uhist-iface-service /usr/local/sbin/
+#   Called by the Django Parameters page with sudo (see /etc/sudoers.d/uhist-interfaces).
+#   It must stay root-owned and not writable by the web user: it runs as root.
+#
+#   Units:    one unit file per instance, <prefix><InstanceID>.service, e.g.
+#             uhmqtt3.service, generated from the model
+#             /etc/uhistorian/services/<prefix>.service.in (@INSTANCE@ -> InstanceID).
+#
+#   Usage:    uhist-iface-service <action> <prefix> <InstanceID> [<account>]
+#     start    write the unit, enable it and start it
+#     stop     stop the unit and disable it (not started at boot); the file stays
+#     restart  write the unit (applies a changed model), enable it and restart it
+#              (applies a new Config)
+#     remove   stop and disable the unit and delete its file (the account's secret
+#              is kept: other instances may use the same account)
+#     secret   write the secret read on stdin to its file:
+#              uhmqtt:        /etc/uhistorian/mqtt/<account> (broker password, same file
+#                             as uhsecret.sh)
+#              uhopenweather: /etc/uhistorian/openweather/api_key (account = api_key)
+#
+#   Only the prefixes listed in ALLOWED_PREFIXES are accepted, and the InstanceID
+#   must be a number: no other unit can be touched.
+#
+#   Other uHistorian services (Parameters page, section "Services uHistorian"):
+#   Usage:    uhist-iface-service system <action> <service>
+#     start    enable the service and start it
+#     stop     stop the service (it starts again at boot if it is enabled)
+#     restart  restart the service
+#     disable  stop the service and disable it (not started at boot)
+#   Only the services listed in /etc/uhistorian/services/uhist-services.list.
+#
+##################################################################################
+set -euo pipefail
+
+ALLOWED_PREFIXES="uhmqtt uhopenweather"
+SECRETS_DIR="${UHIST_SECRETS_DIR:-/etc/uhistorian}"
+SECRETS_GROUP="uhsecrets"
+MODELS_DIR="/etc/uhistorian/services"
+UNITS_DIR="/etc/systemd/system"
+
+SERVICES_LIST="$MODELS_DIR/uhist-services.list"
+
+die() { echo "$*" >&2; exit 1; }
+
+# ---- other uHistorian services: uhist-iface-service system <action> <service>
+if [ "${1:-}" = "system" ]; then
+    [ "$#" -eq 3 ] || die "usage: uhist-iface-service system <start|stop|restart|disable> <service>"
+    action="$2"; name="$3"
+    [[ "$name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]] || die "invalid service name: $name"
+    [ -f "$SERVICES_LIST" ] || die "$SERVICES_LIST is not installed"
+    # exact name, comments and blanks ignored
+    sed -e 's/#.*//' -e 's/[[:space:]]//g' "$SERVICES_LIST" | grep -qxF -- "$name" \
+        || die "service not allowed: $name"
+    unit="${name}.service"
+    case "$action" in
+        start)   systemctl enable --now "$unit" ;;
+        stop)    systemctl stop "$unit" ;;
+        restart) systemctl restart "$unit" ;;
+        disable) systemctl disable --now "$unit" ;;
+        *)       die "unknown action: $action" ;;
+    esac
+    exit 0
+fi
+
+[ "$#" -eq 3 ] || [ "$#" -eq 4 ] || die "usage: uhist-iface-service <start|stop|restart|remove|secret> <prefix> <InstanceID> [<account>]"
+action="$1"; prefix="$2"; id="$3"; account="${4:-}"
+
+case " $ALLOWED_PREFIXES " in
+    *" $prefix "*) ;;
+    *) die "prefix not allowed: $prefix" ;;
+esac
+[[ "$id" =~ ^[1-9][0-9]{0,8}$ ]] || die "invalid InstanceID: $id"
+
+unit="${prefix}${id}.service"
+unit_file="$UNITS_DIR/$unit"
+model="$MODELS_DIR/${prefix}.service.in"
+
+# secret directory of the prefix: read_secret('<service>', '<account>')
+case "$prefix" in
+    uhmqtt) secret_dir="$SECRETS_DIR/mqtt" ;;
+    # one API key for all the sites: the only account accepted is api_key
+    uhopenweather) secret_dir="$SECRETS_DIR/openweather" ;;
+esac
+
+write_unit() {
+    # (re)generate the unit file from the model; reload systemd only if it changed
+    [ -f "$model" ] || die "model $model is not installed"
+    local tmp
+    tmp="$(mktemp "$UNITS_DIR/.${unit}.XXXXXX")"
+    sed "s/@INSTANCE@/${id}/g" "$model" > "$tmp"
+    chmod 644 "$tmp"
+    if [ -f "$unit_file" ] && cmp -s "$tmp" "$unit_file"; then
+        rm -f "$tmp"
+    else
+        mv -f "$tmp" "$unit_file"
+        systemctl daemon-reload
+    fi
+}
+
+case "$action" in
+    start)
+        write_unit
+        systemctl enable --now "$unit"
+        ;;
+    stop)
+        if [ -f "$unit_file" ]; then
+            systemctl disable --now "$unit"
+        fi
+        ;;
+    restart)
+        write_unit
+        systemctl enable "$unit"
+        systemctl restart "$unit"
+        ;;
+    remove)
+        if [ -f "$unit_file" ]; then
+            systemctl disable --now "$unit" 2>/dev/null || true
+            rm -f "$unit_file"
+            systemctl daemon-reload
+        fi
+        systemctl reset-failed "$unit" 2>/dev/null || true
+        ;;
+    secret)
+        # the account names the file: letters, digits, . _ @ - only, no leading dot
+        [[ "$account" =~ ^[A-Za-z0-9_@-][A-Za-z0-9._@-]{0,63}$ ]] || die "invalid account: $account"
+        if [ "$prefix" = "uhopenweather" ] && [ "$account" != "api_key" ]; then
+            die "invalid account for $prefix: $account"
+        fi
+        secret_file="$secret_dir/$account"
+        # at most 256 characters on one line; never on the command line
+        password="$(head -c 257)"
+        [ -n "$password" ] || die "empty password"
+        [ "${#password}" -le 256 ] || die "password too long"
+        [[ "$password" != *$'\n'* && "$password" != *$'\r'* ]] || die "the password must be on one line"
+        install -d -o root -g root -m 755 "$SECRETS_DIR"
+        umask 077
+        mkdir -p "$secret_dir"
+        tmp="$(mktemp "$secret_dir/.password.XXXXXX")"
+        trap 'rm -f "$tmp"' EXIT
+        printf '%s' "$password" > "$tmp"
+        if getent group "$SECRETS_GROUP" > /dev/null; then
+            chgrp "$SECRETS_GROUP" "$secret_dir" "$tmp"
+            chmod 750 "$secret_dir"
+            chmod 640 "$tmp"
+        fi
+        mv -f "$tmp" "$secret_file"
+        trap - EXIT
+        ;;
+    *)
+        die "unknown action: $action"
+        ;;
+esac

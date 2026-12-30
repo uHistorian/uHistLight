@@ -1,0 +1,10 @@
+# Web site on PostgreSQL (Raspberry Pi prototype), instead of requirements.lock
+asgiref==3.13.0
+Django==5.2.19
+django-datatables-view==1.20.0
+psycopg==3.3.11
+psycopg-binary==3.3.11
+pyodbc==5.3.0
+python-dotenv==1.2.4
+sqlparse==0.6.1
+XlsxWriter>=3.0

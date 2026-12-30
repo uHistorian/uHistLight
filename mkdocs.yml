@@ -1,0 +1,110 @@
+site_name: "uHistorian – Documentation"
+site_description: uHistorian installation and user manuals / Manuels d'installation et d'utilisation de uHistorian
+docs_dir: docs
+
+theme:
+  name: material
+  language: fr
+  font: false
+  features:
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Passer au mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Passer au mode clair
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: fr
+          default: true
+          name: Français
+          build: true
+        - locale: en
+          name: English
+          build: true
+          nav_translations:
+            "Accueil": Home
+            "Installation et mise à jour": Installation and update
+            "Installation sur un ordinateur": Installing on a computer
+            "Installation sur un Raspberry Pi": Installing on a Raspberry Pi
+            "Mise à jour": Updating
+            "Manuel d'utilisation": User Manual
+            "Configuration": Configuration
+            "Dispositifs": Devices
+            "Tags": Tags
+            "Groupes de Tags": Tag Groups
+            "Notifications et gestion des événements": Notifications and event management
+            "Paramètres généraux": General settings
+            "Messages": Messages
+            "Sécurité": Security
+            "Interfaces": Interfaces
+            "MQTT": MQTT
+            "OpenWeather": OpenWeather
+            "PC Info": PC Info
+            "Visualisation": Visualization
+            "Dataview sur Web": Dataview on Web
+            "Dataview sur iPhone": Dataview on iPhone
+            "Eventview": Eventview
+            "Maintenance": Maintenance
+            "Changement de mot de passe": Changing a password
+            "Sauvegarde et restauration": Backup and restore
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+
+nav:
+  - "Accueil": index.md
+  - "Installation et mise à jour":
+      - installation/index.md
+      - "Installation sur un ordinateur": installation/ordinateur.md
+      - "Installation sur un Raspberry Pi": installation/raspberry-pi.md
+      - "Mise à jour": installation/mise-a-jour.md
+  - "Manuel d'utilisation":
+      - manuel-d-utilisation/index.md
+      - "Configuration":
+          - manuel-d-utilisation/configuration/index.md
+          - "Dispositifs": manuel-d-utilisation/configuration/devices.md
+          - "Tags": manuel-d-utilisation/configuration/tags.md
+          - "Groupes de Tags": manuel-d-utilisation/configuration/groupes-de-tags.md
+          - "Notifications et gestion des événements": manuel-d-utilisation/configuration/notifications-et-gestion-des-evenements.md
+          - "Paramètres généraux": manuel-d-utilisation/configuration/parametres-generaux.md
+          - "Messages": manuel-d-utilisation/configuration/messages.md
+          - "Sécurité": manuel-d-utilisation/configuration/securite.md
+      - "Interfaces":
+          - manuel-d-utilisation/interfaces/index.md
+          - "MQTT": manuel-d-utilisation/interfaces/mqtt.md
+          - "OpenWeather": manuel-d-utilisation/interfaces/openweather.md
+          - "PC Info": manuel-d-utilisation/interfaces/pc-info.md
+      - "Visualisation":
+          - manuel-d-utilisation/visualisation/index.md
+          - "Dataview sur Web": manuel-d-utilisation/visualisation/dataview-sur-web.md
+          - "Dataview sur iPhone": manuel-d-utilisation/visualisation/dataview-sur-iphone.md
+          - "Eventview": manuel-d-utilisation/visualisation/eventview.md
+      - "Maintenance":
+          - manuel-d-utilisation/maintenance/index.md
+          - "Changement de mot de passe": manuel-d-utilisation/maintenance/changement-de-mot-de-passe.md
+          - "Sauvegarde et restauration": manuel-d-utilisation/maintenance/sauvegarde-et-restauration.md

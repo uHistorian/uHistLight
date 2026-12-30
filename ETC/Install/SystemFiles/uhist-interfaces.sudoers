@@ -1,0 +1,7 @@
+# /etc/sudoers.d/uhist-interfaces
+# The web user of the Django site may run the interface service helper as root,
+# and nothing else. Replace www-data by the user that runs Django
+# (ps -o user= -C gunicorn, or the user of the Apache/uWSGI process).
+# Install:  sudo install -o root -g root -m 440 uhist-interfaces.sudoers /etc/sudoers.d/uhist-interfaces
+#           sudo visudo -c
+www-data ALL=(root) NOPASSWD: /usr/local/sbin/uhist-iface-service

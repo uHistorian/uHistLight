@@ -1,0 +1,117 @@
+{% load i18n %}
+{% block content %}
+
+{% include "notifications/panel_style.html" %}
+{% include "notifications/form_errors.html" %}
+
+{% if notification.NotificationID %}
+<form id="NotificationForm" class="pm-panel" action="{% url 'notification_editcontent' pk=notification.NotificationID %}" method="POST" autocomplete="off">
+{% else %}
+<form id="NotificationForm" class="pm-panel" action="{% url 'notification_new' %}" method="POST" autocomplete="off">
+{% endif %}
+        {% csrf_token %}
+
+    {% if notification.NotificationID %}
+        <div class="nf-head">
+            <h4>{% trans "Notification" %} {{ notification.NotificationID }}</h4>
+            <div>
+                <button type="submit" class="btn btn-default btn-sm" title="{% trans "Enregistrer" %}">
+                    <i class="glyphicon glyphicon-floppy-disk"></i>
+                </button>
+                <a class="btn btn-default btn-sm" href="#" data-toggle="modal" data-target="#layoutmodal" onclick="CallDeletePopup()" title="{% trans "Effacer" %}">
+                    <i class="glyphicon glyphicon-trash"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-7">
+                <div class="nf-row">
+                    <div class="nf-l">{{ form.NotificationName.label_tag }}</div>
+                    <div class="nf-f">{{ form.NotificationName }}</div>
+                    <div>{{ form.Priority.label_tag }}</div>
+                    <div class="nf-s">{{ form.Priority }}</div>
+                    <div>{{ form.Active.label_tag }}</div>
+                    <div>{{ form.Active }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-l">{{ form.Description.label_tag }}</div>
+                    <div class="nf-f">{{ form.Description }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-l">{{ form.Frequency.label_tag }}</div>
+                    <div class="nf-n">{{ form.Frequency }}</div>
+                    <div>{{ form.FrequencyUnit.label_tag }}</div>
+                    <div class="nf-s">{{ form.FrequencyUnit }}</div>
+                    <div>{{ form.Resend.label_tag }}</div>
+                    <div>{{ form.Resend }}</div>
+                    <div>{{ form.Delay.label_tag }}</div>
+                    <div class="nf-n">{{ form.Delay }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-l">{{ form.EmailSubject.label_tag }}</div>
+                    <div class="nf-f">{{ form.EmailSubject }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-l">{{ form.EmailMessage.label_tag }}</div>
+                    <div class="nf-f">{{ form.EmailMessage }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-l">{{ form.SMSTopic.label_tag }}</div>
+                    <div class="nf-f">{{ form.SMSTopic }}</div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="nf-row">
+                    <div class="nf-r">{{ form.OnRaiseExec.label_tag }}</div>
+                    <div class="nf-f">{{ form.OnRaiseExec }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-r">{{ form.OnEndExec.label_tag }}</div>
+                    <div class="nf-f">{{ form.OnEndExec }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-r">{{ form.EventCode.label_tag }}</div>
+                    <div class="nf-f">{{ form.EventCode }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-r">{{ form.OtherID.label_tag }}</div>
+                    <div class="nf-f">{{ form.OtherID }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-r">{{ form.NextCheck.label_tag }}</div>
+                    <div class="nf-f">{{ form.NextCheck }}</div>
+                </div>
+                <div class="nf-row">
+                    <div class="nf-r">{{ form.Notes.label_tag }}</div>
+                    <div class="nf-f">{{ form.Notes }}</div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <h4>{% trans "Nouvelle notification" %}</h4>
+
+        <div class="nf-row">
+            <div class="nf-l">{{ form.NotificationName.label_tag }}</div>
+            <div class="nf-f">{{ form.NotificationName }}</div>
+        </div>
+        <hr>
+
+        <button type="submit" class="btn btn-default" title="{% trans "Enregistrer" %}">
+            <i class="glyphicon glyphicon-floppy-disk"></i>
+        </button>
+    {% endif %}
+</form>
+
+<script  type="text/javascript">
+
+{% if notification.NotificationID %}
+    function CallDeletePopup()
+    {
+        CallPopup("{% url 'notification_delete' pk=notification.NotificationID %}");
+    }
+{% endif %}
+
+</script>
+
+{% endblock %}

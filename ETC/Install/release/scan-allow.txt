@@ -1,0 +1,4 @@
+# Findings of scan_secrets.py that were checked by a person and are NOT secrets.
+# One identifier per line, with the reason after the #. Never add a real secret here:
+# remove it from the file, and change it wherever it is used.
+a139407aad084e77  # interfaces.py: name of the secret (api_key), not its value

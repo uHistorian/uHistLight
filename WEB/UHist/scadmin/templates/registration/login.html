@@ -1,0 +1,64 @@
+{% extends 'tools/layout_main.html' %}
+{% load i18n %}
+
+{% block title %}Conection à l'outil de configuration.{% endblock %}
+
+{% block content %}
+  <div class="col-md-6">
+
+      <div id="splash_screen"></div>
+
+  </div>
+
+  <div  class="col-md-4">
+
+  {% get_available_languages as LANGS %}{% get_current_language as CURLANG %}
+  <form method="post" action="{% url 'set_language' %}" style="text-align:right;">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <span class="glyphicon glyphicon-globe"></span>
+    {% for code, name in LANGS %}{% get_language_info for code as info %}
+    <button type="submit" name="language" value="{{ code }}" class="btn btn-link{% if code == CURLANG %} disabled{% endif %}" style="padding:0 4px;">{{ info.name_local|capfirst }}</button>{% if not forloop.last %}|{% endif %}
+    {% endfor %}
+  </form>
+
+  <h4>{% trans "Entrer votre nom d'usager et votre mot de passe." %}</h4>
+
+  {% if form.errors %}
+  <p style="color: red;">{% trans "Votre nom d'usager et le mot de passe ne corresponde pas. Veuillez réessayer." %}</p>
+  {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <p>
+          <label for="usr">{% trans "Usager" %}</label>
+          <input type="text" class="form-control" name="username" id="usr">
+      </p>
+      <p>
+          <label for="pwd">{% trans "Mot de passe" %}</label>
+          <input type="password" class="form-control" name="password" id="pwd">
+      </p>
+      <button type="submit">{% trans "Se connecter" %}</button>
+
+    </form>
+
+  </div>
+<br>
+<br>
+<br>
+<br>
+
+<script  type="text/javascript">
+
+    //Initialization of treeviews
+    $(document).ready(function() {
+    
+        $('#splash_screen').load("{% url 'splash_screen' %}");
+    
+    });
+      
+</script>
+{% endblock %}
+
+
+

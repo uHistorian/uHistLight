@@ -1,0 +1,213 @@
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+
+
+<style>
+div.dt-buttons {
+        clear: both;
+    }
+    
+</style>
+
+<div class="panel-body" style="border-style: solid; border-color: darkgray;border-width: 1px; ">
+
+        <table id="grouptable" class="display"  style="width: 100%;">
+                <thead>
+                    <tr> 
+                        <th></th>
+                        <th>{% trans "Nom du tag" %}</th>
+                        <th>{% trans "Description" %}</th>
+                        <th>{% trans "ID" %}</th>
+                        
+                        
+                    </tr>
+                </thead>
+        
+        </table>
+
+        <form id="TagListForm" method="post" action="/rango/login/">
+            {% csrf_token %}
+            <input id="TagIDs" type="hidden" name="tagids" value=""/>
+            <input id="GroupID" type="hidden" name="groupid" value="{{strSearch}}"/>      
+            <input id="IDToRemove" type="hidden" name="idtoremove" value="" />
+                <!-- <input type="submit" value="Save" /> -->
+
+
+            <button type="submit" >
+                    <i class="glyphicon glyphicon-floppy-disk"></i>
+            </button>
+
+        </form>   
+
+</div>
+
+<script type="text/javascript">
+
+$(document).ready(function (){
+
+   var table = $('#grouptable').DataTable({
+                //dom: 'Bfrtip',
+                select: {
+                            style: 'multi'
+                        },
+                processing: true,
+                serverSide: true,
+                deferRender: true,
+                stateSave: false,    
+                ajax: {
+                                "url": "{% url 'group_list_json' %}" + "?get[value]={{strSearch}}" ,
+                                "dataType": "json"
+                                },
+                columnDefs: [{ targets: 0,
+                                searchable: false,
+                                orderable: false,
+                                checkboxes: true,
+                                checkboxes: {
+                                            selectRow: true
+                                            },
+                                createdCell:  function (td, cellData, rowData, row, col){
+                                                    if(rowData[0] == 1)
+                                                        this.api().cell(td).checkboxes.select();
+                                                    if(rowData[0] == 0)
+                                                        this.api().cell(td).checkboxes.deselect();
+                                                }
+                                
+                                                                    
+                            }],
+                order: [[1, 'asc']],
+                // scrollY: (window.innerHeight - 150) + "px",
+                //scrollCollapse: true,
+                paging:   true,
+                pageLength: 10,
+                lengthMenu: [10, 50, 100],
+                ordering: true,
+                info:     false,
+                searching: true,
+                language: {
+                        //url: '{% static "datatables/French.json" %}'
+                            
+                                processing:     '{% trans "Traitement en cours..." %}',
+                                search:         '{% trans "Rechercher&nbsp;:" %}',
+                                lengthMenu:     '{% trans "Afficher _MENU_ &eacute;l&eacute;ments" %}',
+                                info:           '{% trans "Affichage de l&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments" %}',
+                                infoEmpty:      '{% trans "Affichage de l&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments" %}',
+                                infoFiltered:   '{% trans "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)" %}',
+                                infoPostFix:    "",
+                                loadingRecords: '{% trans "Chargement en cours..." %}',
+                                zeroRecords:    '{% trans "Aucun &eacute;l&eacute;ment &agrave; afficher" %}',
+                                emptyTable:     '{% trans "Aucune donn&eacute;e disponible dans le tableau" %}',
+                                paginate: {
+                                    first:      '{% trans "Premier" %}',
+                                    previous:   '{% trans "Pr&eacute;c&eacute;dent" %}',
+                                    next:       '{% trans "Suivant" %}',
+                                    last:       '{% trans "Dernier" %}'
+                                        },
+                                aria: {
+                                    "sSortAscending":  '{% trans ": activer pour trier la colonne par ordre croissant" %}',
+                                    "sSortDescending": '{% trans ": activer pour trier la colonne par ordre d&eacute;croissant" %}'
+                                }
+                            
+                        }
+
+            });
+
+    table.on( 'select', function ( e, dt, type, indexes ) {
+        if ( type === 'row' ) {
+            var data = table.rows( indexes ).data();
+            TagIDAdded( indexes, data, "TagIDs" ); 
+            TagIDRemoved(  indexes, data, "IDToRemove"  ); 
+        }
+    } );
+
+    table.on( 'deselect', function ( e, dt, type, indexes ) {
+        if ( type === 'row') {
+            var data = table.rows( indexes ).data();
+            TagIDAdded( indexes, data, "IDToRemove" );
+            TagIDRemoved(  indexes, data, "TagIDs"  ); 
+        }
+    } );
+
+    table.on( 'preDraw', function () {
+        document.getElementById("TagIDs").value = "";
+        document.getElementById("IDToRemove").value = "";
+    } )
+
+
+    $('#TagListForm').submit(function(event) {
+        // You gotta include the csrf_token in your post data
+        SaveTags();
+    });
+
+    // var rectList = document.getElementById("grouptable").getBoundingClientRect();
+    // document.getElementById('grouptable').style.height = (window.innerHeight - 150 - rectList.top) + "px";
+ });
+
+function SaveTags()
+{
+    event.preventDefault();
+
+    var id = document.getElementById("GroupID").value;
+    if(id == 1)
+    {
+        OpenModalPopup('{% trans "Tag Groups" %}', '{% trans "Le premier Group (Tous les Tags) ne peut pas être modifié." %}');
+        return;
+    }
+
+    $.ajax({
+        type: 'POST',
+        url: "{% url 'group_tag_update' %}",
+        dataType: 'json',
+        data: $('#TagListForm').serialize(), 
+        success: function (data, textStatus) {
+            //alert(JSON.stringify(data), textStatus);
+            OpenModalPopup('{% trans "Tag Groups" %}', '{% trans "Sauvegarde effectué avec succès." %}');
+        },
+        error: function(xhr, status, e) {
+            //alert(status, e);
+            OpenModalPopup('{% trans "Tag Groups" %}', '{% trans "Un erreur est survenue." %}');
+        }
+    });
+}
+
+function TagIDAdded( indexes, data, strList ) 
+{
+   var strValues = document.getElementById(strList).value;
+    var lstIds = [];
+    if( strValues.length > 0)
+    {
+        lstIds = strValues.split(",");
+    }
+    indexes.forEach(function(element, index) {
+        if( !lstIds.includes(data[index][3]))
+        {    
+            lstIds.push(data[index][3]);
+        }
+    });
+    document.getElementById(strList).value = lstIds;       
+};
+
+function TagIDRemoved(  indexes, data, strList ) 
+{
+    var strValues = document.getElementById(strList).value;
+    var lstIds = [];
+    if( strValues.length > 0)
+    {
+        lstIds = strValues.split(",");
+    }
+    
+    indexes.forEach(function(element, index) 
+    {
+        var pos = lstIds.lastIndexOf(data[index][3]);
+        if( pos > -1 )
+        {
+            lstIds.splice(pos, 1);
+        }
+        document.getElementById(strList).value = lstIds;
+    }); 
+};
+
+</script>
+
+{% endblock %}

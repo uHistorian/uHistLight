@@ -1,0 +1,104 @@
+{% load i18n %}
+{% block content %}
+
+{% include "notifications/panel_style.html" %}
+
+<div class="pm-panel">
+    <div class="row">
+        <div class="col-sm-3"><h4>{{ title }}</h4></div>
+        <div class="col-sm-5" style="padding-top:5px">
+            <div class="input-group">
+                <select id="contact_select" class="form-control">
+                    {% for item in contactlist %}
+                        <option value="{{ item.ContactID }}">{{ item.ContactName }}</option>
+                    {% endfor %}
+                </select>
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default btn-sm" onclick="AddContact({{ NotificationID }})" title="{% trans "Ajouter" %}">
+                        <i class="glyphicon glyphicon-plus"></i>
+                    </button>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive" style="max-height:100px; overflow-y:auto; margin-top:4px">
+        <table id="contacts" class="table table-hover table-striped table-condensed" style="font-size:12px; margin-bottom:0">
+            <thead>
+                <tr>
+                    <th style="width:30%">{% trans "Nom Contact" %}</th>
+                    <th style="width:40%">{% trans "Courriel" %}</th>
+                    <th style="width:25%">{% trans "Texto" %}</th>
+                    <th style="width:5%"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for contact in contacts %}
+                    <tr>
+                        <td>{{ contact.ContactName }}</td>
+                        <td style="word-break:break-all">{{ contact.ContactEmail }}</td>
+                        <td>{{ contact.ContactSMS }}</td>
+                        <td>
+                            <button type="button" class="btn btn-default btn-xs pull-right" onclick="RemoveContact({{ contact.NotificationID }}, {{ contact.ContactID }})" title="{% trans "Retirer" %}">
+                                <i class="glyphicon glyphicon-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-muted">{% trans "Aucun contact." %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<script  type="text/javascript">
+
+function RemoveContact( NotifID, ContactID )
+{
+    $.ajax({
+        type: 'POST',
+        url: "/notifications/contact/remove/" + NotifID + "/" + ContactID,
+        dataType: 'json',
+        success: function (data, textStatus) {
+            OpenModalPopup('{% trans "Retirer un contact" %}', '{% trans "Contact retiré avec succès." %}');
+            DisplayContactDetail(NotifID)
+        },
+        error: function(xhr, status, e) {
+            alert('{% trans "Un erreur est survenue." %}');
+        }
+    });
+
+}
+
+function AddContact( NotifID )
+{
+    var e = document.getElementById("contact_select");
+    if (e.selectedIndex < 0) { return; }
+    var ContactID = e.options[e.selectedIndex].value;
+
+    $.ajax({
+        type: 'POST',
+        url: "/notifications/contact/add/" + NotifID + "/" + ContactID,
+        dataType: 'json',
+        success: function (data, textStatus) {
+            if(data.rowcount > 0)
+                OpenModalPopup('{% trans "Alert" %}', '{% trans "Le contact sélectionné est déjà dans la liste." %}');
+            else
+            {
+                OpenModalPopup("{% trans "Ajout d'un contact" %}", '{% trans "Contact ajouté avec succès." %}');
+                DisplayContactDetail(NotifID)
+            }
+        },
+        error: function(xhr, status, e) {
+            alert('{% trans "Un erreur est survenue." %}');
+        }
+    });
+
+}
+
+</script>
+{% endblock %}

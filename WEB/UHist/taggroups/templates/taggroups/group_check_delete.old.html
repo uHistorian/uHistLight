@@ -1,0 +1,15 @@
+{% extends "tools/layout.html" %}
+{% load i18n %}
+{% block content %}
+
+    {% if error_message %}
+    <p><strong>{{ error_message }}</strong></p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <p>{% trans "Êtes-vous sur de vouloir effacer" %} "{{ object }}"?</p>
+        <input type="submit" value='{% trans "Confirmer" %}'>
+    </form>
+
+{% endblock %}

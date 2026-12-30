@@ -1,0 +1,4 @@
+# REST API on PostgreSQL (Raspberry Pi prototype): added to BIN/venv, which already has
+# Flask and Flask-RESTful. Same versions as WEB/requirements.txt
+Django==5.2.19
+PyJWT==2.15.1
